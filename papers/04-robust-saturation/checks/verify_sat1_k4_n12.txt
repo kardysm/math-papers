@@ -1,0 +1,14 @@
+colouring A (case (2,2)): 37 red pairs; red degrees [5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 8, 8]; automorphisms 16
+  K_4-free: True (brute force), True (verify_robustness.kk_free)
+  A, t=0: robust (1 K_4-free colourings within distance 0 checked, 0.0s)
+  A, t=1: robust (29 K_4-free colourings within distance 1 checked, 0.0s)
+  A, t=2: NOT robust, witness flips ((0, 1), (0, 2)) (30 K_4-free colourings within distance 2 checked, 0.0s)
+  B, t=0: K_4-free extension within distance 0: False (Glucose)
+  B, t=1: K_4-free extension within distance 1: False (Glucose)
+colouring B (case (0,2)): 35 red pairs; red degrees [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 8, 8]; automorphisms 16
+  K_4-free: True (brute force), True (verify_robustness.kk_free)
+  A, t=0: robust (1 K_4-free colourings within distance 0 checked, 0.0s)
+  A, t=1: robust (29 K_4-free colourings within distance 1 checked, 0.0s)
+  A, t=2: NOT robust, witness flips ((0, 1), (0, 3)) (30 K_4-free colourings within distance 2 checked, 0.0s)
+  B, t=0: K_4-free extension within distance 0: False (Glucose)
+  B, t=1: K_4-free extension within distance 1: False (Glucose)

@@ -1,0 +1,6 @@
+*.log
+*.aux
+*.out
+*.toc
+__pycache__/
+resources/literature/*.pdf

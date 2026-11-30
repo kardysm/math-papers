@@ -1,0 +1,219 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\title[Zeros within $45^\circ$ and convex coefficient ratios]{Polynomials with zeros within $45^\circ$ of the negative axis\\ have convex coefficient ratios}
+\author{Micha\l{} Kardy\'s}
+\date{Draft of 26 October 2026. This version: 30 October 2026.}
+
+\begin{document}
+
+\begin{abstract}
+For a polynomial $p(t)=\sum_{k=0}^dp_kt^k$ with positive coefficients put $\rho_0=0$ and $\rho_k=p_{k-1}/p_k$. Log-concavity of the coefficients says that $(\rho_k)$ is non-decreasing; Bahls, Devitt-Ryder and Nguyen showed that this holds whenever all zeros lie in the sector $|\arg(-t)|\le\pi/3$. We prove that if all zeros lie in the narrower sector $|\arg(-t)|\le\pi/4$, then $(\rho_0,\rho_1,\dots,\rho_d)$ is convex. The angle $\pi/4$ is sharp. Convexity of the ratios with $\rho_0=0$ implies ultra-log-concavity of order $\infty$ and is implied by Newton's inequalities for real-rooted polynomials. The proof multiplies the factors in one at a time. For linear factors the step has a short proof; for quadratic factors with zeros inside the sector it is reduced to finitely many polynomial identities, which we verify in exact arithmetic. We conjecture that convexity of the coefficient ratios is preserved by every convolution, which would make the quadratic case a one-line computation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $p(t)=\sum_{k=0}^dp_kt^k$ have positive coefficients. Write
+\[
+\rho_0=0,\qquad\rho_k=\frac{p_{k-1}}{p_k}\quad(1\le k\le d)
+\]
+for its \emph{coefficient ratios}. Several classical properties of coefficient sequences are statements about $\rho$:
+\begin{itemize}[leftmargin=2em]
+\item $p$ is \emph{log-concave} (LC) iff $\rho$ is non-decreasing;
+\item $p$ is \emph{ultra-log-concave of order $\infty$} (ULC), i.e.\ $k!\,p_k$ is log-concave, iff $\rho_k/k$ is non-decreasing \cite{Liggett,Pemantle};
+\item if all zeros of $p$ are real (hence negative), Newton's inequalities $\rho_{k+1}/\rho_k\ge\frac{(k+1)(d-k+1)}{k(d-k)}$ hold \cite{HLP}.
+\end{itemize}
+We call $p$ (or its coefficient sequence) \emph{ratio-convex} (RC) if
+\[
+\rho_{k+1}-2\rho_k+\rho_{k-1}\ge0\qquad(1\le k\le d-1),
+\]
+i.e.\ $(\rho_0,\dots,\rho_d)$ is convex with $\rho_0=0$. A convex sequence with $\rho_0=0$ has non-decreasing slopes $\rho_k/k$ from the origin, so
+\[
+\text{real-rooted}\ \Longrightarrow\ \text{RC}\ \Longrightarrow\ \text{ULC}\ \Longrightarrow\ \text{LC},
+\]
+where the first implication follows from Newton's inequalities (Remark~\ref{rem:newton}) and all implications are strict. For example $1+t+t^2/2$, a truncated exponential, is RC with non-real zeros, and $\rho=(0,1,3,4.5)$ is ULC but not RC.
+
+Zeros in a sector around the negative axis give coefficient inequalities. Bahls, Devitt-Ryder and Nguyen \cite{BDN} proved that if every zero of $p$ satisfies $|\arg(-t)|\le\pi/3$, then $p$ is log-concave; the angle is sharp, already for one quadratic factor. See also Medina and Straub \cite{MS}, and Kurtz \cite{Kurtz} and Handelman \cite{Handelman} for the converse direction (coefficient inequalities that force zeros into sectors). Our result is the analogous statement one level up.
+
+\begin{theorem}\label{thm:main}
+Let $p$ have positive coefficients and all zeros in the sector $\{t:|\arg(-t)|\le\pi/4\}$. Then $p$ is ratio-convex: $(\rho_0,\rho_1,\dots,\rho_d)$ is convex.
+\end{theorem}
+
+\begin{proposition}[sharpness]\label{prop:sharp}
+For every $\varphi\in(\pi/4,\pi/2)$ the quadratic $t^2+2\cos\varphi\,t+1$, with zeros $-e^{\pm i\varphi}$, is not ratio-convex.
+\end{proposition}
+
+\begin{proof}
+Here $\rho=(0,\tfrac1{2\cos\varphi},2\cos\varphi)$, and $\rho_2-2\rho_1=(4\cos^2\varphi-2)/(2\cos\varphi)<0$ iff $\varphi>\pi/4$.
+\end{proof}
+
+\begin{corollary}\label{cor:ulc}
+A polynomial with positive coefficients and all zeros in $|\arg(-t)|\le\pi/4$ is ultra-log-concave of order $\infty$: $k\,p_k^2\ge(k+1)\,p_{k-1}p_{k+1}$ for $1\le k\le d-1$.
+\end{corollary}
+
+Corollary~\ref{cor:ulc} alone has a short proof: the ULC threshold for a single quadratic factor is also $\pi/4$, and ULC sequences are closed under convolution (Walkup \cite{Walkup}, Liggett \cite{Liggett}). Theorem~\ref{thm:main} is stronger, and RC is not known to be closed under convolution; we conjecture that it is (Conjecture~\ref{conj:closure}).
+
+\subsection*{Method}
+Write $p$ as a product of linear factors $t+r$ ($r>0$) and quadratic factors $t^2+st+q$ with complex zeros in the sector. Multiplying by a factor acts on coefficient ratios by an explicit local rule (Lemma~\ref{lem:rules}). We show that each such multiplication preserves ratio-convexity: for a linear factor by a short argument (Lemma~\ref{lem:linear}), for a quadratic factor by an exact certificate (Lemma~\ref{lem:quad}). The certificate expresses the relevant second difference, on the polyhedral cone of admissible ratio windows, as a polynomial with non-negative coefficients.
+
+\section{How factors act on ratios}
+
+\begin{lemma}\label{lem:rules}
+Let $p$ have positive coefficients and ratios $\rho_j$ $(0\le j\le d)$, and set $\rho_j=0$ for $j<0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The ratios of $p(t)(t+r)$ are $\rho'_0=0$, $\rho'_{d+1}=\rho_d+r$ and
+\[
+\rho'_j=\rho_j\,\frac{\rho_{j-1}+r}{\rho_j+r}\qquad(1\le j\le d).
+\]
+\item The ratios of $p(t)(t^2+st+q)$ are $\rho'_0=0$ and, for $1\le j\le d$,
+\[
+\rho'_j=\rho_j\,\frac{q+s\rho_{j-1}+\rho_{j-2}\rho_{j-1}}{q+s\rho_j+\rho_{j-1}\rho_j},
+\]
+while $\rho'_{d+1}$ and $\rho'_{d+2}$ are the limits of this expression as $\rho_{d+1}\to\infty$ and then $\rho_{d+2}\to\infty$: $\rho'_{d+1}=(q+s\rho_d+\rho_{d-1}\rho_d)/(s+\rho_d)$ and $\rho'_{d+2}=s+\rho_d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The new coefficients are $p'_j=rp_j+p_{j-1}$. Dividing $p'_{j-1}$ by $p_{j-1}$ and $p'_j$ by $p_j$ gives $p'_{j-1}/p'_j=\rho_j(r+\rho_{j-1})/(r+\rho_j)$. (b) Similarly with $p'_j=qp_j+sp_{j-1}+p_{j-2}$ and $p_{j-2}/p_j=\rho_{j-1}\rho_j$. The top ratios follow from $p'_{d+1}=sp_d+p_{d-1}$ and $p'_{d+2}=p_d$.
+\end{proof}
+
+\section{Linear factors}
+
+\begin{lemma}\label{lem:linear}
+If $p$ is ratio-convex and $r>0$, then $p(t)(t+r)$ is ratio-convex.
+\end{lemma}
+
+\begin{proof}
+Replacing $t$ by $rt$ multiplies all ratios by the same constant, so we may assume $r=1$. Write $x_j=\rho_j$ and $\delta_j=x_j-x_{j-1}$ $(j\ge1)$; by hypothesis $0<\delta_1\le\delta_2\le\dots\le\delta_d$, and we put $\delta_{d+1}=\infty$. By Lemma~\ref{lem:rules}(a),
+\[
+y_j:=\rho'_j=x_{j-1}+\frac{\delta_j}{1+x_j}\qquad(1\le j\le d+1),
+\]
+where for $j=d+1$ the fraction is read as $1$. For $1\le k\le d$ put $a=\delta_{k-1}$ (with $a=0$ if $k=1$), $b=\delta_k$, $c=\delta_{k+1}$ and $X=1+x_k$. Then $0\le a\le b\le c\le\infty$, $X-b=1+x_{k-1}\ge1$, and
+\[
+y_{k+1}-2y_k+y_{k-1}=(b-a)+\frac{c}{X+c}-\frac{2b}X+\frac{a}{X-b},
+\]
+with $y_0=0$ for $k=1$ (where $a=0$ and $X-b=1$). The right-hand side is non-decreasing in $c$ and, since $\partial_a[-a+a/(X-b)]=-1+1/(X-b)\le0$, non-increasing in $a$. Its minimum over the admissible $(a,c)$ is therefore at $a=c=b$:
+\[
+y_{k+1}-2y_k+y_{k-1}\ \ge\ b\Bigl(\frac1{X+b}+\frac1{X-b}-\frac2X\Bigr)=\frac{2b^3}{X(X^2-b^2)}\ \ge\ 0 .\qedhere
+\]
+\end{proof}
+
+\begin{remark}[real-rooted polynomials]\label{rem:newton}
+Lemma~\ref{lem:linear} shows again that real-rooted polynomials are RC. Directly from Newton's inequalities: with $c_k=\frac{(k+1)(d-k+1)}{k(d-k)}$ one has $\rho_{k+1}-\rho_k\ge(c_k-1)\rho_k=\frac{d+1}{k(d-k)}\rho_k$ and $\rho_k-\rho_{k-1}\le(1-c_{k-1}^{-1})\rho_k=\frac{d+1}{k(d-k+2)}\rho_k$ for $k\ge2$, so $\rho_{k+1}-\rho_k\ge\rho_k-\rho_{k-1}$; for $k=1$, $\rho_2-\rho_1\ge\frac{d+1}{d-1}\rho_1\ge\rho_1-\rho_0$.
+\end{remark}
+
+\section{Quadratic factors}
+
+\begin{lemma}\label{lem:quad}
+If $p$ is ratio-convex and $s>0$, $s^2/4<q\le s^2/2$, then $p(t)(t^2+st+q)$ is ratio-convex.
+\end{lemma}
+
+The condition says that the zeros of $t^2+st+q$ are non-real and lie in $|\arg(-t)|\le\pi/4$. (If $q\le s^2/4$ the quadratic splits into two linear factors and Lemma~\ref{lem:linear} applies twice.) Replacing $t$ by $st$ we could take $s=1$; we keep $s$ and write
+\[
+q=s^2\bigl(\tfrac14+v\bigr),\qquad0<v\le\tfrac14 .
+\]
+
+\subsection{The local statement}
+By Lemma~\ref{lem:rules}(b), $\rho'_j$ depends on $\rho_{j-2},\rho_{j-1},\rho_j$. The second difference
+\[
+\Delta_m:=\rho'_{m+1}-2\rho'_m+\rho'_{m-1}
+\]
+therefore depends on $\rho_{m-3},\dots,\rho_{m+1}$, and on $(s,v)$. Ratio-convexity of $p$ (with $\rho_0=0$) implies that on the window $W_m=\{m-4,\dots,m+1\}$, with $\rho_j=0$ for $j\le0$:
+\begin{equation}\label{eq:cone}
+\rho_{j+1}-2\rho_j+\rho_{j-1}\ge0\ \ (j\in W_m\text{ interior},\ j\ge1),\qquad \rho_{j+1}\ge\rho_j,\qquad\rho_j\ge0 .
+\end{equation}
+These linear inequalities in the free variables $\rho_j$, $j\in W_m$, $j\ge1$, define a pointed polyhedral cone $\mathcal C_m$. For $m\ge5$ all six indices are free and the inequalities do not depend on $m$, so up to relabelling $\mathcal C_m=\mathcal C_5$. For $m\le4$ some indices are fixed at $0$ (the \emph{bottom windows}).
+
+\begin{lemma}[local lemma]\label{lem:local}
+For every $m\ge1$, every $\rho\in\mathcal C_m$, every $s>0$ and $0\le v\le\frac14$, $\Delta_m\ge0$. (The denominators in Lemma~\ref{lem:rules}(b) are $\ge q>0$.)
+\end{lemma}
+
+\begin{proof}[Proof (computer-assisted, exact)]
+Let $\mathcal C_m$ have extreme rays $e_1,\dots,e_R$ and write $\rho=\sum_i\lambda_ie_i$ with $\lambda_i\ge0$. Multiply $\Delta_m$ by the three denominators of $\rho'_{m+1},\rho'_m,\rho'_{m-1}$, which are positive. The result is a polynomial $N_m(\lambda,s,v)$. Expand it in the monomials of $(\lambda,s)$, and expand each coefficient, a polynomial in $v$, in the Bernstein basis of $[0,\frac14]$. If every Bernstein coefficient is $\ge0$, then $N_m\ge0$ on $\lambda\ge0$, $s\ge0$, $0\le v\le\frac14$, and hence $\Delta_m\ge0$. Table~\ref{tab:cert} records the outcome for $m=1,\dots,5$; since $\mathcal C_m=\mathcal C_5$ for $m\ge5$, this covers every $m$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+factor & window $m$ & extreme rays & coefficients checked & negative\\
+\midrule
+$t+r$ (cross-check) & 1, 2, 3, $\ge4$ & 2, 3, 4, 5 & 3, 15, 35, 59 & 0\\
+$t^2+st+s^2(\frac14+v)$, $0\le v\le\frac14$ & 1, 2, 3, 4, $\ge5$ & 2, 3, 4, 5, 6 & 7, 66, 235, 614, 1299 & 0\\
+\midrule
+\multicolumn{5}{l}{\emph{negative controls}}\\
+quadratic, $0\le v\le\frac12$ (zeros to $60^\circ$) & $\ge5$ & 6 & 1299 & 19\\
+linear, convexity at $m$ dropped & $\ge4$ & & & 19\\
+quadratic, convexity at $m-1$ dropped & $\ge5$ & & & 316\\
+\bottomrule
+\end{tabular}
+\caption{The exact certificate (script \texttt{checks/sector\_certificate.py}). For the linear factor the window is $\{m-3,\dots,m+1\}$. The controls show that both the sector condition and the convexity hypotheses are used.}\label{tab:cert}
+\end{table}
+
+\begin{proof}[Proof of Lemma~\ref{lem:quad}]
+Let $p$ have degree $d$, so $p'=p\cdot(t^2+st+q)$ has degree $d+2$, and we need $\Delta_m\ge0$ for $1\le m\le d+1$. If $m+1\le d$, all ratios involved are finite and Lemma~\ref{lem:local} applies. For $m\in\{d,d+1\}$ the formulas involve $\rho_{d+1}$ or $\rho_{d+2}$, which are infinite. Extend $p$ by two coefficients: $\rho_{d+1}=\rho_d+L$ and $\rho_{d+2}=\rho_d+2L$ with $L\ge\rho_d-\rho_{d-1}$. The extended sequence $p^{(L)}$ is ratio-convex, so by Lemma~\ref{lem:local} the product $p^{(L)}(t^2+st+q)$ is ratio-convex at all indices $\le d+1$. As $L\to\infty$, $p^{(L)}\to p$ coefficientwise, so the coefficients of $p^{(L)}(t^2+st+q)$ in degrees $0,\dots,d+2$ converge to those of $p'$, which are positive. Hence the ratios converge, and convexity at indices $\le d+1$ passes to the limit.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}
+
+Factor $p(t)=p_d\prod_i(t+r_i)\prod_l(t^2+s_lt+q_l)$, where the $r_i>0$ are the negatives of the real zeros, and the quadratic factors carry the conjugate pairs $-Re^{\pm i\varphi}$ with $0<\varphi\le\pi/4$, so that $s_l=2R\cos\varphi>0$ and $q_l=R^2\in(s_l^2/4,s_l^2/2]$. A positive constant does not change the ratios. Start from the constant polynomial $1$, whose ratio sequence $(0)$ is trivially convex, and multiply in the factors one at a time. Lemmas~\ref{lem:linear} and \ref{lem:quad} show that ratio-convexity is preserved at each step. \qed
+
+\section{A conjecture}
+
+Lemmas~\ref{lem:linear} and \ref{lem:quad} say that multiplication by an RC polynomial of degree at most $2$ preserves ratio-convexity. (Every RC quadratic is either real-rooted or has its zeros within $\pi/4$, by Proposition~\ref{prop:sharp}.) Proposition~\ref{prop:cubic} below extends this to degree $3$. We believe it holds in every degree.
+
+\begin{conjecture}\label{conj:closure}
+If $a=(a_0,\dots,a_p)$ and $b=(b_0,\dots,b_q)$ are positive and ratio-convex, then so is $a*b$.
+\end{conjecture}
+
+If true, Conjecture~\ref{conj:closure} places the RC class between real-rooted and ULC sequences as a convolution-closed class, like the PF$_\infty$, ULC and LC classes (Hoggar \cite{Hoggar}, Walkup \cite{Walkup}, Liggett \cite{Liggett}). It would also give Theorem~\ref{thm:main} with no computation beyond Proposition~\ref{prop:sharp}.
+
+\emph{Evidence.} First, the method of Lemma~\ref{lem:local} extends one degree further.
+
+\begin{proposition}[computer-assisted]\label{prop:cubic}
+If $a$ is ratio-convex and $b$ is a ratio-convex polynomial of degree at most $3$, then $a*b$ is ratio-convex.
+\end{proposition}
+
+\begin{proof}
+Normalise $b_3=1$ and parametrise $b$ by its ratios, which range over the cone of convex sequences $(0,\rho^b_1,\rho^b_2,\rho^b_3)$ (three extreme rays). The ratios of $a*b$ at index $j$ depend on $\rho_{j-3},\dots,\rho_j$, so the second difference at index $m$ depends on the window $\{m-5,\dots,m+1\}$ of $a$'s ratios. Expanding both cones in their extreme rays and clearing denominators, the numerator is a polynomial in the two families of ray weights. For $m=1,\dots,6$ every coefficient is non-negative: $30$, $506$, $2550$, $8437$, $22522$ and $52140$ coefficients, none negative (script \texttt{checks/cubic\_multiplier\_certificate.py}). For $m\ge6$ the window constraints do not depend on $m$. The top windows follow as in the proof of Lemma~\ref{lem:quad}. Degree $\le2$ is Lemmas~\ref{lem:linear} and \ref{lem:quad}.
+\end{proof}
+
+Second, in exact arithmetic we tested $20{,}000$ random pairs of RC sequences of length up to $10$, of four shapes (equal increments, i.e.\ truncated Poisson sequences; two increment levels; increments with large jumps; random increments), and $3{,}000$ random triples: ratio-convexity was never lost (\texttt{checks/rc\_closure\_test.py}). As a control, $64$ of $500$ random polynomials with zeros within $60^\circ$ are not RC. Third, we searched for counterexamples directly. From $1{,}920$ random starts, with both degrees between $4$ and $9$ (beyond Proposition~\ref{prop:cubic}), Nelder--Mead minimised the smallest normalised second difference $(\rho_{k+1}-2\rho_k+\rho_{k-1})/(\rho_{k+1}+\rho_{k-1})$ of $a*b$ over the ray weights of $a$ and $b$. The best optimisers, recomputed in exact arithmetic, are still positive (the smallest is $8\cdot10^{-19}$). They approach $0$ only through degenerate pairs in which one factor has a later ray weight $10^{16}$ to $10^{23}$ times its first, so that its ratios jump sharply (\texttt{checks/rc\_adversarial.py}, \texttt{checks/rc\_adversarial\_exact.py}).
+
+\emph{What fails.} A naive positivity certificate in the coefficients $a_i,b_j$, multiplying by monomials of the natural degree the cubic forms $a_{k-1}a_k^2+a_{k-2}a_ka_{k+1}-2a_{k-1}^2a_{k+1}$ (which are $\ge0$ exactly when $a$ is RC) by monomials, does not exist even for $p=q=2$; any proof has to use the ratio coordinates, as above, or a new idea.
+
+\section*{Acknowledgements and use of computational tools}
+\emph{Use of AI tools.} The author used Claude (Anthropic) and DeepSeek as assistants in this work: for exploratory analysis, symbolic and numerical computation, the drafting and checking of proofs, and the preparation of the manuscript. These systems are not authors. The author takes full responsibility for the content of this paper.
+
+The exact certificates and closure tests are in \texttt{checks/}; the cubic multiplier certificate is \texttt{cubic\_multiplier\_certificate.py}. This result arose in a study of the coefficients of $[z^n]\exp(t(A(z)-1))$ for log-concave $A$.
+
+\begin{thebibliography}{99}
+\bibitem{BDN} P.~Bahls, R.~Devitt-Ryder and T.~Nguyen, The location of roots of logarithmically concave polynomials, preprint (2011), \url{https://ttn.people.clemson.edu/assets/bahlsdevittrydernguyenv2.pdf}.
+\bibitem{Handelman} D.~Handelman, Arguments of zeros of highly log concave polynomials, \emph{Rocky Mountain J. Math.} \textbf{43} (2013), 149--177.
+\bibitem{HLP} G.~H.~Hardy, J.~E.~Littlewood and G.~P\'olya, \emph{Inequalities}, 2nd ed., Cambridge University Press, 1952.
+\bibitem{Hoggar} S.~G.~Hoggar, Chromatic polynomials and logarithmic concavity, \emph{J. Combin. Theory Ser.~B} \textbf{16} (1974), 248--254.
+\bibitem{Kurtz} D.~C.~Kurtz, A sufficient condition for all the roots of a polynomial to be real, \emph{Amer. Math. Monthly} \textbf{99} (1992), 259--263.
+\bibitem{Liggett} T.~M.~Liggett, Ultra logconcave sequences and negative dependence, \emph{J. Combin. Theory Ser.~A} \textbf{79} (1997), 315--325.
+\bibitem{MS} L.~A.~Medina and A.~Straub, On multiple and infinite log-concavity, \emph{Ann. Comb.} \textbf{20} (2016), 125--138.
+\bibitem{Pemantle} R.~Pemantle, Towards a theory of negative dependence, \emph{J. Math. Phys.} \textbf{41} (2000), 1371--1390.
+\bibitem{Walkup} D.~W.~Walkup, P\'olya sequences, binomial convolution and the union of random sets, \emph{J. Appl. Probab.} \textbf{13} (1976), 76--85.
+\end{thebibliography}
+
+\end{document}

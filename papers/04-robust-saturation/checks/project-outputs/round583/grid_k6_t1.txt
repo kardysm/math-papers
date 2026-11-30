@@ -1,0 +1,3 @@
+  it=200
+  it=400
+k=6 t=1 V=25 (grid): NONE after 498 CEGAR iterations (3494.4s)

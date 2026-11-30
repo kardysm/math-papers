@@ -1,0 +1,4 @@
+k=5 t=6 n=28: K_k-free circulants 330, 6-robust 0
+k=5 t=6 n=29: K_k-free circulants 394, 6-robust 2, e.g. D=[1, 4, 5, 6, 7, 9, 13]
+k=5 t=6 n=30: K_k-free circulants 200, 6-robust 0
+k=5 t=6 n=31: K_k-free circulants 370, 6-robust 0

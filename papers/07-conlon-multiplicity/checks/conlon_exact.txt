@@ -1,0 +1,15 @@
+1. ODE residual of the inverse of x_eps:
+   max |dt/dx - RHS| over 25 sample points: 9.18e-41
+2. min of G - F on a grid of 999 points in (0,1): 0.000128291
+3. max |I(u) - ln2 F(2^-u)| at u = 0.1, 0.5, 1, 2, 5, 10: 7.35e-39
+4. t_eps(1): exact formula vs LSODA (checks/conlon_ode.txt):
+   eps=1e-3: exact 0.6992330609457  LSODA 0.6992330609   t_eps(1)-T(1) = 1.123e-6  (eps/ln^2 eps = 2.096e-5)
+   eps=1e-4: exact 0.6992320045598  LSODA 0.6992320046   t_eps(1)-T(1) = 6.636e-8  (eps/ln^2 eps = 1.179e-6)
+   eps=1e-5: exact 0.6992319425853  LSODA 0.6992319426   t_eps(1)-T(1) = 4.385e-9  (eps/ln^2 eps = 7.544e-8)
+   eps=1e-6: exact 0.6992319385113  LSODA 0.6992319385   t_eps(1)-T(1) = 3.114e-10  (eps/ln^2 eps = 5.239e-9)
+   eps=1e-8: exact 0.6992319382017  LSODA 0.6992319382   t_eps(1)-T(1) = 1.804e-12  (eps/ln^2 eps = 2.947e-11)
+5. T(1) = 0.6992319381999072067769846
+   u*   = 0.5161570118361881048120629   u* I(u*) - 1 = 0.0
+   C    = (T(1)(1-T(1)))^(-1/2) = 2.180587473546770389561724
+   2^u*/sqrt(2^u*-1)            = 2.180587473546770389561724
+   2^g(1), g(1) = (u*+w(u*))/2   = 2.180587473546770389561724   g(1) = 1.1247168648157180467

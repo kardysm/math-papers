@@ -1,0 +1,4 @@
+pairs a*b: 20000 tested, RC lost 0
+triples a*b*c: 3000 tested, RC lost 0
+45-degree sector polynomials: 500 tested, not RC: 0  (real-rooted: 100 tested, not RC: 0)
+60-degree sector polynomials (control): 500 tested, not RC: 64 (expected > 0)

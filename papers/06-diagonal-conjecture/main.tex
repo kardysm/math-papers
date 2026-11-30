@@ -1,0 +1,150 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title[Two remarks on the diagonal conjecture]{Two remarks on the diagonal conjecture\\ for Ramsey numbers}
+\author{Micha\l{} Kardy\'s}
+\date{Draft of 24 October 2026; revised 28 October 2026. This version: 26 November 2026.}
+
+\begin{document}
+
+\begin{abstract}
+The diagonal conjecture of Liang, Radziszowski and Xu asserts that $R(s,t)\ge R(s-1,t+1)$ for $3\le s\le t$. It was known for $s\le4$, and for several cases with $s=5$. Using Brada\v{c}'s recent lower bound $R(s,t)\ge c_st^{s-1}/(\log t)^{2s-4}$, we observe that for every fixed $s$ the conjecture holds for all sufficiently large $t$. In the other direction, combined with Brada\v{c}'s off-diagonal bound $R(s,Cs)\ge 2^{(1-1/(2C))s}$, the conjecture on the band $s\le t\le1.366s$ would imply $\liminf_kR(k,k)^{1/k}\ge2^{4-2\sqrt3}=1.4498\ldots$, improving the base $\sqrt2$ of Erd\H{o}s's 1947 lower bound. So the conjecture near the diagonal is at least as hard as improving that base. The argument needs the whole band: the diagonal case $R(t,t)\ge R(t-1,t+1)$ alone does not suffice for it. Both remarks rest on Brada\v{c}'s preprint; for $s\ge5$ the first also follows from OpenAI's sharper preprint bounds.
+\end{abstract}
+
+\maketitle
+
+\section{The diagonal conjecture}
+
+Let $R(s,t)$ denote the two-colour Ramsey number. Liang, Radziszowski and Xu \cite{LRX} formulated the \emph{diagonal conjecture}, prompted by a 2008 claim of Wang \cite{Wang} whose proof they found incorrect:
+\[
+\mathrm{DC}(s,t):\qquad R(s,t)\ \ge\ R(s-1,t+1)\qquad(3\le s\le t),
+\]
+i.e.\ along each antidiagonal $s+t=\mathrm{const}$ the Ramsey numbers decrease away from the diagonal. (They state a multicolour version; the two-colour case is item 2.3(f) of Radziszowski's survey \cite{DS1}.) They observed:
+\begin{itemize}[leftmargin=2em]
+\item $\mathrm{DC}(3,t)$ holds since $R(3,t)>t+1=R(2,t+1)$;
+\item $\mathrm{DC}(4,t)$ holds since $R(4,t)\ge R(3,t)+2t-3$ (Burr, Erd\H{o}s, Faudree and Schelp \cite{BEFS}) while $R(3,t+1)\le R(3,t)+t+1$;
+\item $\mathrm{DC}(5,5)$, $\mathrm{DC}(5,6)$, $\mathrm{DC}(5,7)$ follow from known bounds. In current form \cite{DS1}: $R(5,5)\ge43$, $R(5,6)\ge59$, $R(5,7)\ge80$, against $R(4,6)\le40$, $R(4,7)\le58$, $R(4,8)\le79$.
+\end{itemize}
+This covers every case with $s+t\le12$ except $\mathrm{DC}(6,6)$, which is open ($R(6,6)\ge102$, $R(5,7)\le133$). For fixed $s\ge5$ and large $t$ they pointed to the Bohman--Keevash bound $R(s,t)=\Omega\bigl(t^{(s+1)/2}(\log t)^{1/(s-2)-(s+1)/2}\bigr)$ \cite{BK} as evidence, noting that it ``does not resolve any concrete $\mathrm{DC}(s,t)$ instances''. Indeed the Erd\H{o}s--Szekeres bound gives $R(s-1,t+1)\le\binom{s+t-2}{s-2}=O(t^{s-2})$, and $(s+1)/2\le s-2$ for $s\ge5$, so the comparison of the two bounds is inconclusive. They also expect the diagonal case $R(t,t)\ge R(t-1,t+1)$, $t\ge6$, to be the hardest. Already the diagonal case $\mathrm{DC}(k,k)$, with Walker's inequality $R(k,k)\le4R(k,k-2)+2$ \cite{Walker} (item 2.3(b) of \cite{DS1}), gives
+\begin{equation}\label{eq:walker}
+R(k+1,k+1)\le4R(k+1,k-1)+2\le4R(k,k)+2 .
+\end{equation}
+
+Recently Brada\v{c} \cite{Bradac} proved the following.
+
+\begin{theorem}[{Brada\v{c} \cite[Theorems 1.1 and 1.4]{Bradac}}]\label{thm:bradac}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $s\ge3$ there is $c_s>0$ such that $R(s,k)\ge c_s\,k^{s-1}/(\log k)^{2s-4}$ for all $k\ge2$.
+\item For every fixed $C>1$ and all large enough $s$, $R(s,Cs)\ge\bigl(2^{1-\frac1{2C}}\bigr)^s$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is new in version 3 of \cite{Bradac}. Versions 1 and 2, titled \emph{Nearly tight exponents for off-diagonal Ramsey numbers}, prove only $R(s,k)=\Omega\bigl(k^{s-2}/(\log k)^{2s-6}\bigr)$, which does not suffice for Theorem~\ref{thm:F} below. The author states that the step from $s-2$ to $s-1$ was found by an internal model at OpenAI. Part (b) comes from the author's original construction. Since then two OpenAI preprints \cite{OAIr5,OAIsharp} have shown $R(s,t)\ge t^{s-1}/(\log t)^{s-2+o(1)}$ for every fixed $s\ge5$, which matches the logarithmic exponent of the Ajtai--Koml\'os--Szemer\'edi upper bound; Lin and Zhang \cite{LZ26} and Chen \cite{Chen26} obtain the same for $s=4$.
+
+\section{DC holds far from the diagonal}
+
+\begin{theorem}\label{thm:F}
+For every $s\ge3$ there is $t_0(s)$ such that $R(s,t)\ge R(s-1,t+1)$ for all $t\ge t_0(s)$.
+\end{theorem}
+
+\begin{proof}
+By Erd\H{o}s--Szekeres \cite{ES35}, $R(s-1,t+1)\le\binom{s+t-2}{s-2}\le(t+s)^{s-2}/(s-2)!$. By Theorem~\ref{thm:bradac}(a),
+\[
+\frac{R(s,t)}{R(s-1,t+1)}\ \ge\ c_s\,(s-2)!\;\frac{t^{s-1}}{(t+s)^{s-2}(\log t)^{2s-4}}\ \xrightarrow[t\to\infty]{}\ \infty .\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:F} is a two-line consequence of Theorem~\ref{thm:bradac}(a). We record it because no earlier lower bound was strong enough. The lower-bound exponent must exceed $s-2$, the Erd\H{o}s--Szekeres exponent of $R(s-1,t+1)$. Bohman--Keevash gives $(s+1)/2$, which suffices only for $s\le4$, the cases already proved by elementary means. The bound $k^{s-2}/(\log k)^{2s-6}$ of the first two versions of \cite{Bradac} falls short by its logarithmic factor. Brada\v{c}'s $s-1$ suffices for every $s$. For $s\ge5$ the bounds of \cite{OAIr5,OAIsharp} give Theorem~\ref{thm:F} independently of Theorem~\ref{thm:bradac}(a): the ratio above is then at least $t^{1-o(1)}$. The threshold $t_0(s)$ is not explicit, because $c_s$ is not. If $c_s\ge e^{-O(s)}/(s-2)!$, the same comparison gives $\mathrm{DC}(s,t)$ whenever $s<(1-o(1))\log t/(2\log\log t)$; Theorem~\ref{thm:bradac}(a) is stated for fixed $s$, so this is not claimed. It never reaches the diagonal: there an upper bound for $R(m-1,m+1)$ would have to be compared with a lower bound for $R(m,m)$, and these differ by an exponential factor.
+\end{remark}
+
+\section{DC near the diagonal would beat Erd\H{o}s's lower bound}
+
+Iterating DC along an antidiagonal gives, for $3\le s\le j$,
+\begin{equation}\label{eq:iterate}
+R(j,j)\ge R(j-1,j+1)\ge R(j-2,j+2)\ge\dots\ge R(s,2j-s),
+\end{equation}
+using $\mathrm{DC}(a,b)$ for the pairs $(a,b)=(j-i,j+i)$, $0\le i<j-s$. These satisfy $s+1\le a\le b\le 2j-s-1$.
+
+\begin{theorem}\label{thm:I}
+Let $C^*=\frac{1+\sqrt3}2=1.366\ldots$. If $\mathrm{DC}(s,t)$ holds for all $3\le s\le t\le C^*s$, then
+\[
+\liminf_{k\to\infty}R(k,k)^{1/k}\ \ge\ 2^{4-2\sqrt3}=1.44984\ldots>\sqrt2 .
+\]
+More precisely, for each $C>1$, if $\mathrm{DC}(s,t)$ holds for all $3\le s\le t\le Cs$, then
+\[
+\liminf_{k\to\infty}\tfrac1k\log_2R(k,k)\ \ge\ \varphi(C):=\frac{2-1/C}{1+C},
+\]
+and $\max_{C>1}\varphi(C)=\varphi(C^*)=4-2\sqrt3$.
+\end{theorem}
+
+\begin{proof}
+Fix $C>1$ and, for large $j$, put $s=\lfloor2j/(1+C)\rfloor$, so that $2j-s\ge Cs$. Since $(1+C)s\ge2j-(1+C)$, each pair used in \eqref{eq:iterate} has $b\le2j-s-1\le C(s+1)\le Ca$, so it lies in the band. By \eqref{eq:iterate}, monotonicity of $R$ in its second argument, and Theorem~\ref{thm:bradac}(b),
+\[
+\log_2R(j,j)\ \ge\ \log_2R(s,\lceil Cs\rceil)\ \ge\ \Bigl(1-\frac1{2C}\Bigr)s\ =\ \Bigl(1-\frac1{2C}\Bigr)\frac{2j}{1+C}-O(1).
+\]
+Dividing by $j$ gives $\varphi(C)$. Finally $\varphi'(C)=0$ iff $2C^2-2C-1=0$, i.e.\ $C=C^*$, and $\varphi(C^*)=4-2\sqrt3=0.5359\ldots$, so the base is $2^{0.5359\ldots}=1.44984\ldots$.
+\end{proof}
+
+\begin{remark}\label{rem:I}
+\begin{enumerate}[leftmargin=2em,label=(\arabic*)]
+\item \emph{What the proof uses.} DC is used only on the band $t\le C^*s$, and in the end only through the single inequality $R(j,j)\ge2^{(4-2\sqrt3-o(1))j}$. That is, one needs a graph on $2^{(4-2\sqrt3-o(1))j}$ vertices with clique number and independence number below $j$. Brada\v{c}'s construction gives a graph of this size with clique number below $s\approx0.845j$ and independence number below $C^*s\approx1.155j$. It would suffice to raise the first and lower the second by $0.155j$ each, losing only a factor $2^{o(j)}$ in the number of vertices.
+\item \emph{The first-moment method alone gives nothing.} If Theorem~\ref{thm:bradac}(b) is replaced by the first-moment bound $R(s,Cs)\ge(p_C^{-1/2}+o(1))^s$, where $C=\log p_C/\log(1-p_C)$, then $\varphi_{\rm FM}(C)=-\log_2p_C/(1+C)$, which is at most $\frac12$ with equality only at $C=1$. So Theorem~\ref{thm:I} depends on an improvement off the diagonal, and it must be a large one. By the same argument, a bound $R(s,Cs)\ge b(C)^s$ gives a base above $\sqrt2$ if and only if $b(C)>2^{(1+C)/4}$ for some $C>1$. The first-moment base falls short of this by about $0.080(C-1)^2$ as $C\to1$.
+\begin{itemize}[leftmargin=1.5em]
+\item The explicit gain $\varepsilon(C)$ of Ma, Shen and Xie \cite[\S9]{MSX} is less than $10^{-19}$ times the shortfall, for every $C>1$. No other argument from DC and their bound does better. Let $F(n)$ be the largest value, over the pairs with $s+t\le n$, of their bound, of $2^{k/2}$ for $R(k,k)$ and of $R(2,t)=t$. Then $\min\{F(s+t),\binom{s+t-2}{s-1}\}$ satisfies DC for all $3\le s\le t$, the Erd\H{o}s--Szekeres bound and their bound, and its diagonal is at most $2^{k/2+1/4}$.
+\item Hunter, Milojevi\'c and Sudakov \cite{HMS} and Lin and Niu \cite{LN} give no explicit gain near $C=1$. Their explicit gains are a factor tending to $e^{1/24}$, stated only for large $C$, and such a factor would clear the threshold only for $C<2.05$.
+\end{itemize}
+Of the lower bounds we know, only Brada\v{c}'s clears the threshold.
+\item \emph{A consequence for the conjecture.} Contrapositively, a proof that $R(k,k)\le1.4498^k$ for infinitely many $k$ would disprove DC, indeed DC on the band $t\le C^*s$. Theorem~\ref{thm:I} also suggests why DC near the diagonal has resisted: a proof of it on that band would improve the base of the diagonal Ramsey lower bound, which has stood since 1947.
+
+The diagonal case $R(t,t)\ge R(t-1,t+1)$ alone does not suffice for this argument. Off the diagonal, take the largest of the following lower bounds:
+\begin{itemize}[leftmargin=1.5em]
+\item Theorem~\ref{thm:bradac}, with $c_s=2^{-s^2}$ in (a) and (b) imposed for every $s$;
+\item the near-diagonal bound of \cite[Theorem~1.5]{Bradac};
+\item the bound of \cite{MSX}.
+\end{itemize}
+Then, for $t=3,4,\dots$ in turn, raise the value at $(t,t)$ to the value at $(t-1,t+1)$, keeping the function symmetric and non-decreasing. The result satisfies:
+\begin{itemize}[leftmargin=1.5em]
+\item $\mathrm{DC}(t,t)$ for every $t$ and all these lower bounds, and, checked for $s,t\le121$, the Erd\H{o}s--Szekeres bound and recursion and Walker's inequality;
+\item diagonal values of size $2^{k/2+O(\log k)}$, because on the square $s,t\le k+1$ all these bounds are that small, so its base is $\sqrt2$.
+\end{itemize}
+As Theorem~\ref{thm:I} requires, it violates DC on the band.
+\item \emph{The bounded ratio.} By \eqref{eq:walker}, the diagonal case $\mathrm{DC}(k,k)$ alone gives $R(k+1,k+1)\le4R(k,k)+2$. Unconditionally, $R(k+1,k+1)\le50R(k,k)$ for all $k$ is proved in a companion paper.
+\end{enumerate}
+\end{remark}
+
+The script \texttt{checks/counterexamples.py} (output \texttt{checks/counterexamples.txt}) checks the numbers in Remark~\ref{rem:I}(2) in 50-digit arithmetic. These are the threshold, the constant of \cite{MSX} for all $C>1$ (on a grid down to $C-1=10^{-10}$, with explicit bounds as $C\to1$ and for $C\ge4$), and the range $C<2.05$. On $s,t\le120$ it also checks every stated property of the two functions in Remark~\ref{rem:I}(2) and (3), with both readings $\lfloor Cs\rfloor$ and $\lceil Cs\rceil$ of $R(s,Cs)$.
+
+\section*{Acknowledgements and use of computational tools}
+\emph{Use of AI tools.} The author used Claude (Anthropic) and DeepSeek as assistants in this work: for exploratory analysis, symbolic and numerical computation, the drafting and checking of proofs, and the preparation of the manuscript. These systems are not authors. The author takes full responsibility for the content of this paper.
+
+Both results depend on Brada\v{c}'s preprint \cite{Bradac} (version 3, June 2026), which had not been refereed at the time of writing; the arXiv version was still v3 on 26 November 2026. Theorem~\ref{thm:F} uses the part of it which its author reports was found by an internal model at OpenAI. For $s\ge5$ it also follows from \cite{OAIr5,OAIsharp}, which are likewise unrefereed. The numerical checks are in \texttt{checks/counterexamples.py}.
+
+\begin{thebibliography}{99}
+\bibitem{BK} T.~Bohman and P.~Keevash, The early evolution of the $H$-free process, \emph{Invent. Math.} \textbf{181} (2010), 291--336.
+\bibitem{Bradac} D.~Brada\v{c}, Off-diagonal Ramsey numbers, arXiv:2605.28793v3 (2026).
+\bibitem{BEFS} S.~A.~Burr, P.~Erd\H{o}s, R.~J.~Faudree and R.~H.~Schelp, On the difference between consecutive Ramsey numbers, \emph{Utilitas Math.} \textbf{35} (1989), 115--118.
+\bibitem{Chen26} K.~Chen, A note on the logarithmic exponent of Ramsey number $r(4,t)$, arXiv:2610.15293 (2026).
+\bibitem{ES35} P.~Erd\H{o}s and G.~Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\bibitem{HMS} Z.~Hunter, A.~Milojevi\'c and B.~Sudakov, Gaussian random graphs and Ramsey numbers, arXiv:2512.17718v2 (2026).
+\bibitem{LRX} M.~Liang, S.~Radziszowski and X.~Xu, On a diagonal conjecture for classical Ramsey numbers, \emph{Discrete Appl. Math.} \textbf{267} (2019), 195--200; arXiv:1810.11386.
+\bibitem{LN} Q.~Lin and L.~Niu, Sharper Ramsey lower bounds from refined Gaussian estimates, arXiv:2605.25843v2 (2026).
+\bibitem{LZ26} Q.~Lin and Q.~Zhang, The logarithmic exponent of the Ramsey number $r(4,t)$, arXiv:2610.17891 (2026).
+\bibitem{MSX} J.~Ma, W.~Shen and S.~Xie, An exponential improvement for Ramsey lower bounds, arXiv:2507.12926v2 (2026).
+\bibitem{OAIr5} OpenAI, The sharp logarithmic exponent of $r(5,t)$, OpenAI Math Release preprint (24 September 2026), \url{https://github.com/openai/math/blob/main/preprints/The-Sharp-Logarithmic-Exponent-of-r-5-t-September-24-2026/paper.pdf}.
+\bibitem{OAIsharp} OpenAI, Sharp logarithmic exponents for fixed off-diagonal Ramsey numbers, OpenAI Math Release preprint (24 September 2026), \url{https://github.com/openai/math/blob/main/preprints/Sharp-Logarithmic-Exponents-for-Fixed-Off-Diagonal-Ramsey-Numbers-September-24-2026/paper.pdf}.
+\bibitem{DS1} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.} Dynamic Survey DS1, revision \#18 (2026).
+\bibitem{Walker} K.~Walker, Dichromatic graphs and Ramsey numbers, \emph{J. Combin. Theory} \textbf{5} (1968), 238--243.
+\bibitem{Wang} R.~Wang, Another definition for Ramsey numbers, in \emph{Int. Symp. Information Science and Engineering}, vol.~2, IEEE (2008), 405--409.
+\end{thebibliography}
+
+\end{document}

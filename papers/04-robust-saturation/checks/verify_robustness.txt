@@ -1,0 +1,4 @@
+k=4 n=13 D=[1, 2, 4]: K_k-free and robustness d = 2   (0.0s)
+k=5 n=22 D=[2, 4, 5, 6, 7, 9]: K_k-free and robustness d = 1   (0.4s)
+k=5 n=26 D=[2, 3, 4, 6, 7, 9, 10, 11]: K_k-free and robustness d = 2   (3.1s)
+k=5 n=28 D=[1, 2, 4, 5, 7, 8, 9]: K_k-free and robustness d = 5   (203.6s)

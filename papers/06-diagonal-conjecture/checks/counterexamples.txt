@@ -1,0 +1,111 @@
+
+====================================================================================================
+0. Known-answer row: Theorem I with Bradac Thm 1.4, b(C) = 2^(1-1/(2C))
+====================================================================================================
+  argmax phi = 1.3660254037844386468   (1+sqrt3)/2 = 1.3660254037844386468
+  max phi    = 0.53589838486224541295   4-2sqrt3   = 0.53589838486224541295
+  base       = 1.4498447105630909353   (paper: 1.44984...)
+  Bradac b(C*)/T(C*) = 1.02987428817  > 1, so Bradac clears the Part 1 threshold (as it must)
+
+====================================================================================================
+1. Threshold for Theorem I's chain
+====================================================================================================
+  DC gives R(j,j) >= R(s, 2j-s). With R(s,Cs) >= b(C)^s and s = 2j/(1+C):
+      (1/j) log2 R(j,j) >= 2 log2 b(C) / (1+C),
+  which exceeds 1/2 (base > sqrt 2) iff  b(C) > T(C) := 2^((1+C)/4).
+  First moment: b = p_C^(-1/2) <= T(C), equality only at C = 1 (Remark 2(2), first sentence).
+  So an improvement p_C^(-1/2) + eps(C) helps iff eps(C) > G(C) := T(C) - p_C^(-1/2) for some C > 1.
+  Part 3 shows this is also necessary for ANY argument from DC + the bound, not just this chain.
+
+====================================================================================================
+2. Claim A, Ma-Shen-Xie: eps(C) against the gap G(C)
+====================================================================================================
+  as C = 1+a -> 1:  G ~ 0.0800658 a^2,  eps ~ 4.9627e-21 a^2,  ratio -> 6.19828e-20
+  (erdos77 Round 26 used f = 1/x^2 - 1/(1-x)^2: eps ~ 6.39135e-20 a^2; MSX's f has C in the second term, 12.88x smaller)
+
+               C          p_C       f(p_C)       eps(C)         G(C)        eps/G
+    1.0000000001          0.5  1.54518e-10    4.963e-41    8.007e-22    6.198e-20
+   1.00000000112          0.5   1.72461e-9    6.182e-39    9.974e-20    6.198e-20
+   1.00000001246          0.5   1.92488e-8    7.701e-37    1.242e-17    6.198e-20
+   1.00000013904   0.49999998    2.1484e-7    9.594e-35    1.548e-15    6.198e-20
+   1.00000155185   0.49999973   2.39788e-6    1.195e-32    1.928e-13    6.198e-20
+   1.00001732051     0.499997   2.67633e-5    1.489e-30    2.402e-11    6.198e-20
+    1.0001933182    0.4999665  0.000298711    1.854e-28     2.992e-9    6.198e-20
+   1.00215766928   0.49962651   0.00333398    2.308e-26     3.725e-7    6.196e-20
+   1.02408224685   0.49587641    0.0372134    2.842e-24     4.607e-5    6.169e-20
+   1.26878753795   0.45883271     0.417601    3.136e-22     0.005348    5.863e-20
+             4.0   0.27550804      5.55375    1.538e-20       0.4732    3.251e-20
+
+  on 1+1e-10 <= C <= 4 (1301 points): f(p_C) > 0: True;  G > 0: True;  max eps/G = 6.19828e-20 at C = 1.0;  b(C) increasing: True
+  tail C >= 4: eps(C) <= E* = 3.744e-19;  p_C > 1/C there ((1-1/C)^C > 1/C), so
+    G(C) >= 2^((1+C)/4) - sqrt(C), increasing, and = 0.3784 at C = 4  >>  E*
+  => for every C > 1, MSX's b(C) = p_C^(-1/2) + eps(C) < T(C): under DC, Theorem I's chain with MSX gives
+     sup_C 2 log2 b(C)/(1+C) = 1/2, approached only as C -> 1. Base exactly sqrt 2. Claim A fails for MSX.
+
+====================================================================================================
+3. Model A: DC everywhere + MSX's bound for every s, and f(k,k) = 2^(k/2)
+====================================================================================================
+  Model A: box 1..120; required-property violations: none
+    bonus (not required): Erdos-Szekeres recursion violations 92, Walker violations 0
+      recursion misses (s <= t) lie at s = 3..7, s/(s+t) <= 0.103: where f switches from the binomial to F
+    DC checked on 6903 cells (all 3 <= s <= t, t+1 <= 120)
+        k    log2 f(k,k) - k/2     f(k,k)^(1/k)
+       10             0.179694      1.431938386
+       20             0.214102       1.42474634
+       40             0.231844      1.419906669
+       60             0.237848       1.41810478
+       80             0.240868       1.41716805
+      100             0.242685      1.416594506
+      120             0.243899      1.416207336
+  Why it holds for every k (not only the box): f = min(F(s+t), binom) is constant on antidiagonals where F binds
+  and the binomial grows towards the diagonal, so DC holds; F is a running maximum, so f is monotone; f >= every
+  assumed bound because F is the antidiagonal maximum of the bounds and every bound is <= binom. By Part 2,
+  s*log2 b((t+1)/s) < (s+t+1)/4 for every s < t, so F(2k) <= k/2 + 1/4 for every k.
+  Hence DC + MSX (even for every s) is consistent with base sqrt 2: Claim A fails for MSX by any argument.
+
+====================================================================================================
+4. Claim A, HMS and Lin-Niu: where their explicit bounds live
+====================================================================================================
+  e^(1/24) p_C^(-1/2) > T(C) only for 1 < C < 2.0453488
+  HMS Thm A.1 (the e^(1/24) bound) is stated 'for every sufficiently large constant C' with no threshold;
+  its proof takes p = p_C + 1/C:
+    C = 2: p_C + 1/C = 0.881966
+    C = 3: p_C + 1/C = 0.651006
+    C = 5: p_C + 1/C = 0.445122
+    C = 6: p_C + 1/C = 0.388577
+       C   needed factor T/p^-1/2   HMS/Lin-Niu large-C factor
+       3                1.1272483 e^(1/24)(1+Theta(1/log C)) -> 1.0425
+       5                1.4003495 e^(1/24)(1+Theta(1/log C)) -> 1.0425
+      10                2.7319353 e^(1/24)(1+Theta(1/log C)) -> 1.0425
+      20                  12.3958 e^(1/24)(1+Theta(1/log C)) -> 1.0425
+      50                1630.3406 e^(1/24)(1+Theta(1/log C)) -> 1.0425
+  The needed factor grows like 2^(C/4)/sqrt(C/log C); the explicit factors tend to e^(1/24). Near C = 1 both
+  papers give only eps = Omega((C-1)^2) with no explicit constant (HMS Sec. 1; Bradac v3 after Thm 1.4;
+  Lin-Niu's remark concedes C -> 1+ to Bradac). So for HMS and Lin-Niu, Claim A is unsupported; for MSX it is false.
+
+====================================================================================================
+5. Model B: the diagonal case DC(t,t) for every t is consistent with base sqrt 2
+====================================================================================================
+  diagonal lifted and re-closed in 1 rounds
+  Model B: box 1..121; required-property violations: none
+    bonus (not required): Erdos-Szekeres recursion violations 0, Walker violations 0
+    DC(t,t) checked for 3 <= t <= 120; DC(s,t) with s < t fails at 971 cells, 443 of them in the band s >= 0.8t, s >= 60 that Theorem I uses, e.g. (log2 values)
+      f(60,61) = 34.455862  <  f(59,62) = 34.863677
+      f(78,84) = 46.111938  <  f(77,85) = 46.408507
+      f(91,96) = 52.427737  <  f(90,97) = 52.776936
+      f(102,106) = 57.651299  <  f(101,107) = 58.037299
+        k    log2 f(k,k) - k/2   log2 k   f(k,k)^(1/k)  sqrt2 * k^(1/k)
+       10              1.50501    3.322       1.569713        1.7803894
+       20              2.69997    4.322      1.5529361        1.6427312
+       40              3.79143    5.322      1.5102482        1.5508382
+       60              4.40605    5.907      1.4880615        1.5140871
+       80              4.83577    6.322      1.4747262        1.4938384
+      100              5.16646    6.644      1.4657759        1.4808634
+      120              5.43532    6.907       1.459318        1.4717753
+    (f(k,k)^(1/k) <= sqrt2 * k^(1/k) -> sqrt 2; the excess is the polynomial factor s/e of Bradac 1.5)
+  Why the base is sqrt 2 for every k: f(k,k) is the largest assumed bound on the box s' <= k, t' <= k+1.
+  There, Bradac 1.4 is <= k/2 + 1; Bradac 1.5 is <= k/2 + log2 k; MSX is <= (s'+t'+1)/4 <= k/2 + 1/2 (Part 2); Bradac 1.1
+  with c_s = 2^(-s^2) is <= (log2 k)^2/4. So log2 f(k,k) = k/2 + O(log k). Since Model B obeys Bradac 1.4 and has
+  base sqrt 2, Theorem I says it must violate DC somewhere; it does, off the diagonal (listed above).
+
+All assertions passed. 8611 MSX ratios evaluated. Time 10.2 s.

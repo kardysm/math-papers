@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Twierdzenie}
+\newtheorem{lemma}[theorem]{Lemat}
+\newtheorem{corollary}[theorem]{Wniosek}
+\newtheorem{proposition}[theorem]{Stwierdzenie}
+\theoremstyle{definition}
+\newtheorem{definition}{Definicja}
+\theoremstyle{remark}
+\newtheorem{remark}{Uwaga}
+\newtheorem{example}{Przykład}
+
+\newcommand{\lc}{\le_{\mathrm{lc}}}
+\newcommand{\lr}{\le_{\mathrm{lr}}}
+\newcommand{\st}{\le_{\mathrm{st}}}
+\newcommand{\nb}{\mathrm{nb}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+
+\renewcommand{\datename}{\textit{Data}:}
+\setlength{\emergencystretch}{3em}
+
+\title[Pot\k{e}gi splotowe i rozk\l{}ad ujemny dwumianowy]{Pot\k{e}gi splotowe ci\k{a}gu logarytmicznie wkl\k{e}s\l{}ego\\ s\k{a} logarytmicznie wkl\k{e}s\l{}e wzgl\k{e}dem\\ rozk\l{}adu ujemnego dwumianowego}
+\author{Micha\l{} Kardy\'s}
+\date{Wersja robocza z 24 października 2026 r. Ta wersja: 30 października 2026 r. Przekład polski wersji angielskiej z tego dnia; w razie rozbieżności rozstrzyga wersja angielska.}
+
+\begin{document}
+
+\begin{abstract}
+Dla funkcji prawdopodobieństwa na $\{0,1,\dots\}$ piszemy $f\lc g$, jeśli $f_i/g_i$ jest ciągiem logarytmicznie wklęsłym. Yu (Bernoulli, 2010) zapytał o warunki, przy których z $f\lc f'$ i $g\lc g'$ wynika $f*g\lc f'*g'$, oraz o ciekawe nietrywialne przypadki tej implikacji; znane są dwa: twierdzenie Liggetta o ciągach ultralogarytmicznie wklęsłych i twierdzenie Davenporta i Pólyi. Dowodzimy, że jeśli $f$ jest logarytmicznie wklęsła i $f_0>0$, to $f^{*N}\lc\nb(N,r)$ dla każdej liczby całkowitej $N\ge1$, gdzie $\nb(N,r)$ to rozkład ujemny dwumianowy. Innymi słowy, współczynniki $B_j(N)$ szeregu $A(z)^N$, dla logarytmicznie wklęsłego ciągu $A$, mają tę własność, że $B_j(N)/\binom{N+j-1}{j}$ jest logarytmicznie wklęsłe względem $j$. Pokazujemy też, że ta tablica jest logarytmicznie wklęsła względem $N$ i całkowicie dodatnia rzędu drugiego względem $(j,N)$. Dowód łączy urnę Pólyi z porządkami ilorazu wiarygodności. Oba założenia są konieczne: teza nie zachodzi dla niecałkowitych $N$ ani dla splotów dwóch różnych rozkładów logarytmicznie wklęsłych.
+\end{abstract}
+
+\maketitle
+
+\section{Wstęp}
+
+Nieujemny ciąg $u=(u_i)_{i\ge0}$ jest \emph{logarytmicznie wklęsły}, jeśli jego nośnik jest przedziałem i $u_i^2\ge u_{i-1}u_{i+1}$ dla wszystkich $i$. Za Whittem \cite{Whitt} i Yu \cite{Yu10}, dla funkcji prawdopodobieństwa $f,g$ na $\mathbb Z_{\ge0}$ piszemy $f\lc g$ (\emph{$f$ jest logarytmicznie wklęsła względem $g$}), jeśli nośniki $f$ i $g$ są przedziałami, $\operatorname{supp}f\subseteq\operatorname{supp}g$ oraz $\log(f_i/g_i)$ jest wklęsła na $\operatorname{supp}f$. Gdy $g$ jest rozkładem geometrycznym, $f\lc g$ oznacza po prostu, że $f$ jest logarytmicznie wklęsła; gdy $g$ jest rozkładem dwumianowym $\mathrm{bi}(k,p)$ lub rozkładem Poissona, $f\lc g$ oznacza, że $f$ jest ultralogarytmicznie wklęsła rzędu $k$ lub rzędu $\infty$ \cite{Pemantle,Liggett}. Piszemy
+\[
+\nb(N,r)_i=\binom{N+i-1}{i}r^N(1-r)^i\qquad(i\ge0)
+\]
+dla funkcji prawdopodobieństwa rozkładu ujemnego dwumianowego; zatem $\nb(1,r)$ jest rozkładem geometrycznym, a $\nb(N,r)$ jego $N$-krotną potęgą splotową.
+
+Zachowanie relacji $\lc$ przy splocie to naturalne pytanie. Znane są dwa wyniki. Liggett \cite{Liggett} udowodnił, że z $f\lc\mathrm{bi}(k,p)$ i $g\lc\mathrm{bi}(m,p)$ wynika $f*g\lc\mathrm{bi}(k+m,p)$, a Davenport i Pólya \cite{DP49} udowodnili, w postaci podanej przez Yu, że z $\nb(k,r)\lc f$ i $\nb(m,r)\lc g$ wynika $\nb(k+m,r)\lc f*g$. Yu \cite[s.~466]{Yu10} sformułował ogólne pytanie następująco:
+
+\begin{quote}
+An open problem is to determine general conditions that ensure
+\begin{equation}\label{eq:yu}
+f\lc f',\quad g\lc g'\quad\Longrightarrow\quad f*g\lc f'*g'. \tag{2.9}
+\end{equation}
+\dots\ It is reasonable to ask whether there exist other interesting and non-trivial instances of \eqref{eq:yu}.
+\end{quote}
+
+Twierdzenie Liggetta to \eqref{eq:yu} z dwumianowymi $f',g'$ o tym samym $p$, a twierdzenie Davenporta--Pólyi to \eqref{eq:yu} z ujemnymi dwumianowymi $f,g$ o tym samym $r$. Brakuje kombinacji z ujemnymi dwumianowymi $f',g'$: czy splot rozkładów logarytmicznie wklęsłych jest logarytmicznie wklęsły względem rozkładu ujemnego dwumianowego? Dla dwóch różnych rozkładów odpowiedź jest negatywna (Przykład~\ref{ex:nonid}). Dla identycznych rozkładów jest pozytywna.
+
+\begin{theorem}\label{thm:main}
+Niech $f$ będzie logarytmicznie wklęsłą funkcją prawdopodobieństwa na $\mathbb Z_{\ge0}$ z $f_0>0$ i niech $r\in(0,1)$. Wtedy
+\[
+f^{*N}\lc\nb(N,r)\qquad\text{dla każdej liczby całkowitej }N\ge1 .
+\]
+\end{theorem}
+
+Równoważnie, w języku ciągów: niech $a=(a_0,a_1,\dots)$ będzie ciągiem logarytmicznie wklęsłym z $a_0=1$, niech $A(z)=\sum_ia_iz^i$ i niech
+\[
+B_j(N)=[z^j]A(z)^N,\qquad \psi_j(N)=\frac{B_j(N)}{\binom{N+j-1}{j}}\qquad(N\ge1,\ j\ge0).
+\]
+(Tutaj $A$ jest formalnym szeregiem potęgowym. Jeśli $f$ jest funkcją prawdopodobieństwa z $f_0>0$ i $a_i=f_i/f_0$, to $f^{*N}_j=f_0^NB_j(N)$, a $f^{*N}\lc\nb(N,r)$ oznacza dokładnie, że $\psi_j(N)$ jest logarytmicznie wklęsłe względem $j$.) Wielkość $\psi_j(N)$ ma prosty sens: jest to średnia z $\prod_{m=1}^Na_{X_m}$ po $\binom{N+j-1}{j}$ słabych kompozycjach $(X_1,\dots,X_N)$ liczby $j$ (czyli uporządkowanych rozkładach na nieujemne składniki), wybieranych jednostajnie. Twierdzenie~\ref{thm:main} jest pierwszą częścią następującego twierdzenia.
+
+\begin{theorem}\label{thm:array}
+Niech $a$ będzie ciągiem logarytmicznie wklęsłym z $a_0=1$. Dla wszystkich liczb całkowitych $N\ge1$ i $j\ge1$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\psi_j(N)^2\ge\psi_{j-1}(N)\,\psi_{j+1}(N)$;
+\item $\psi_{j+1}(N+1)\,\psi_j(N)\ge\psi_{j+1}(N)\,\psi_j(N+1)$, i zachodzi to także dla $j=0$;
+\item $\psi_j(N)^2\ge\psi_j(N-1)\,\psi_j(N+1)$ dla $N\ge2$.
+\end{enumerate}
+Dla geometrycznego $a$, $a_i=c^i$, wszędzie zachodzi równość, a wtedy $\psi_j(N)=c^j$.
+\end{theorem}
+
+Tablica $(\psi_j(N))$ jest więc logarytmicznie wklęsła względem każdej zmiennej i całkowicie dodatnia rzędu drugiego (TP$_2$, równoważnie logarytmicznie supermodularna). Własność (2) mówi, że $j\mapsto\psi_j(N+1)/\psi_j(N)$ jest niemalejące: unormowany rozkład $f^{*(N+1)}$ dominuje unormowany rozkład $f^{*N}$ w porządku ilorazu wiarygodności.
+
+\begin{remark}[założenia są potrzebne]\label{rem:needed}
+\emph{Całkowitość $N$.} Dla $A(z)=1+z$ i rzeczywistego $N$ mamy $B_3(N)=\binom N3$, a nierówność $j(N+j)B_j^2\ge(j+1)(N+j-1)B_{j-1}B_{j+1}$ (równoważna (1)) ma przy $j=3$ znak $(N-1)^2(N-2)$, więc nie zachodzi dla $1<N<2$; już $B_3(3/2)=-\frac1{16}<0$.
+
+\emph{Identyczne składniki.} Zob.\ Przykład~\ref{ex:nonid}: wersja Twierdzenia~\ref{thm:main} dla nieidentycznych składników jest fałszywa.
+\end{remark}
+
+\begin{example}\label{ex:nonid}
+Niech $f_i\propto p^i$ i $g_i\propto q^i$, gdzie $0<q<p<1$. Oba rozkłady są geometryczne, więc logarytmicznie wklęsłe, zatem $f\lc\nb(1,r)$ i $g\lc\nb(1,r)$. Jednak
+\[
+\frac{(f*g)_j}{\nb(2,r)_j}\ \propto\ \frac1{j+1}\sum_{i=0}^jp^iq^{j-i}=\frac{1}{p-q}\int_q^pt^j\,dt,
+\]
+a to jest ciąg momentów, więc z nierówności Cauchy'ego--Schwarza ściśle logarytmicznie wypukły. Zatem $f*g\not\lc\nb(2,r)$.
+\end{example}
+
+\section{Oznaczenia i dwie tożsamości}
+
+W całej pracy $a$ jest ciągiem logarytmicznie wklęsłym z $a_0=1$. Piszemy $a_i=\prod_{m\le i}\rho_m$, gdzie $\rho_1\ge\rho_2\ge\dots\ge0$; to znaczy $\rho_m=a_m/a_{m-1}$ na nośniku i $\rho_m=0$ poza nim. Wtedy
+\begin{equation}\label{eq:rho}
+\rho_{k+1}a_k=a_{k+1}\qquad(k\ge0).
+\end{equation}
+Z $A^N=A\cdot A^{N-1}$ i $(A^N)'=NA^{N-1}A'$ dostajemy dla $N\ge1$ i wszystkich $i$
+\begin{equation}\label{eq:ids}
+\sum_ka_kB_{i-k}(N-1)=B_i(N),\qquad N\sum_kk\,a_kB_{i-k}(N-1)=i\,B_i(N),
+\end{equation}
+przy czym $B(0)=\delta_0$. Dla każdej liczby całkowitej $M\ge0$ ciąg $B(M)=(B_i(M))_i$ jest logarytmicznie wklęsły i ma nośnik będący przedziałem, bo splot zachowuje logarytmiczną wklęsłość \cite{Hoggar}. Korzystamy z elementarnego wniosku: dla logarytmicznie wklęsłego $u$ o nośniku będącym przedziałem i liczb całkowitych $x'\le x\le y\le y'$ takich, że $x+y=x'+y'$, zachodzi
+\begin{equation}\label{eq:spread}
+u_xu_y\ge u_{x'}u_{y'} .
+\end{equation}
+Dla funkcji prawdopodobieństwa $p,q$ na $\{0,1,\dots\}$ piszemy $q\lr p$, jeśli $p(k)q(l)\ge p(l)q(k)$ dla wszystkich $k>l$, oraz $q\st p$ dla zwykłego porządku stochastycznego; z $q\lr p$ wynika $q\st p$ \cite{SS}.
+
+\section{Trzy lematy}
+
+\begin{lemma}[dodanie kuli]\label{lem:A}
+Niech $N\ge1$ i $B_j(N)>0$; określmy
+\[
+q^N_j(k)=\frac{N(k+1)\,a_k\,B_{j-k}(N-1)}{(N+j)\,B_j(N)}\qquad(k=0,\dots,j).
+\]
+Wtedy $q^N_j$ jest rozkładem prawdopodobieństwa i
+\[
+\frac{\psi_{j+1}(N)}{\psi_j(N)}=\sum_{k=0}^j\rho_{k+1}\,q^N_j(k).
+\]
+\end{lemma}
+
+\begin{proof}
+Z \eqref{eq:ids} dla $i=j$ mamy $\sum_kN(k+1)a_kB_{j-k}(N-1)=jB_j(N)+NB_j(N)$, więc $q^N_j$ sumuje się do $1$. Z \eqref{eq:rho} i \eqref{eq:ids} dla $i=j+1$ mamy $\sum_kN(k+1)\rho_{k+1}a_kB_{j-k}(N-1)=N\sum_{k'}k'a_{k'}B_{j+1-k'}(N-1)=(j+1)B_{j+1}(N)$. Wreszcie $\psi_{j+1}(N)/\psi_j(N)=(j+1)B_{j+1}(N)/((N+j)B_j(N))$.
+\end{proof}
+
+\begin{remark}[urna]
+Słabą kompozycję liczby $j$ na $N$ pudełek, wybraną jednostajnie, powiększamy za pomocą urny Pólyi: nowa kula trafia do pudełka $m$ z prawdopodobieństwem $(X_m+1)/(N+j)$. Wynik ma rozkład jednostajny na słabych kompozycjach liczby $j+1$. Przy mierze z wagą $\prod_ma_{X_m}$, $q^N_j$ jest rozkładem zawartości pudełka, do którego trafia nowa kula, a waga zyskuje czynnik $\rho_{\mathrm{content}+1}$ (gdzie content to ta zawartość). Lemat~\ref{lem:A} wyraża właśnie to.
+\end{remark}
+
+\begin{lemma}[dwa porządki]\label{lem:B}
+Gdy tylko poniższe rozkłady są określone,
+\textup{(i)} $q^N_j\lr q^N_{j+1}$, oraz \textup{(ii)} $q^{N+1}_j\lr q^N_j$.
+\end{lemma}
+
+\begin{proof}
+(i) Dla $k>l$, po skróceniu dodatnich czynników, nierówność $q^N_{j+1}(k)q^N_j(l)\ge q^N_{j+1}(l)q^N_j(k)$ przyjmuje postać $B_{j+1-k}(N-1)B_{j-l}(N-1)\ge B_{j+1-l}(N-1)B_{j-k}(N-1)$ (lub jest trywialna, gdy $a_ka_l=0$). Przy $x=j-k<y=j-l$ jest to $B_{x+1}B_y\ge B_{y+1}B_x$, czyli \eqref{eq:spread} dla logarytmicznie wklęsłego $B(N-1)$.
+
+(ii) Podobnie $q^{N+1}_j\lr q^N_j$ sprowadza się do tego, że $i\mapsto B_i(N)/B_i(N-1)$ jest niemalejące tam, gdzie jest określone, tj.\ $B_P(N)B_p(N-1)\ge B_p(N)B_P(N-1)$ dla $p<P$. Z \eqref{eq:ids}
+\[
+B_P(N)B_p(N-1)-B_p(N)B_P(N-1)=\sum_ka_k\bigl[B_{P-k}(N-1)B_p(N-1)-B_{p-k}(N-1)B_P(N-1)\bigr],
+\]
+a każdy nawias jest $\ge0$ na mocy \eqref{eq:spread}: para $\{p-k,P\}$ jest bardziej rozstawiona niż $\{P-k,p\}$ i ma tę samą sumę.
+\end{proof}
+
+\begin{lemma}[dodanie pudełka]\label{lem:C}
+Jeśli $a_k>0$ dla wszystkich $k\le j$, to
+\[
+\frac{\psi_j(N+1)}{\psi_j(N)}=\sum_{k=0}^j\gamma(k)\,q^N_j(k),\qquad\gamma(x)=\frac{(a*a)_x}{(x+1)\,a_x},
+\]
+a $\gamma$ jest niemalejąca na $\{0,\dots,j\}$.
+\end{lemma}
+
+\begin{proof}
+Tożsamość wynika z $A^{N+1}=A^2A^{N-1}$, tj.\ $B_j(N+1)=\sum_k(a*a)_kB_{j-k}(N-1)$, w połączeniu z $\psi_j(N+1)/\psi_j(N)=NB_j(N+1)/((N+j)B_j(N))$. (Kombinatorycznie: wstawiamy nową kreskę w jednostajnie wybraną lukę słowa złożonego z gwiazdek i kresek).
+
+Dla monotoniczności połóżmy $\Phi_x(L)=a_La_{x-L}/a_x$, tak że $(x+1)\gamma(x)=\sum_{L=0}^x\Phi_x(L)$ oraz $\Phi_x(L)=\Phi_x(x-L)$. Dla $0\le L\le x$
+\[
+\frac{\Phi_{x+1}(L)}{\Phi_x(L)}=\frac{a_{x+1-L}\,a_x}{a_{x-L}\,a_{x+1}}=\frac{\rho_{x+1-L}}{\rho_{x+1}}\ge1,
+\]
+a z symetrii także $\Phi_{x+1}(L)=\Phi_{x+1}(x+1-L)\ge\Phi_x(x+1-L)=\Phi_x(L-1)$ dla $1\le L\le x+1$. Ograniczmy $\Phi_{x+1}(L)$ z dołu przez średnią tych dwóch ograniczeń z wagami $\frac{x+1-L}{x+1}$ i $\frac{L}{x+1}$ (dla $L=0$ i $L=x+1$ używamy tylko jednego ograniczenia, z wagą $1$) i zsumujmy po $L=0,\dots,x+1$. Każde $\Phi_x(L')$ otrzymuje łączną wagę $\frac{(x+1-L')+(L'+1)}{x+1}=\frac{x+2}{x+1}$, zatem $(x+2)\gamma(x+1)\ge\frac{x+2}{x+1}(x+1)\gamma(x)$.
+\end{proof}
+
+\section{Dowód Twierdzenia \ref{thm:array}}
+
+Odwzorowanie $k\mapsto\rho_{k+1}$ jest nierosnące, a z $\lr$ wynika $\st$.
+
+\emph{(1).} Z Lematu~\ref{lem:A} mamy $\psi_{j+1}/\psi_j=\E\rho_{D_j+1}$, gdzie $D_j\sim q^N_j$. Z Lematu~\ref{lem:B}(i) $D_j\st D_{j+1}$, więc $\psi_{j+2}/\psi_{j+1}\le\psi_{j+1}/\psi_j$.
+
+\emph{(2).} Z Lematu~\ref{lem:B}(ii) $q^{N+1}_j\st q^N_j$, więc $\psi_{j+1}(N+1)/\psi_j(N+1)=\E\rho_{D+1}$ ($D\sim q^{N+1}_j$) jest nie mniejsze niż $\psi_{j+1}(N)/\psi_j(N)$.
+
+\emph{(3).} Załóżmy najpierw, że $a$ ma pełny nośnik. Z Lematu~\ref{lem:C} $\psi_j(N+1)/\psi_j(N)=\E\gamma(D)$, gdzie $D\sim q^N_j$; na mocy Lematu~\ref{lem:B}(ii) jest to nierosnące względem $N$, bo $\gamma$ jest niemalejąca. Jeśli $a$ ma skończony nośnik $\{0,\dots,d\}$, połóżmy $\rho_m=\eps$ dla $m>d$, gdzie $0<\eps\le\rho_d$; nowy ciąg jest logarytmicznie wklęsły i ma pełny nośnik, a ponieważ przy ustalonym $(j,N)$ w nierówności występują tylko $a_0,\dots,a_{j+1}$, przejście $\eps\downarrow0$ daje (3).
+
+Jeśli $B_j(N)=0$, to $B_{j+1}(N)=0$ i każda nierówność ma postać $0\ge0$. Dla geometrycznego $a_i=c^i$ mamy $B_j(N)=\binom{N+j-1}jc^j$, więc $\psi_j(N)=c^j$ i wszystkie trzy nierówności są równościami. \qed
+
+\begin{proof}[Dowód Twierdzenia~\ref{thm:main}]
+Połóżmy $a_i=f_i/f_0$. Wtedy $a$ jest ciągiem logarytmicznie wklęsłym z $a_0=1$ i $f^{*N}_j=f_0^NB_j(N)$. Zatem
+\[
+\frac{f^{*N}_j}{\nb(N,r)_j}=\frac{f_0^N}{r^N}\cdot\frac{B_j(N)}{\binom{N+j-1}j(1-r)^j}=\frac{f_0^N}{r^N}\,\psi_j(N)\,(1-r)^{-j},
+\]
+co jest logarytmicznie wklęsłe względem $j$ na mocy Twierdzenia~\ref{thm:array}(1). Nośniki są przedziałami i $\operatorname{supp}f^{*N}\subseteq\mathbb Z_{\ge0}=\operatorname{supp}\nb(N,r)$.
+\end{proof}
+
+\section{Uwagi}
+
+\begin{remark}[gdzie używa się założeń]
+Całkowitość $N$ jest używana tylko w Lemacie~\ref{lem:B}, gdzie $B(N-1)$ musi być potęgą splotową ciągu logarytmicznie wklęsłego. Identyczność składników jest używana w Lemacie~\ref{lem:A}: każde pudełko ma ten sam ciąg ilorazów $\rho$, więc waga zyskana przez dodanie kuli zależy tylko od zawartości pudełka, które ją przyjmuje.
+\end{remark}
+
+\begin{remark}[związek ze znanymi przypadkami]
+Twierdzenie~\ref{thm:main} ma tę samą postać co twierdzenie Liggetta, z dwumianowym rozkładem odniesienia zastąpionym ujemnym dwumianowym. Jest komplementarne do twierdzenia Davenporta--Pólyi, które daje odwrotne porównanie $\nb(N,r)\lc f^{*N}$ przy odwrotnym założeniu $\nb(1,r)\lc f$ ($f$ logarytmicznie wypukła). Fałszywość wersji dla nieidentycznych składników (Przykład~\ref{ex:nonid}) kontrastuje z obydwoma: twierdzenia Liggetta i Davenporta--Pólyi dopuszczają różne składniki.
+\end{remark}
+
+\begin{example}[zwykłe współczynniki wielomianowe]
+Dla $a=(1,1,\dots,1)$ (długości $q+1$) liczby $B_j(N)$ to zwykłe współczynniki wielomianowe $\binom Nj_q$, czyli liczba sposobów zapisania $j$ jako uporządkowanej sumy $N$ składników ze zbioru $\{0,\dots,q\}$. Twierdzenie~\ref{thm:array} mówi, że odsetek $\binom Nj_q/\binom{N+j-1}{j}$ tych słabych kompozycji $j$ na $N$ części, w których każda część jest co najwyżej równa $q$, jest logarytmicznie wklęsły względem $j$, logarytmicznie wklęsły względem $N$ i TP$_2$.
+\end{example}
+
+\section{Weryfikacja}
+
+Wszystkie tożsamości i porządki z Lematów~\ref{lem:A}--\ref{lem:C} oraz trzy nierówności Twierdzenia~\ref{thm:array} sprawdzono w dokładnej arytmetyce wymiernej na $200$ losowych ciągach logarytmicznie wklęsłych siedmiu typów (gładkie, z nagłymi spadkami, z plateau, o skończonym nośniku, szybko malejące, prawie geometryczne, geometryczne) dla $N\le9$ i $j\le13$: $23\,400$ przypadków, bez żadnego naruszenia (skrypt \texttt{checks/yu\_check.py}, wynik w \texttt{checks/yu\_check.txt}). Ten sam skrypt potwierdza oba kontrprzykłady z Uwagi~\ref{rem:needed} i Przykładu~\ref{ex:nonid} oraz to, że kontrolny ciąg, który nie jest logarytmicznie wklęsły, narusza (1). Niezależne sprawdzenie przez drugą stronę objęło $22\,315$ dalszych przypadków.
+
+\section*{Podziękowania i wykorzystanie narzędzi obliczeniowych}
+\emph{Wykorzystanie narzędzi AI.} Autor korzystał z Claude (Anthropic) i DeepSeek jako asystentów: w analizie eksploracyjnej, obliczeniach symbolicznych i numerycznych, przygotowaniu i sprawdzaniu dowodów oraz redakcji manuskryptu. Systemy te nie są autorami. Autor ponosi pełną odpowiedzialność za treść pracy. Przekład polski przygotowano z pomocą Claude (Anthropic) i DeepSeek na podstawie wersji angielskiej.
+
+Weryfikacja w dokładnej arytmetyce to skrypt \texttt{checks/yu\_check.py}.
+
+\begin{thebibliography}{99}
+\bibitem{DP49} H.~Davenport i G.~P\'olya, On the product of two power series, \emph{Canad. J. Math.} \textbf{1} (1949), 1--5.
+\bibitem{Hoggar} S.~G.~Hoggar, Chromatic polynomials and logarithmic concavity, \emph{J. Combin. Theory Ser.~B} \textbf{16} (1974), 248--254.
+\bibitem{Liggett} T.~M.~Liggett, Ultra logconcave sequences and negative dependence, \emph{J. Combin. Theory Ser.~A} \textbf{79} (1997), 315--325.
+\bibitem{Pemantle} R.~Pemantle, Towards a theory of negative dependence, \emph{J. Math. Phys.} \textbf{41} (2000), 1371--1390.
+\bibitem{SS} M.~Shaked i J.~G.~Shanthikumar, \emph{Stochastic Orders}, Springer, New York, 2007.
+\bibitem{Whitt} W.~Whitt, Uniform conditional variability ordering of probability distributions, \emph{J. Appl. Probab.} \textbf{22} (1985), 619--633.
+\bibitem{Yu10} Y.~Yu, Relative log-concavity and a pair of triangle inequalities, \emph{Bernoulli} \textbf{16} (2010), 459--470.
+\end{thebibliography}
+
+\end{document}

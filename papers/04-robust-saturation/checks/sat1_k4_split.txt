@@ -1,0 +1,8 @@
+k=4 t=1 V=11 Delta=8: NONE over all 6 cases, 127 CEGAR iterations (0.3s wall)
+k=4 t=1 V=11 Delta=7: NONE over all 27 cases, 1368 CEGAR iterations (1.3s wall)
+k=4 t=1 V=11 Delta=6: NONE over all 90 cases, 8324 CEGAR iterations (6.5s wall)
+k=4 t=1 V=11 Delta=5: NONE over all 81 cases, 81 CEGAR iterations (0.2s wall)
+k=4 t=1 V=12 Delta=8: ROBUST over all 9 cases, 1084 CEGAR iterations (4.5s wall)
+k=4 t=1 V=12 Delta=7: ROBUST over all 54 cases, 16284 CEGAR iterations (61.2s wall)
+k=4 t=1 V=12 Delta=6: ROBUST over all 135 cases, 29352 CEGAR iterations (87.9s wall)
+ALL-SPLIT-DONE

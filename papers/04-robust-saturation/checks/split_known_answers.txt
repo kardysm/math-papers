@@ -1,0 +1,37 @@
+k=4 t=0 V=9 Delta=4: 6 classes in N_r x 6 in N_b = 36 cases
+k=4 t=0 V=9 Delta=4: NONE over all 36 cases, 69 CEGAR iterations (0.2s wall)
+k=4 t=0 V=9 Delta=5: 9 classes in N_r x 3 in N_b = 27 cases
+k=4 t=0 V=9 Delta=5: NONE over all 27 cases, 256 CEGAR iterations (0.2s wall)
+k=4 t=1 V=9 Delta=4: 6 classes in N_r x 6 in N_b = 36 cases
+k=4 t=1 V=9 Delta=4: NONE over all 36 cases, 76 CEGAR iterations (0.2s wall)
+k=4 t=1 V=9 Delta=5: 9 classes in N_r x 3 in N_b = 27 cases
+k=4 t=1 V=9 Delta=5: NONE over all 27 cases, 273 CEGAR iterations (0.2s wall)
+k=4 t=1 V=10 Delta=5: 9 classes in N_r x 6 in N_b = 54 cases
+k=4 t=1 V=10 Delta=5: NONE over all 54 cases, 1074 CEGAR iterations (0.6s wall)
+k=4 t=1 V=10 Delta=6: 15 classes in N_r x 3 in N_b = 45 cases
+k=4 t=1 V=10 Delta=6: NONE over all 45 cases, 1013 CEGAR iterations (0.6s wall)
+k=4 t=1 V=10 Delta=7: 9 classes in N_r x 2 in N_b = 18 cases
+k=4 t=1 V=10 Delta=7: NONE over all 18 cases, 241 CEGAR iterations (0.3s wall)
+k=4 t=1 V=10 Delta=8: 3 classes in N_r x 1 in N_b = 3 cases
+k=4 t=1 V=10 Delta=8: NONE over all 3 cases, 14 CEGAR iterations (0.2s wall)
+k=4 t=0 V=9 Delta=6: 15 classes in N_r x 2 in N_b = 30 cases
+  case (0,1): ROBUST after 1 iterations (0.0s)
+  red pairs: [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (1, 4), (1, 7), (1, 8), (2, 5), (2, 7), (2, 8), (3, 6), (3, 7), (3, 8), (4, 7), (4, 8), (5, 7), (5, 8), (6, 7), (6, 8)]
+  case (7,1): ROBUST after 1 iterations (0.0s)
+  red pairs: [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (1, 4), (1, 7), (1, 8), (2, 5), (2, 6), (2, 7), (2, 8), (3, 5), (3, 6), (3, 7), (3, 8), (4, 7), (4, 8), (5, 7), (5, 8), (6, 7), (6, 8)]
+  case (14,1): ROBUST after 1 iterations (0.0s)
+  red pairs: [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (3, 4), (3, 5), (3, 6), (3, 7), (3, 8), (4, 7), (4, 8), (5, 7), (5, 8), (6, 7), (6, 8)]
+k=4 t=0 V=9 Delta=6: ROBUST over all 30 cases, 175 CEGAR iterations (0.2s wall)
+  (unsplit sb: k=4 t=0 V=9 Delta=6: ROBUST after 63 CEGAR iterations (0.3s))
+k=4 t=0 V=9 Delta=7: 9 classes in N_r x 1 in N_b = 9 cases
+k=4 t=0 V=9 Delta=7: NONE over all 9 cases, 35 CEGAR iterations (0.2s wall)
+  (unsplit sb: k=4 t=0 V=9 Delta=7: NONE after 51 CEGAR iterations (0.3s))
+k=4 t=0 V=9 Delta=8: 3 classes in N_r x 1 in N_b = 3 cases
+k=4 t=0 V=9 Delta=8: NONE over all 3 cases, 6 CEGAR iterations (0.2s wall)
+  (unsplit sb: k=4 t=0 V=9 Delta=8: NONE after 14 CEGAR iterations (0.1s))
+k=4 t=1 V=9 Delta=6: 15 classes in N_r x 2 in N_b = 30 cases
+k=4 t=1 V=9 Delta=6: NONE over all 30 cases, 224 CEGAR iterations (0.2s wall)
+k=4 t=1 V=9 Delta=7: 9 classes in N_r x 1 in N_b = 9 cases
+k=4 t=1 V=9 Delta=7: NONE over all 9 cases, 40 CEGAR iterations (0.2s wall)
+k=4 t=1 V=9 Delta=8: 3 classes in N_r x 1 in N_b = 3 cases
+k=4 t=1 V=9 Delta=8: NONE over all 3 cases, 6 CEGAR iterations (0.2s wall)

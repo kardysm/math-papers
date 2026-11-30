@@ -1,0 +1,155 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Twierdzenie}
+\newtheorem{corollary}[theorem]{Wniosek}
+\newtheorem{proposition}[theorem]{Stwierdzenie}
+\theoremstyle{remark}
+\newtheorem{remark}{Uwaga}
+
+\renewcommand{\datename}{\textit{Data}:}
+
+\title[Dwie uwagi o hipotezie diagonalnej]{Dwie uwagi o hipotezie diagonalnej\\ dla liczb Ramseya}
+\author{Micha\l{} Kardy\'s}
+\date{Wersja robocza z 24 października 2026 r., poprawiona 28 października 2026 r. Ta wersja: 26 listopada 2026 r. Przekład polski wersji angielskiej z tego dnia; w razie rozbieżności rozstrzyga wersja angielska.}
+
+\begin{document}
+
+\begin{abstract}
+Hipoteza diagonalna Lianga, Radziszowskiego i Xu głosi, że $R(s,t)\ge R(s-1,t+1)$ dla $3\le s\le t$. Była znana dla $s\le4$ oraz w kilku przypadkach z $s=5$. Korzystając z niedawnego ograniczenia dolnego Bradača $R(s,t)\ge c_st^{s-1}/(\log t)^{2s-4}$, zauważamy, że dla każdego ustalonego $s$ hipoteza zachodzi dla wszystkich dostatecznie dużych $t$. W drugą stronę: w połączeniu z pozadiagonalnym ograniczeniem Bradača $R(s,Cs)\ge 2^{(1-1/(2C))s}$ hipoteza na pasie $s\le t\le1{,}366s$ implikowałaby $\liminf_kR(k,k)^{1/k}\ge2^{4-2\sqrt3}=1{,}4498\ldots$, czyli poprawę podstawy $\sqrt2$ w dolnym ograniczeniu Erd\H{o}sa z 1947 roku. Zatem hipoteza w pobliżu przekątnej jest co najmniej tak trudna jak poprawienie tej podstawy. Argument wymaga całego pasa: sam przypadek diagonalny $R(t,t)\ge R(t-1,t+1)$ nie wystarcza. Obie uwagi opierają się na preprincie Bradača; dla $s\ge5$ pierwsza wynika też z ostrzejszych ograniczeń z preprintów OpenAI.
+\end{abstract}
+
+\maketitle
+
+\section{Hipoteza diagonalna}
+
+Niech $R(s,t)$ oznacza dwukolorową liczbę Ramseya. Liang, Radziszowski i Xu \cite{LRX} sformułowali \emph{hipotezę diagonalną} w odpowiedzi na ogłoszony w 2008 roku wynik Wanga \cite{Wang}, którego dowód uznali za błędny:
+\[
+\mathrm{DC}(s,t):\qquad R(s,t)\ \ge\ R(s-1,t+1)\qquad(3\le s\le t),
+\]
+tzn.\ wzdłuż każdej antyprzekątnej $s+t=\mathrm{const}$ liczby Ramseya maleją w miarę oddalania się od przekątnej. Skrót DC pochodzi od ang.\ \emph{diagonal conjecture}. (Autorzy formułują wersję wielokolorową; przypadek dwukolorowy to punkt 2.3(f) przeglądu Radziszowskiego \cite{DS1}.) Zauważyli oni, że:
+\begin{itemize}[leftmargin=2em]
+\item $\mathrm{DC}(3,t)$ zachodzi, gdyż $R(3,t)>t+1=R(2,t+1)$;
+\item $\mathrm{DC}(4,t)$ zachodzi, gdyż $R(4,t)\ge R(3,t)+2t-3$ (Burr, Erd\H{o}s, Faudree i Schelp \cite{BEFS}), podczas gdy $R(3,t+1)\le R(3,t)+t+1$;
+\item $\mathrm{DC}(5,5)$, $\mathrm{DC}(5,6)$, $\mathrm{DC}(5,7)$ wynikają ze znanych ograniczeń. W obecnej postaci \cite{DS1}: $R(5,5)\ge43$, $R(5,6)\ge59$, $R(5,7)\ge80$, wobec $R(4,6)\le40$, $R(4,7)\le58$, $R(4,8)\le79$.
+\end{itemize}
+Obejmuje to wszystkie przypadki z $s+t\le12$ poza $\mathrm{DC}(6,6)$, który pozostaje otwarty ($R(6,6)\ge102$, $R(5,7)\le133$). Dla ustalonego $s\ge5$ i dużych $t$ autorzy wskazali jako przesłankę ograniczenie Bohmana--Keevasha $R(s,t)=\Omega\bigl(t^{(s+1)/2}(\log t)^{1/(s-2)-(s+1)/2}\bigr)$ \cite{BK}, zaznaczając, że ,,does not resolve any concrete $\mathrm{DC}(s,t)$ instances''. Istotnie, ograniczenie Erd\H{o}sa--Szekeresa daje $R(s-1,t+1)\le\binom{s+t-2}{s-2}=O(t^{s-2})$, a $(s+1)/2\le s-2$ dla $s\ge5$, więc porównanie obu ograniczeń niczego nie rozstrzyga. Autorzy spodziewają się też, że najtrudniejszy jest przypadek diagonalny $R(t,t)\ge R(t-1,t+1)$, $t\ge6$. Już sam przypadek diagonalny $\mathrm{DC}(k,k)$ wraz z nierównością Walkera $R(k,k)\le4R(k,k-2)+2$ \cite{Walker} (punkt 2.3(b) w \cite{DS1}) daje
+\begin{equation}\label{eq:walker}
+R(k+1,k+1)\le4R(k+1,k-1)+2\le4R(k,k)+2 .
+\end{equation}
+
+Niedawno Brada\v{c} \cite{Bradac} udowodnił, co następuje.
+
+\begin{theorem}[{Brada\v{c} \cite[Twierdzenia 1.1 i 1.4]{Bradac}}]\label{thm:bradac}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Dla każdego $s\ge3$ istnieje $c_s>0$ takie, że $R(s,k)\ge c_s\,k^{s-1}/(\log k)^{2s-4}$ dla wszystkich $k\ge2$.
+\item Dla każdego ustalonego $C>1$ i wszystkich dostatecznie dużych $s$ zachodzi $R(s,Cs)\ge\bigl(2^{1-\frac1{2C}}\bigr)^s$.
+\end{enumerate}
+\end{theorem}
+
+Część (a) jest nowa w wersji 3 pracy \cite{Bradac}. Wersje 1 i 2, zatytułowane \emph{Nearly tight exponents for off-diagonal Ramsey numbers}, dowodzą jedynie $R(s,k)=\Omega\bigl(k^{s-2}/(\log k)^{2s-6}\bigr)$, co nie wystarcza do Twierdzenia~\ref{thm:F} poniżej. Autor podaje, że przejście od $s-2$ do $s-1$ znalazł wewnętrzny model OpenAI. Część (b) pochodzi z oryginalnej konstrukcji autora. Od tego czasu dwa preprinty OpenAI \cite{OAIr5,OAIsharp} wykazały $R(s,t)\ge t^{s-1}/(\log t)^{s-2+o(1)}$ dla każdego ustalonego $s\ge5$, co zgadza się z wykładnikiem logarytmicznym ograniczenia górnego Ajtaia, Komlósa i Szemerédiego; Lin i Zhang \cite{LZ26} oraz Chen \cite{Chen26} otrzymują to samo dla $s=4$.
+
+\section{DC zachodzi daleko od przekątnej}
+
+\begin{theorem}\label{thm:F}
+Dla każdego $s\ge3$ istnieje $t_0(s)$ takie, że $R(s,t)\ge R(s-1,t+1)$ dla wszystkich $t\ge t_0(s)$.
+\end{theorem}
+
+\begin{proof}
+Z ograniczenia Erd\H{o}sa--Szekeresa \cite{ES35} mamy $R(s-1,t+1)\le\binom{s+t-2}{s-2}\le(t+s)^{s-2}/(s-2)!$. Na mocy Twierdzenia~\ref{thm:bradac}(a)
+\[
+\frac{R(s,t)}{R(s-1,t+1)}\ \ge\ c_s\,(s-2)!\;\frac{t^{s-1}}{(t+s)^{s-2}(\log t)^{2s-4}}\ \xrightarrow[t\to\infty]{}\ \infty .\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Twierdzenie~\ref{thm:F} wynika w dwóch linijkach z Twierdzenia~\ref{thm:bradac}(a). Odnotowujemy je, ponieważ żadne wcześniejsze ograniczenie dolne nie było dość silne. Wykładnik w ograniczeniu dolnym musi przekraczać $s-2$, czyli wykładnik Erd\H{o}sa--Szekeresa dla $R(s-1,t+1)$. Bohman i Keevash dają $(s+1)/2$, co wystarcza tylko dla $s\le4$, czyli w przypadkach udowodnionych już metodami elementarnymi. Ograniczenie $k^{s-2}/(\log k)^{2s-6}$ z pierwszych dwóch wersji \cite{Bradac} jest za słabe o czynnik logarytmiczny. Wykładnik $s-1$ Bradača wystarcza dla każdego $s$. Dla $s\ge5$ ograniczenia z \cite{OAIr5,OAIsharp} dają Twierdzenie~\ref{thm:F} niezależnie od Twierdzenia~\ref{thm:bradac}(a): powyższy iloraz wynosi wtedy co najmniej $t^{1-o(1)}$. Próg $t_0(s)$ nie jest jawny, bo nie jest jawna stała $c_s$. Gdyby $c_s\ge e^{-O(s)}/(s-2)!$, to samo porównanie dałoby $\mathrm{DC}(s,t)$, ilekroć $s<(1-o(1))\log t/(2\log\log t)$; Twierdzenie~\ref{thm:bradac}(a) jest sformułowane dla ustalonego $s$, więc tego nie twierdzimy. Taki argument nigdy nie dochodzi do przekątnej: tam ograniczenie górne dla $R(m-1,m+1)$ trzeba by porównać z ograniczeniem dolnym dla $R(m,m)$, a te różnią się o czynnik wykładniczy.
+\end{remark}
+
+\section{DC w pobliżu przekątnej poprawiłaby ograniczenie Erd\H{o}sa}
+
+Iterując DC wzdłuż antyprzekątnej, dostajemy dla $3\le s\le j$
+\begin{equation}\label{eq:iterate}
+R(j,j)\ge R(j-1,j+1)\ge R(j-2,j+2)\ge\dots\ge R(s,2j-s),
+\end{equation}
+korzystając z $\mathrm{DC}(a,b)$ dla par $(a,b)=(j-i,j+i)$, $0\le i<j-s$. Pary te spełniają $s+1\le a\le b\le 2j-s-1$.
+
+\begin{theorem}\label{thm:I}
+Niech $C^*=\frac{1+\sqrt3}2=1{,}366\ldots$. Jeśli $\mathrm{DC}(s,t)$ zachodzi dla wszystkich $3\le s\le t\le C^*s$, to
+\[
+\liminf_{k\to\infty}R(k,k)^{1/k}\ \ge\ 2^{4-2\sqrt3}=1{,}44984\ldots>\sqrt2 .
+\]
+Dokładniej, dla każdego $C>1$: jeśli $\mathrm{DC}(s,t)$ zachodzi dla wszystkich $3\le s\le t\le Cs$, to
+\[
+\liminf_{k\to\infty}\tfrac1k\log_2R(k,k)\ \ge\ \varphi(C):=\frac{2-1/C}{1+C},
+\]
+przy czym $\max_{C>1}\varphi(C)=\varphi(C^*)=4-2\sqrt3$.
+\end{theorem}
+
+\begin{proof}
+Ustalmy $C>1$ i dla dużych $j$ połóżmy $s=\lfloor2j/(1+C)\rfloor$, tak aby $2j-s\ge Cs$. Ponieważ $(1+C)s\ge2j-(1+C)$, każda para użyta w \eqref{eq:iterate} spełnia $b\le2j-s-1\le C(s+1)\le Ca$, więc leży w pasie. Z \eqref{eq:iterate}, monotoniczności $R$ względem drugiego argumentu i Twierdzenia~\ref{thm:bradac}(b) mamy
+\[
+\log_2R(j,j)\ \ge\ \log_2R(s,\lceil Cs\rceil)\ \ge\ \Bigl(1-\frac1{2C}\Bigr)s\ =\ \Bigl(1-\frac1{2C}\Bigr)\frac{2j}{1+C}-O(1).
+\]
+Dzieląc przez $j$, otrzymujemy $\varphi(C)$. Wreszcie $\varphi'(C)=0$ wtedy i tylko wtedy, gdy $2C^2-2C-1=0$, tj.\ $C=C^*$, oraz $\varphi(C^*)=4-2\sqrt3=0{,}5359\ldots$, zatem podstawa wynosi $2^{0{,}5359\ldots}=1{,}44984\ldots$.
+\end{proof}
+
+\begin{remark}\label{rem:I}
+\begin{enumerate}[leftmargin=2em,label=(\arabic*)]
+\item \emph{Czego używa dowód.} Hipoteza DC jest wykorzystywana tylko na pasie $t\le C^*s$, a ostatecznie jedynie poprzez jedną nierówność $R(j,j)\ge2^{(4-2\sqrt3-o(1))j}$. Potrzeba więc grafu o $2^{(4-2\sqrt3-o(1))j}$ wierzchołkach, którego liczba klikowa i liczba niezależności są mniejsze od $j$. Konstrukcja Bradača daje graf tej wielkości o liczbie klikowej mniejszej od $s\approx0{,}845j$ i liczbie niezależności mniejszej od $C^*s\approx1{,}155j$. Wystarczyłoby podnieść pierwszą i obniżyć drugą o $0{,}155j$ każdą, tracąc tylko czynnik $2^{o(j)}$ w liczbie wierzchołków.
+\item \emph{Sama metoda pierwszego momentu nic nie daje.} Zastąpmy Twierdzenie~\ref{thm:bradac}(b) ograniczeniem $R(s,Cs)\ge(p_C^{-1/2}+o(1))^s$ z metody pierwszego momentu, gdzie $C=\log p_C/\log(1-p_C)$. Wtedy $\varphi_{\rm FM}(C)=-\log_2p_C/(1+C)$, a to jest co najwyżej $\frac12$, z równością tylko dla $C=1$. Zatem Twierdzenie~\ref{thm:I} zależy od poprawy poza przekątną, i to poprawy dużej. Tym samym argumentem ograniczenie $R(s,Cs)\ge b(C)^s$ daje podstawę większą od $\sqrt2$ wtedy i tylko wtedy, gdy $b(C)>2^{(1+C)/4}$ dla pewnego $C>1$. Podstawa z metody pierwszego momentu jest od tego progu mniejsza o około $0{,}080(C-1)^2$ przy $C\to1$.
+\begin{itemize}[leftmargin=1.5em]
+\item Jawny zysk $\varepsilon(C)$ Ma, Shena i Xie \cite[\S9]{MSX} jest mniejszy niż $10^{-19}$ razy ten niedobór, dla każdego $C>1$. Żaden inny argument korzystający z DC i ich ograniczenia nie daje więcej. Niech $F(n)$ będzie największą, po parach z $s+t\le n$, spośród wartości: ich ograniczenia, $2^{k/2}$ dla $R(k,k)$ oraz $R(2,t)=t$. Wtedy $\min\{F(s+t),\binom{s+t-2}{s-1}\}$ spełnia DC dla wszystkich $3\le s\le t$, ograniczenie Erd\H{o}sa--Szekeresa i ich ograniczenie, a jej wartości na przekątnej wynoszą co najwyżej $2^{k/2+1/4}$.
+\item Hunter, Milojevi\'c i Sudakov \cite{HMS} oraz Lin i Niu \cite{LN} nie podają jawnego zysku w pobliżu $C=1$. Ich jawne zyski to czynnik dążący do $e^{1/24}$, sformułowany tylko dla dużych $C$, a taki czynnik przekroczyłby próg jedynie dla $C<2{,}05$.
+\end{itemize}
+Spośród znanych nam ograniczeń dolnych tylko ograniczenie Bradača przekracza próg.
+\item \emph{Konsekwencja dla hipotezy.} Przez kontrapozycję: dowód, że $R(k,k)\le1{,}4498^k$ dla nieskończenie wielu $k$, obaliłby DC, i to DC na pasie $t\le C^*s$. Twierdzenie~\ref{thm:I} podpowiada też, dlaczego DC w pobliżu przekątnej opiera się dowodom: jej dowód na tym pasie poprawiłby podstawę diagonalnego ograniczenia dolnego dla liczb Ramseya, niezmienioną od 1947 roku.
+
+Sam przypadek diagonalny $R(t,t)\ge R(t-1,t+1)$ nie wystarcza do tego argumentu. Poza przekątną weźmy największe z następujących ograniczeń dolnych:
+\begin{itemize}[leftmargin=1.5em]
+\item Twierdzenie~\ref{thm:bradac} z $c_s=2^{-s^2}$ w (a) i z (b) narzuconym dla każdego $s$;
+\item ograniczenie w pobliżu przekątnej z \cite[Twierdzenie~1.5]{Bradac};
+\item ograniczenie z \cite{MSX}.
+\end{itemize}
+Następnie kolejno dla $t=3,4,\dots$ podnieśmy wartość w $(t,t)$ do wartości w $(t-1,t+1)$, zachowując symetrię i monotoniczność funkcji. Otrzymana funkcja spełnia:
+\begin{itemize}[leftmargin=1.5em]
+\item $\mathrm{DC}(t,t)$ dla każdego $t$ i wszystkie te ograniczenia dolne, a także, co sprawdzono dla $s,t\le121$, ograniczenie i rekurencję Erd\H{o}sa--Szekeresa oraz nierówność Walkera;
+\item jej wartości na przekątnej są rzędu $2^{k/2+O(\log k)}$, bo na kwadracie $s,t\le k+1$ wszystkie te ograniczenia są tak małe; jej podstawa wynosi więc $\sqrt2$.
+\end{itemize}
+Zgodnie z Twierdzeniem~\ref{thm:I} narusza ona DC na pasie.
+\item \emph{Ograniczony iloraz.} Na mocy \eqref{eq:walker} sam przypadek diagonalny $\mathrm{DC}(k,k)$ daje $R(k+1,k+1)\le4R(k,k)+2$. Bezwarunkowo nierówność $R(k+1,k+1)\le50R(k,k)$ dla wszystkich $k$ jest udowodniona w pracy towarzyszącej.
+\end{enumerate}
+\end{remark}
+
+Skrypt \texttt{checks/counterexamples.py} (wynik w \texttt{checks/counterexamples.txt}) sprawdza w arytmetyce 50-cyfrowej liczby z Uwagi~\ref{rem:I}(2): próg, stałą z \cite{MSX} dla wszystkich $C>1$ (na siatce aż do $C-1=10^{-10}$, z jawnymi oszacowaniami przy $C\to1$ i dla $C\ge4$) oraz zakres $C<2{,}05$. Dla $s,t\le120$ sprawdza też każdą podaną własność obu funkcji z Uwagi~\ref{rem:I}(2) i (3), przy obu odczytaniach $R(s,Cs)$: z $\lfloor Cs\rfloor$ i z $\lceil Cs\rceil$.
+
+\section*{Podziękowania i wykorzystanie narzędzi obliczeniowych}
+\emph{Wykorzystanie narzędzi AI.} Autor korzystał z Claude (Anthropic) i DeepSeek jako asystentów: w analizie eksploracyjnej, obliczeniach symbolicznych i numerycznych, przygotowaniu i sprawdzaniu dowodów oraz redakcji manuskryptu. Systemy te nie są autorami. Autor ponosi pełną odpowiedzialność za treść pracy. Przekład polski przygotowano z pomocą Claude (Anthropic) na podstawie wersji angielskiej.
+
+Oba wyniki zależą od preprintu Bradača \cite{Bradac} (wersja 3, czerwiec 2026), który w chwili pisania nie był recenzowany; 26 listopada 2026 r. wersja w arXiv była nadal v3. Twierdzenie~\ref{thm:F} korzysta z tej jego części, która według autora została znaleziona przez wewnętrzny model OpenAI. Dla $s\ge5$ wynika ono też z \cite{OAIr5,OAIsharp}, które również nie są recenzowane. Obliczenia numeryczne znajdują się w \texttt{checks/counterexamples.py}.
+
+\begin{thebibliography}{99}
+\bibitem{BK} T.~Bohman i P.~Keevash, The early evolution of the $H$-free process, \emph{Invent. Math.} \textbf{181} (2010), 291--336.
+\bibitem{Bradac} D.~Brada\v{c}, Off-diagonal Ramsey numbers, arXiv:2605.28793v3 (2026).
+\bibitem{BEFS} S.~A.~Burr, P.~Erd\H{o}s, R.~J.~Faudree i R.~H.~Schelp, On the difference between consecutive Ramsey numbers, \emph{Utilitas Math.} \textbf{35} (1989), 115--118.
+\bibitem{Chen26} K.~Chen, A note on the logarithmic exponent of Ramsey number $r(4,t)$, arXiv:2610.15293 (2026).
+\bibitem{ES35} P.~Erd\H{o}s i G.~Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\bibitem{HMS} Z.~Hunter, A.~Milojevi\'c i B.~Sudakov, Gaussian random graphs and Ramsey numbers, arXiv:2512.17718v2 (2026).
+\bibitem{LRX} M.~Liang, S.~Radziszowski i X.~Xu, On a diagonal conjecture for classical Ramsey numbers, \emph{Discrete Appl. Math.} \textbf{267} (2019), 195--200; arXiv:1810.11386.
+\bibitem{LN} Q.~Lin i L.~Niu, Sharper Ramsey lower bounds from refined Gaussian estimates, arXiv:2605.25843v2 (2026).
+\bibitem{LZ26} Q.~Lin i Q.~Zhang, The logarithmic exponent of the Ramsey number $r(4,t)$, arXiv:2610.17891 (2026).
+\bibitem{MSX} J.~Ma, W.~Shen i S.~Xie, An exponential improvement for Ramsey lower bounds, arXiv:2507.12926v2 (2026).
+\bibitem{OAIr5} OpenAI, The sharp logarithmic exponent of $r(5,t)$, preprint OpenAI Math Release (24 września 2026), \url{https://github.com/openai/math/blob/main/preprints/The-Sharp-Logarithmic-Exponent-of-r-5-t-September-24-2026/paper.pdf}.
+\bibitem{OAIsharp} OpenAI, Sharp logarithmic exponents for fixed off-diagonal Ramsey numbers, preprint OpenAI Math Release (24 września 2026), \url{https://github.com/openai/math/blob/main/preprints/Sharp-Logarithmic-Exponents-for-Fixed-Off-Diagonal-Ramsey-Numbers-September-24-2026/paper.pdf}.
+\bibitem{DS1} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.} Dynamic Survey DS1, revision \#18 (2026).
+\bibitem{Walker} K.~Walker, Dichromatic graphs and Ramsey numbers, \emph{J. Combin. Theory} \textbf{5} (1968), 238--243.
+\bibitem{Wang} R.~Wang, Another definition for Ramsey numbers, w: \emph{Int. Symp. Information Science and Engineering}, t.~2, IEEE (2008), 405--409.
+\end{thebibliography}
+
+\end{document}

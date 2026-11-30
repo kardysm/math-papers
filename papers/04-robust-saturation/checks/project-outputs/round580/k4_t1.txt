@@ -1,0 +1,1 @@
+k=4 t=1 V=9: NONE after 207 CEGAR iterations (27.5s)

@@ -1,0 +1,194 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Twierdzenie}[section]
+\newtheorem{lemma}[theorem]{Lemat}
+\newtheorem{corollary}[theorem]{Wniosek}
+\newtheorem{proposition}[theorem]{Stwierdzenie}
+\newtheorem{conjecture}[theorem]{Hipoteza}
+\theoremstyle{definition}
+\newtheorem{definition}{Definicja}[section]
+\newtheorem{question}{Pytanie}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Uwaga}[section]
+
+\newcommand{\sat}{\mathrm{sat}}
+
+\renewcommand{\datename}{\textit{Data}:}
+\setlength{\emergencystretch}{3em}
+
+\title[Odporne nasycenie Ramseya]{Odporne nasycenie Ramseya}
+\author{Micha\l{} Kardy\'s}
+\date{Wersja robocza z 26 października 2026 r. Ta wersja: 30 października 2026 r. Przekład polski wersji angielskiej z tego dnia; w razie rozbieżności rozstrzyga wersja angielska.}
+
+\begin{document}
+
+\begin{abstract}
+Czerwono-niebieskie kolorowanie $K_n$ bez monochromatycznej $K_k$ jest \emph{nasycone}, jeśli każde rozszerzenie o jeden wierzchołek tworzy monochromatyczną $K_k$. Damásdi, Keszegh, Malec, Tompkins, Wang i Zamora udowodnili, że najmniejszy rząd kolorowania nasyconego wynosi dokładnie $(k-1)^2$, znacznie poniżej liczby Ramseya. Pytamy, jak wiele z tego przetrwa zaburzenie. Kolorowanie jest \emph{$t$-odporne}, jeśli każde kolorowanie bez $K_k$, otrzymane z niego przez przekolorowanie co najwyżej $t$ par, jest nadal nasycone; niech $\sat_t(k)$ będzie najmniejszym rzędem kolorowania $t$-odpornego. Wtedy $\sat_0(k)=(k-1)^2$ oraz $\sat_\infty(k)=R(k,k)-1$. Pokazujemy, że kolorowania nasycone rzędu $(k-1)^2$ są siatkami, co redukuje $\sat_1(k)>(k-1)^2$ do skończonego sprawdzenia, zweryfikowanego dokładnym obliczeniem SAT dla $k\le6$. Wyznaczamy też $\sat_1(3)=5$ i $\sat_1(4)=12$ oraz podajemy górne ograniczenia za pomocą grafów cyrkulantnych dla $k=5$ i $t\le6$. Odporności nie można zbudować z rozłącznych nasyconych kawałków. Główne pytanie brzmi, czy $t$-odporność dla $t$ wielomianowego w $k$ wymusza już rząd wykładniczy.
+\end{abstract}
+
+\maketitle
+
+\section{Wprowadzenie}
+
+Kolorowania to czerwono-niebieskie kolorowania par skończonego zbioru $V$; kolorowanie jest \emph{bez $K_k$}, jeśli nie zawiera monochromatycznej $K_k$. Liczba Ramseya $R(k)=R(k,k)$ to najmniejsze $n$, dla którego nie istnieje kolorowanie $K_n$ bez $K_k$.
+
+Problemy nasycenia pytają o najmniejszą strukturę maksymalną ze względu na zakazaną konfigurację (Erd\H{o}s, Hajnal i Moon). Damásdi, Keszegh, Malec, Tompkins, Wang i Zamora \cite{DKMTWZ} zbadali wersję ramseyowską: kolorowanie $\chi$ grafu $K_n$ bez $K_k$ jest \emph{nasycone}, jeśli każde kolorowanie $K_{n+1}$, którego obcięcie do wyjściowego zbioru wierzchołków równa się $\chi$, zawiera monochromatyczną $K_k$. Udowodnili \cite[Twierdzenie 1]{DKMTWZ}, że najmniejszy rząd kolorowania nasyconego (dla dwóch kolorów i klik rozmiarów $k$ i $l$) wynosi dokładnie $(k-1)(l-1)$. Przykładem ekstremalnym jest \emph{siatka}: $V=[k-1]\times[k-1]$, wiersze to niebieskie kliki, kolumny --- czerwone kliki. Zatem nasycenie, w przeciwieństwie do krytyczności, nie niesie informacji o rozmiarze liczby Ramseya. Wersje wielokolorowe zbadali Tran \cite{Tran} oraz Attwa, Mattheus, Szabó i Verstraëte \cite{AMSV}. Inną koncepcję maksymalności, w której dodanie lub usunięcie dowolnej krawędzi tworzy zakazaną klikę (\emph{podwójnie nasycone} grafy Ramseya), zbadali Przybocki, Mackey, Heule i Subercaseaux \cite{PMHS}, odpowiadając na pytanie Grinsteada i Robertsa.
+
+Wprowadzamy wersję odporną, która interpoluje między nasyceniem a krytycznością.
+
+\begin{definition}
+Dla kolorowania $\chi$ grafu $K_V$ i zbioru par $F$, przez $\chi\oplus F$ oznaczamy $\chi$ z odwróconymi kolorami par w $F$. Kolorowanie $\chi$ grafu $K_V$ bez $K_k$ jest \emph{$t$-odporne}, jeśli dla każdego $F$ o $|F|\le t$, dla którego $\chi\oplus F$ jest bez $K_k$, kolorowanie $\chi\oplus F$ jest nasycone. Równoważnie: żadne kolorowanie $K_{V\cup\{x\}}$ bez $K_k$ nie zgadza się z $\chi$ na wszystkich parach $V$ poza co najwyżej $t$ parami. \emph{Odporność} $d(\chi)$ to największe takie $t$ ($\infty$, jeśli nie istnieje kolorowanie bez $K_k$ na $|V|+1$ wierzchołkach). Niech $\sat_t(k)$ będzie najmniejszym $|V|$ kolorowania $t$-odpornego bez $K_k$.
+\end{definition}
+
+\begin{proposition}\label{prop:basic}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $t$-odporność pociąga $(t-1)$-odporność, więc $\sat_t(k)$ jest niemalejące w $t$.
+\item Jeśli $t\ge\binom{|V|}2$, to $\chi$ jest $t$-odporne wtedy i tylko wtedy, gdy $|V|=R(k)-1$. Zatem $\sat_t(k)=R(k)-1$ dla dużych $t$, a kolorowania krytyczne to dokładnie te o $d=\infty$.
+\item $\sat_0(k)=(k-1)^2$ \cite[Twierdzenie 1]{DKMTWZ}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) jest natychmiastowe. (b) Jeśli $t\ge\binom{|V|}2$, to każde kolorowanie $K_V$ leży w odległości $t$, więc $t$-odporność mówi, że nie istnieje kolorowanie $K_{|V|+1}$ bez $K_k$, tj.\ $|V|+1\ge R(k)$; oraz $|V|\le R(k)-1$, bo $\chi$ jest bez $K_k$. (c) $0$-odporność to nasycenie.
+\end{proof}
+
+Zatem $\sat_t(k)$ rośnie od $(k-1)^2$ przy $t=0$ do $R(k)-1\ge2^{k/2}$ dla dużych $t$.
+
+\begin{question}\label{q:main}
+Jak $\sat_t(k)$ rośnie wraz z $t$? W szczególności, czy $\sat_t(k)$ jest wykładnicze w $k$ dla pewnego $t=k^{O(1)}$? Dla których $t=t(k)$ wartość $\sat_t(k)$ przekracza $(k-1)^2$ o więcej niż stały czynnik?
+\end{question}
+
+\section{Struktura}
+
+\begin{proposition}[maksymalność indukowana kolorowań nasyconych]\label{prop:maximal}
+Jeśli $S$ jest nasyconym kolorowaniem bez $K_k$, a $S$ jest indukowanym podkolorowaniem kolorowania $\Phi$ grafu $K_V$ bez $K_k$, to $V=V(S)$.
+\end{proposition}
+
+\begin{proof}
+Dla $x\in V\setminus V(S)$ obcięcie $\Phi$ do $V(S)\cup\{x\}$ jest rozszerzeniem $S$ o jeden wierzchołek bez $K_k$.
+\end{proof}
+
+\begin{corollary}
+Żadne kolorowanie bez $K_k$ nie zawiera dwóch rozłącznych indukowanych nasyconych podkolorowań. W szczególności nie istnieje konstrukcja ,,$r$ rozłącznych kopii kolorowania nasyconego, połączonych w odpowiedni sposób'', która zmuszałaby przeciwnika do zużycia jednego przekolorowania na kopię: kolorowań odpornych nie można składać z lokalnych nasyconych kawałków.
+\end{corollary}
+
+Dla kolorowania ekstremalnego z \cite{DKMTWZ} (czerwone pary tworzą $k-1$ rozłącznych czerwonych $K_{k-1}$, wszystkie pozostałe pary są niebieskie) widać to bezpośrednio: wierzchołek zewnętrzny musi być niebieski względem pewnego wierzchołka każdej czerwonej kliki (w przeciwnym razie rozszerza tę klikę do czerwonej $K_k$), a te wierzchołki tworzą niebieską $K_{k-1}$, którą ów wierzchołek rozszerza do niebieskiej $K_k$.
+
+\begin{lemma}[minimalne kolorowania nasycone są siatkami]\label{lem:grid}
+Niech $m=k-1\ge1$ i niech $\chi$ będzie nasyconym kolorowaniem bez $K_k$ na $m^2$ wierzchołkach. Wtedy $V$ dzieli się na $m$ niebieskich $K_m$ (wiersze) i na $m$ czerwonych $K_m$ (kolumny), a każdy wiersz przecina każdą kolumnę w dokładnie jednym wierzchołku.
+\end{lemma}
+
+\begin{proof}
+Wybierajmy zachłannie maksymalne niebieskie kliki: $C_1$ to maksymalna niebieska klika $V$, $C_2$ --- maksymalna niebieska klika $V\setminus C_1$, i tak dalej. Ich rozmiary są nierosnące i wynoszą co najwyżej $m$. Niech $i$ będzie liczbą tych $C_j$, które mają rozmiar $m$. Przypuśćmy, że $i<m$. Dodajmy wierzchołek $x$, czerwony względem $C_1\cup\dots\cup C_i$ i niebieski względem wszystkich pozostałych wierzchołków. Niebieska $K_k$ przechodząca przez $x$ wymagałaby niebieskiej $K_m$ w $V\setminus(C_1\cup\dots\cup C_i)$, której liczba niebieskich klik wynosi $|C_{i+1}|<m$. Czerwona $K_k$ przechodząca przez $x$ wymagałaby czerwonej $K_m$ wewnątrz $C_1\cup\dots\cup C_i$; ale czerwona klika przecina każdą niebieską klikę $C_j$ w co najwyżej jednym wierzchołku, więc ma co najwyżej $i<m$ wierzchołków. Zatem rozszerzenie jest bez $K_k$, co przeczy nasyceniu. Stąd $i\ge m$, a $m$ rozłącznych niebieskich $m$-klik $C_1,\dots,C_m$ dzieli $m^2$ wierzchołków. Z symetrii $V$ dzieli się także na $m$ czerwonych $m$-klik. Czerwona i niebieska klika mają co najwyżej jeden wspólny wierzchołek, a $m$ wierszy i $m$ kolumn pokrywa $m^2$ wierzchołków, więc każdy wiersz przecina każdą kolumnę dokładnie raz.
+\end{proof}
+
+Ten sam argument z $|V|<m^2$ pokazuje, że $i<m$ zachodzi automatycznie, co daje dolne ograniczenie $\sat_0(k)\ge(k-1)^2$ z \cite{DKMTWZ}. W siatce pary wewnątrz wierszy są niebieskie, a pary wewnątrz kolumn --- czerwone; tylko pary w różnych wierszach i różnych kolumnach są wolne.
+
+\begin{proposition}[przekolorowania wewnątrz wierszy i kolumn]\label{prop:rowflip}
+Niech $\chi$ będzie kolorowaniem siatki bez $K_k$, a $uv$ parą wewnątrz wiersza $1$. Jeśli $\chi\oplus\{uv\}$ jest bez $K_k$, to nie jest nasycone. To samo dotyczy par kolumnowych. Zatem kolorowanie siatki $1$-odporne musi spełniać:
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=3em]
+\setcounter{enumi}{17}
+\item każde przekolorowanie pary wierszowej (niebieskiej na czerwoną) tworzy czerwoną $K_k$;
+\setcounter{enumi}{2}
+\item każde przekolorowanie pary kolumnowej (czerwonej na niebieską) tworzy niebieską $K_k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Dodajmy $x$ czerwony względem wierszy $2,\dots,m$ i niebieski względem wiersza $1$. Czerwona $K_m$ wewnątrz wierszy $2,\dots,m$ używa co najwyżej jednego wierzchołka na wiersz (wiersze są niebieskimi klikami), więc ma co najwyżej $m-1$ wierzchołków; a wiersz $1$ bez pary $uv$ ma liczbę niebieskich klik $m-1$. Zatem rozszerzenie $\chi\oplus\{uv\}$ jest bez $K_k$.
+\end{proof}
+
+Same warunki (R) i (C) nie są sprzeczne: przy $k=3$ siatka, której wolne pary tworzą czerwone i niebieskie ścieżki $P_4$, spełnia oba, ale nie jest nasycona. Zatem dowód Hipotezy~\ref{conj:grid} poniżej musi wykorzystywać samo nasycenie.
+
+\section{Obliczenia}
+
+Wszystkie obliczenia to dokładne obliczenia SAT z pętlą sterowaną kontrprzykładami (CEGAR): główna instancja SAT proponuje kolorowanie $\chi$ bez $K_k$; instancja sprawdzająca szuka co najwyżej $t$ przekolorowań i kolorów nowego wierzchołka dających kolorowanie bez $K_k$ na jednym dodatkowym wierzchołku; każdy kontrprzykład jest dodawany do instancji głównej jako ograniczenie ,,przy tych przekolorowaniach i tych kolorach nowego wierzchołka $\chi$ zawiera monochromatyczną $K_k$''. Pętla kończy się kolorowaniem $t$-odpornym albo niespełnialną instancją główną (\texttt{NONE}). Skrypty i wyniki znajdują się w \texttt{checks/}.
+
+\begin{theorem}\label{thm:comp}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Żadne kolorowanie siatki na $(k-1)^2$ wierzchołkach nie jest $1$-odporne dla $k=3,4,5,6$. Zatem, na mocy Lematu~\ref{lem:grid}, $\sat_1(k)\ge(k-1)^2+1$ dla $k\le6$.
+\item $\sat_1(3)=5=R(3,3)-1$.
+\item $\sat_1(4)=12$. Kolorowanie $K_{12}$ z Tabeli~\ref{tab:k12} jest $1$-odporne i nie jest $2$-odporne. Cyrkulant bez $K_4$ na $\mathbb Z_{13}$ (czerwone odległości $\{1,2,4\}$ i ich negacje) ma odporność dokładnie $2$, więc $\sat_2(4)\le13$.
+\item Dla $k=5$ najmniejsze rzędy $t$-odpornych kolorowań \emph{cyrkulacyjnych} bez $K_5$ wynoszą $22,26,28,28,28,29$ dla $t=1,\dots,6$ (przeszukano do rzędu $31$). Cyrkulant na $\mathbb Z_{28}$ z czerwonymi odległościami $\{1,2,4,5,7,8,9\}$ ma odporność dokładnie $5$. Zatem $\sat_1(5)\le22$, $\sat_2(5)\le26$, $\sat_t(5)\le28$ dla $t\le5$ oraz $\sat_6(5)\le29$, wobec $(k-1)^2=16$ i $R(5,5)-1\ge42$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Szczegóły]
+(a) CEGAR po siatce, po wolnych parach: \texttt{NONE} po $5$, $21$, $167$ i $498$ iteracjach dla $k=3,4,5,6$ (ostatnie w około godzinę). Dla $k=4$ nieograniczony CEGAR po wszystkich kolorowaniach $K_9$ również zwraca \texttt{NONE}, co jest sprawdzeniem znanej odpowiedzi Lematu~\ref{lem:grid}; przy $t=0$ przeszukiwanie siatek znajduje siatki nasycone. (b) Jedynym kolorowaniem $K_5$ bez $K_3$ jest kolorowanie pięciokąta, które jest krytyczne ($R(3,3)=6$), a więc $\infty$-odporne; z (a) żadne kolorowanie $1$-odporne nie ma $4$ wierzchołków, a żadne kolorowanie na mniej niż $4$ wierzchołkach nie jest nasycone. (c) \emph{Ograniczenie dolne.} Kolorowanie $1$-odporne jest nasycone, więc ma co najmniej $9$ wierzchołków, a z (a) nie dokładnie $9$. Dla $n=10,11$ łamiemy symetrię. Bez straty ogólności (zamiana kolorów i przenumerowanie) wierzchołek $0$ ma największy stopień monochromatyczny $\Delta$, w czerwieni, z czerwonymi sąsiadami $1,\dots,\Delta$. Wtedy wszystkie stopnie monochromatyczne wynoszą co najwyżej $\Delta$ oraz $\lceil(n-1)/2\rceil\le\Delta\le R(3,4)-1=8$, ponieważ czerwone sąsiedztwo nie zawiera czerwonej $K_3$ ani niebieskiej $K_4$. Dla $n=10$ każdy z czterech przypadków kończy się \texttt{NONE} po $72$ do $406$ iteracjach (\texttt{checks/robust\_cegar\_sb.py}); to samo przeszukiwanie odtwarza znane odpowiedzi przy $9$ wierzchołkach ($t=1$: \texttt{NONE}; $t=0$: znalezione siatki nasycone). Dla $n=11$ dzielimy dalej. Permutacje czerwonego sąsiedztwa $N_r=\{1,\dots,\Delta\}$ i niebieskiego sąsiedztwa $N_b=\{\Delta+1,\dots,n-1\}$ zachowują tę postać normalną. Możemy więc ustalić graf czerwony na $N_r$, który jest bez trójkątów i ma liczbę niezależności co najwyżej $3$, jako jednego reprezentanta jego klasy izomorfizmu, i podobnie graf niebieski na $N_b$. Takich klas na $0,\dots,8$ wierzchołkach jest $1,1,2,3,6,9,15,9,3$, czyli znane liczby grafów $(3,4)$-Ramseya. Wszystkie $81+90+27+6$ przypadków dla $\Delta=5,6,7,8$ kończą się \texttt{NONE} (\texttt{checks/robust\_cegar\_split.py}). Jako sprawdzenia znanych odpowiedzi przeszukiwanie z podziałem odtwarza każdy wynik przeszukiwania bez podziału przy $n=9,10$, a przy $n=11$ dla $\Delta\in\{5,8\}$. \emph{Ograniczenie górne.} Przeszukiwanie z podziałem przy $n=12$, $\Delta=8$ znajduje kolorowanie z Tabeli~\ref{tab:k12}. Sprawdziliśmy je niezależnie na dwa sposoby (\texttt{checks/verify\_sat1\_k4\_n12.py}). Sprawdzenie wyczerpujące pokazuje, że jest ono bez $K_4$, a każde kolorowanie bez $K_4$ otrzymane z niego przez przekolorowanie co najwyżej jednej pary (poza nim samym jest $28$ takich) jest nasycone: każdy z $2^{12}$ sposobów dołączenia nowego wierzchołka tworzy monochromatyczną $K_4$. Przekolorowanie dwóch par $01$, $03$ daje kolorowanie bez $K_4$, które nie jest nasycone, więc odporność wynosi dokładnie $1$. Za pomocą Glucose i kodowania z \texttt{verify\_robustness.py} nie istnieje rozszerzenie bez $K_4$ w odległości $1$. Kolorowanie nie jest cyrkulacyjne: jego czerwone stopnie to $5,6,8$, a grupa automorfizmów grafu czerwonego ma rząd $16$. Wyczerpujące przeszukiwanie cyrkulantów (CaDiCaL) znajduje $1$-odporne cyrkulanty rzędu $13$; odporność $d=2$ obliczono niezależnie drugim solverem (Glucose) i niezależnym kodowaniem. (d) Wyczerpująco po kolorowaniach cyrkulacyjnych każdego rzędu; wartości odporności przeliczono niezależnie (\texttt{checks/verify\_robustness.py}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cl@{\qquad}cl}
+\toprule
+wierzchołek & czerwoni sąsiedzi & wierzchołek & czerwoni sąsiedzi\\
+\midrule
+$0$ & $1,2,3,4,5,6,7,8$ & $6$ & $0,1,3,10,11$\\
+$1$ & $0,4,6,10,11$ & $7$ & $0,2,3,4,9,11$\\
+$2$ & $0,5,7,10,11$ & $8$ & $0,3,4,5,9,11$\\
+$3$ & $0,6,7,8,9,11$ & $9$ & $3,4,7,8,10$\\
+$4$ & $0,1,7,8,9,11$ & $10$ & $1,2,5,6,9$\\
+$5$ & $0,2,8,10,11$ & $11$ & $1,2,3,4,5,6,7,8$\\
+\bottomrule
+\end{tabular}
+\caption{Kolorowanie $K_{12}$ bez $K_4$, $1$-odporne ($35$ czerwonych par; wszystkie pozostałe pary niebieskie). Pokazuje $\sat_1(4)\le12$.}\label{tab:k12}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & cyrkulanty bez $K_5$ & $4$-odporne & $5$-odporne & $6$-odporne\\
+\midrule
+28 & 330 & 12 & 12 & 0\\
+29 & 394 & 16 & 2 & 2\\
+30 & 200 & 20 & 0 & 0\\
+31 & 370 & 130 & 40 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Odporne kolorowania cyrkulacyjne $\mathbb Z_n$ bez $K_5$ (dokładny SAT). Wśród cyrkulantów odporność nie jest monotoniczna względem $n$.}
+\end{table}
+
+\begin{conjecture}\label{conj:grid}
+$\sat_1(k)>(k-1)^2$ dla każdego $k\ge3$: żadne minimalne kolorowanie nasycone nie jest $1$-odporne.
+\end{conjecture}
+
+Postać ilościowa: nazwijmy parę wierszową \emph{zablokowaną}, jeśli jej przekolorowanie tworzy czerwoną $K_k$, i podobnie dla par kolumnowych. Na mocy Stwierdzenia~\ref{prop:rowflip} siatka $1$-odporna wymaga, aby wszystkie $2m\binom m2$ par wierszowych i kolumnowych były zablokowane.
+
+\begin{conjecture}\label{conj:blocked}
+W każdym nasyconym kolorowaniu siatki bez $K_{m+1}$ liczba zablokowanych par wierszowych plus liczba zablokowanych par kolumnowych wynosi co najwyżej $m\binom m2$.
+\end{conjecture}
+
+Hipoteza~\ref{conj:blocked} pociąga Hipotezę~\ref{conj:grid}. Dla $m=3$ zachodzi z równością (dokładny spis wszystkich $2^{18}$ kolorowań wolnych par siatki $3\times3$: $26$ siatek nasyconych ma $6$ lub $9$ zablokowanych par, podczas gdy nienasycone siatki bez $K_4$ osiągają $18$); dla $m=2$ dwie siatki nasycone mają $2$.
+
+\section{Uwagi}
+
+\begin{remark}[heurystyczne ograniczenie dolne]
+Weźmy jednostajnie losowy podział $(A,B)$ zbioru $V$ i przekolorujmy jedną parę w każdej czerwonej $K_{k-1}$ wewnątrz $A$ oraz w każdej niebieskiej $K_{k-1}$ wewnątrz $B$. Takie przekolorowania nie mogą utworzyć monochromatycznej $K_k$ przez nowy wierzchołek połączony czerwono z $A$ i niebiesko z $B$, choć mogą utworzyć ją wśród starych wierzchołków. Gdyby można je było wybrać bezpiecznie, $t$-odporność wymuszałaby co najmniej $t\,2^{k-2}$ monochromatycznych $K_{k-1}$, a więc $|V|\gtrsim\frac{2(k-1)}e\,t^{1/(k-1)}$. Dla $t=k^{O(1)}$ daje to tylko rząd $\Omega(k)$; wykładnicze ograniczenie dolne w Pytaniu~\ref{q:main} wymaga innych pomysłów.
+\end{remark}
+
+\begin{remark}[pochodzenie]
+Odporne nasycenie powstało z próby powiązania własności dziedziczenia kolorowań krytycznych z klasą dziedziczną: gdyby kolorowania $t$-odporne były zmuszone do rozmiaru bliskiego krytycznemu, odporność mogłaby służyć jako indukcyjny zamiennik krytyczności. Ta droga do problemu Erd\H{o}sa \#77 zawodzi, ponieważ jedynymi kolorowaniami, w których takie nierówności są wykorzystywane, są kolorowania krytyczne ($d=\infty$), a $t$-odporność nie dziedziczy się przez podkolorowania indukowane (Stwierdzenie~\ref{prop:maximal}). Pytanie ekstremalne pozostaje jednak interesujące samo w sobie.
+\end{remark}
+
+\section*{Podziękowania i wykorzystanie narzędzi obliczeniowych}
+\emph{Wykorzystanie narzędzi AI.} Autor korzystał z Claude (Anthropic) i DeepSeek jako asystentów: w analizie eksploracyjnej, obliczeniach symbolicznych i numerycznych, przygotowaniu i sprawdzaniu dowodów oraz redakcji manuskryptu. Systemy te nie są autorami. Autor ponosi pełną odpowiedzialność za treść pracy. Przekład polski przygotowano z pomocą Claude (Anthropic) i DeepSeek na podstawie wersji angielskiej.
+
+Obliczenia SAT wykonano za pomocą PySAT z CaDiCaL i Glucose; skrypty i ich wyniki znajdują się w \texttt{checks/}.
+
+\begin{thebibliography}{99}
+\bibitem{AMSV} Y.~Attwa, S.~Mattheus, T.~Szabó i J.~Verstraëte, Improved bounds for the minimum degree of minimal multicolor Ramsey graphs, arXiv:2510.09068 (2025).
+\bibitem{DKMTWZ} G.~Damásdi, B.~Keszegh, D.~Malec, C.~Tompkins, Z.~Wang i O.~Zamora, Saturation problems in the Ramsey theory of graphs, posets and point sets, \emph{European J. Combin.} \textbf{95} (2021), 103321; arXiv:2004.06097.
+\bibitem{PMHS} B.~Przybocki, J.~Mackey, M.~J.~H.~Heule i B.~Subercaseaux, Doubly saturated Ramsey graphs: a case study in computer-assisted mathematical discovery, arXiv:2604.21187 (2026).
+\bibitem{Tran} T.~Tran, Two problems in graph Ramsey theory, arXiv:2008.07367 (2020).
+\end{thebibliography}
+
+\end{document}

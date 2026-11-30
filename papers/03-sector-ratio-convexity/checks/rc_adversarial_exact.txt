@@ -1,0 +1,5 @@
+degrees 9,6: float objective -9.55e-14; exact minimum 8.430e-19 at index 12 of 15; non-negative: True; largest later/first ray weight a 1.3e+23, b 5.8e+02
+degrees 8,9: float objective -9.52e-14; exact minimum 1.048e-17 at index 14 of 17; non-negative: True; largest later/first ray weight a 2.3e+02, b 2.2e+16
+degrees 4,9: float objective -9.47e-14; exact minimum 6.638e-18 at index 11 of 13; non-negative: True; largest later/first ray weight a 3.5e-03, b 2.2e+19
+degrees 6,9: float objective -9.14e-14; exact minimum 2.440e-18 at index 12 of 15; non-negative: True; largest later/first ray weight a 3.8e+02, b 3.9e+16
+degrees 9,4: float objective -8.70e-14; exact minimum 1.205e-18 at index 10 of 13; non-negative: True; largest later/first ray weight a 4.1e+18, b 4.7e+02

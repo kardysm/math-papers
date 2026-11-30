@@ -1,0 +1,1 @@
+Theorem 2.1 brute force: 1157382 (colouring, array, k, l) cases, 0 violations

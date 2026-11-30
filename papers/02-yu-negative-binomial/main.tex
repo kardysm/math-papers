@@ -1,0 +1,218 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+\newcommand{\lc}{\le_{\mathrm{lc}}}
+\newcommand{\lr}{\le_{\mathrm{lr}}}
+\newcommand{\st}{\le_{\mathrm{st}}}
+\newcommand{\nb}{\mathrm{nb}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+
+\title[Convolution powers and the negative binomial]{Convolution powers of a log-concave sequence\\ are log-concave relative to the negative binomial}
+\author{Micha\l{} Kardy\'s}
+\date{Draft of 24 October 2026. This version: 30 October 2026.}
+
+\begin{document}
+
+\begin{abstract}
+For probability mass functions on $\{0,1,\dots\}$ write $f\lc g$ if $f_i/g_i$ is log-concave. Yu (Bernoulli, 2010) asked for conditions under which $f\lc f'$ and $g\lc g'$ imply $f*g\lc f'*g'$, and for interesting non-trivial instances; Liggett's theorem on ultra-log-concave sequences and a theorem of Davenport and P\'olya are the two known ones. We prove that if $f$ is log-concave with $f_0>0$, then $f^{*N}\lc\nb(N,r)$ for every integer $N\ge1$, where $\nb(N,r)$ is the negative binomial law: the coefficients $B_j(N)$ of $A(z)^N$, for a log-concave sequence $A$, satisfy that $B_j(N)/\binom{N+j-1}{j}$ is log-concave in $j$. We also show that this array is log-concave in $N$ and totally positive of order two in $(j,N)$. The proof couples a P\'olya urn with likelihood-ratio orderings. Both restrictions are needed: the statement fails for non-integer $N$, and it fails for convolutions of two different log-concave laws.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A non-negative sequence $u=(u_i)_{i\ge0}$ is \emph{log-concave} if its support is an interval and $u_i^2\ge u_{i-1}u_{i+1}$ for all $i$. Following Whitt \cite{Whitt} and Yu \cite{Yu10}, for probability mass functions (pmfs) $f,g$ on $\mathbb Z_{\ge0}$ write $f\lc g$ (\emph{$f$ is log-concave relative to $g$}) if $f$ and $g$ have interval supports, $\operatorname{supp}f\subseteq\operatorname{supp}g$, and $\log(f_i/g_i)$ is concave on $\operatorname{supp}f$. If $g$ is geometric, $f\lc g$ just says that $f$ is log-concave; if $g$ is binomial $\mathrm{bi}(k,p)$ or Poisson, $f\lc g$ says that $f$ is ultra-log-concave of order $k$ or of order $\infty$ \cite{Pemantle,Liggett}. We write
+\[
+\nb(N,r)_i=\binom{N+i-1}{i}r^N(1-r)^i\qquad(i\ge0)
+\]
+for the negative binomial pmf, so that $\nb(1,r)$ is geometric and $\nb(N,r)$ is its $N$-fold convolution power.
+
+The behaviour of $\lc$ under convolution is a natural question. Two results are known. Liggett \cite{Liggett} proved that $f\lc\mathrm{bi}(k,p)$ and $g\lc\mathrm{bi}(m,p)$ imply $f*g\lc\mathrm{bi}(k+m,p)$, and Davenport and P\'olya \cite{DP49} proved, in the form stated by Yu, that $\nb(k,r)\lc f$ and $\nb(m,r)\lc g$ imply $\nb(k+m,r)\lc f*g$. Yu \cite[p.~466]{Yu10} put the general question as follows:
+
+\begin{quote}
+An open problem is to determine general conditions that ensure
+\begin{equation}\label{eq:yu}
+f\lc f',\quad g\lc g'\quad\Longrightarrow\quad f*g\lc f'*g'. \tag{2.9}
+\end{equation}
+\dots\ It is reasonable to ask whether there exist other interesting and non-trivial instances of \eqref{eq:yu}.
+\end{quote}
+
+Liggett's theorem is \eqref{eq:yu} with binomial $f',g'$ of the same $p$, and the Davenport--P\'olya theorem is \eqref{eq:yu} with negative binomial $f,g$ of the same $r$. The missing combination is negative binomial $f',g'$: is a convolution of log-concave laws log-concave relative to the negative binomial? For two different laws the answer is no (Example~\ref{ex:nonid}). For identical laws it is yes.
+
+\begin{theorem}\label{thm:main}
+Let $f$ be a log-concave pmf on $\mathbb Z_{\ge0}$ with $f_0>0$, and let $r\in(0,1)$. Then
+\[
+f^{*N}\lc\nb(N,r)\qquad\text{for every integer }N\ge1 .
+\]
+\end{theorem}
+
+Equivalently, in terms of sequences: let $a=(a_0,a_1,\dots)$ be log-concave with $a_0=1$, let $A(z)=\sum_ia_iz^i$, and put
+\[
+B_j(N)=[z^j]A(z)^N,\qquad \psi_j(N)=\frac{B_j(N)}{\binom{N+j-1}{j}}\qquad(N\ge1,\ j\ge0).
+\]
+(Here $A$ is a formal power series. If $f$ is a pmf with $f_0>0$ and $a_i=f_i/f_0$, then $f^{*N}_j=f_0^NB_j(N)$, and $f^{*N}\lc\nb(N,r)$ says exactly that $\psi_j(N)$ is log-concave in $j$.) The quantity $\psi_j(N)$ has a simple meaning: it is the average of $\prod_{m=1}^Na_{X_m}$ over the $\binom{N+j-1}{j}$ weak compositions $(X_1,\dots,X_N)$ of $j$, taken uniformly. Theorem~\ref{thm:main} is the first part of the following.
+
+\begin{theorem}\label{thm:array}
+Let $a$ be log-concave with $a_0=1$. For all integers $N\ge1$ and $j\ge1$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\psi_j(N)^2\ge\psi_{j-1}(N)\,\psi_{j+1}(N)$;
+\item $\psi_{j+1}(N+1)\,\psi_j(N)\ge\psi_{j+1}(N)\,\psi_j(N+1)$, and this also holds for $j=0$;
+\item $\psi_j(N)^2\ge\psi_j(N-1)\,\psi_j(N+1)$ for $N\ge2$.
+\end{enumerate}
+Equality holds throughout when $a$ is geometric, $a_i=c^i$, in which case $\psi_j(N)=c^j$.
+\end{theorem}
+
+Thus the array $(\psi_j(N))$ is log-concave in each variable and totally positive of order two (TP$_2$, equivalently log-supermodular). Property (2) says that $j\mapsto\psi_j(N+1)/\psi_j(N)$ is non-decreasing: the normalised law of $f^{*(N+1)}$ dominates that of $f^{*N}$ in the likelihood-ratio order.
+
+\begin{remark}[the hypotheses are needed]\label{rem:needed}
+\emph{Integrality of $N$.} For $A(z)=1+z$ and real $N$, $B_3(N)=\binom N3$, and the inequality $j(N+j)B_j^2\ge(j+1)(N+j-1)B_{j-1}B_{j+1}$ (equivalent to (1)) has the sign of $(N-1)^2(N-2)$ at $j=3$, so it fails for $1<N<2$; already $B_3(3/2)=-\frac1{16}<0$.
+
+\emph{Identical summands.} See Example~\ref{ex:nonid}: the non-identical version of Theorem~\ref{thm:main} is false.
+\end{remark}
+
+\begin{example}\label{ex:nonid}
+Let $f_i\propto p^i$ and $g_i\propto q^i$ with $0<q<p<1$. Both are geometric, hence log-concave, so $f\lc\nb(1,r)$ and $g\lc\nb(1,r)$. But
+\[
+\frac{(f*g)_j}{\nb(2,r)_j}\ \propto\ \frac1{j+1}\sum_{i=0}^jp^iq^{j-i}=\frac{1}{p-q}\int_q^pt^j\,dt,
+\]
+which is a moment sequence and therefore strictly log-convex by the Cauchy--Schwarz inequality. So $f*g\not\lc\nb(2,r)$.
+\end{example}
+
+\section{Notation and two identities}
+
+Throughout, $a$ is log-concave with $a_0=1$. Write $a_i=\prod_{m\le i}\rho_m$ with $\rho_1\ge\rho_2\ge\dots\ge0$; that is, $\rho_m=a_m/a_{m-1}$ on the support and $\rho_m=0$ beyond it. Then
+\begin{equation}\label{eq:rho}
+\rho_{k+1}a_k=a_{k+1}\qquad(k\ge0).
+\end{equation}
+From $A^N=A\cdot A^{N-1}$ and $(A^N)'=NA^{N-1}A'$ we get, for $N\ge1$ and all $i$,
+\begin{equation}\label{eq:ids}
+\sum_ka_kB_{i-k}(N-1)=B_i(N),\qquad N\sum_kk\,a_kB_{i-k}(N-1)=i\,B_i(N),
+\end{equation}
+with $B(0)=\delta_0$. For every integer $M\ge0$ the sequence $B(M)=(B_i(M))_i$ is log-concave with interval support, since convolution preserves log-concavity \cite{Hoggar}. We use the elementary consequence that for a log-concave $u$ with interval support and integers $x'\le x\le y\le y'$ with $x+y=x'+y'$,
+\begin{equation}\label{eq:spread}
+u_xu_y\ge u_{x'}u_{y'} .
+\end{equation}
+For pmfs $p,q$ on $\{0,1,\dots\}$ we write $q\lr p$ if $p(k)q(l)\ge p(l)q(k)$ for all $k>l$, and $q\st p$ for the usual stochastic order; $q\lr p$ implies $q\st p$ \cite{SS}.
+
+\section{Three lemmas}
+
+\begin{lemma}[adding a ball]\label{lem:A}
+Let $N\ge1$ and $B_j(N)>0$, and define
+\[
+q^N_j(k)=\frac{N(k+1)\,a_k\,B_{j-k}(N-1)}{(N+j)\,B_j(N)}\qquad(k=0,\dots,j).
+\]
+Then $q^N_j$ is a probability law and
+\[
+\frac{\psi_{j+1}(N)}{\psi_j(N)}=\sum_{k=0}^j\rho_{k+1}\,q^N_j(k).
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:ids} at $i=j$, $\sum_kN(k+1)a_kB_{j-k}(N-1)=jB_j(N)+NB_j(N)$, so $q^N_j$ sums to $1$. By \eqref{eq:rho} and \eqref{eq:ids} at $i=j+1$, $\sum_kN(k+1)\rho_{k+1}a_kB_{j-k}(N-1)=N\sum_{k'}k'a_{k'}B_{j+1-k'}(N-1)=(j+1)B_{j+1}(N)$. Finally $\psi_{j+1}(N)/\psi_j(N)=(j+1)B_{j+1}(N)/((N+j)B_j(N))$.
+\end{proof}
+
+\begin{remark}[the urn]
+Grow a uniform weak composition of $j$ into $N$ boxes by a P\'olya urn: a new ball joins box $m$ with probability $(X_m+1)/(N+j)$. The result is uniform on weak compositions of $j+1$. Under the measure weighted by $\prod_ma_{X_m}$, $q^N_j$ is the law of the content of the box that the new ball joins, and the weight gains the factor $\rho_{\mathrm{content}+1}$. Lemma~\ref{lem:A} is this statement.
+\end{remark}
+
+\begin{lemma}[two orderings]\label{lem:B}
+Whenever the laws below are defined,
+\textup{(i)} $q^N_j\lr q^N_{j+1}$, and \textup{(ii)} $q^{N+1}_j\lr q^N_j$.
+\end{lemma}
+
+\begin{proof}
+(i) For $k>l$, after cancelling positive factors, $q^N_{j+1}(k)q^N_j(l)\ge q^N_{j+1}(l)q^N_j(k)$ reads $B_{j+1-k}(N-1)B_{j-l}(N-1)\ge B_{j+1-l}(N-1)B_{j-k}(N-1)$ (or is trivial if $a_ka_l=0$). With $x=j-k<y=j-l$ this is $B_{x+1}B_y\ge B_{y+1}B_x$, which is \eqref{eq:spread} for the log-concave $B(N-1)$.
+
+(ii) Similarly, $q^{N+1}_j\lr q^N_j$ reduces to: $i\mapsto B_i(N)/B_i(N-1)$ is non-decreasing where defined, i.e.\ $B_P(N)B_p(N-1)\ge B_p(N)B_P(N-1)$ for $p<P$. By \eqref{eq:ids},
+\[
+B_P(N)B_p(N-1)-B_p(N)B_P(N-1)=\sum_ka_k\bigl[B_{P-k}(N-1)B_p(N-1)-B_{p-k}(N-1)B_P(N-1)\bigr],
+\]
+and each bracket is $\ge0$ by \eqref{eq:spread}: the pair $\{p-k,P\}$ is more spread than $\{P-k,p\}$ and has the same sum.
+\end{proof}
+
+\begin{lemma}[adding a box]\label{lem:C}
+If $a_k>0$ for all $k\le j$, then
+\[
+\frac{\psi_j(N+1)}{\psi_j(N)}=\sum_{k=0}^j\gamma(k)\,q^N_j(k),\qquad\gamma(x)=\frac{(a*a)_x}{(x+1)\,a_x},
+\]
+and $\gamma$ is non-decreasing on $\{0,\dots,j\}$.
+\end{lemma}
+
+\begin{proof}
+The identity follows from $A^{N+1}=A^2A^{N-1}$, i.e.\ $B_j(N+1)=\sum_k(a*a)_kB_{j-k}(N-1)$, together with $\psi_j(N+1)/\psi_j(N)=NB_j(N+1)/((N+j)B_j(N))$. (Combinatorially, it inserts a new bar at a uniform gap of the stars-and-bars word.)
+
+For monotonicity put $\Phi_x(L)=a_La_{x-L}/a_x$, so that $(x+1)\gamma(x)=\sum_{L=0}^x\Phi_x(L)$, and $\Phi_x(L)=\Phi_x(x-L)$. For $0\le L\le x$,
+\[
+\frac{\Phi_{x+1}(L)}{\Phi_x(L)}=\frac{a_{x+1-L}\,a_x}{a_{x-L}\,a_{x+1}}=\frac{\rho_{x+1-L}}{\rho_{x+1}}\ge1,
+\]
+and by symmetry also $\Phi_{x+1}(L)=\Phi_{x+1}(x+1-L)\ge\Phi_x(x+1-L)=\Phi_x(L-1)$ for $1\le L\le x+1$. Bound $\Phi_{x+1}(L)$ below by the average of these two bounds with weights $\frac{x+1-L}{x+1}$ and $\frac{L}{x+1}$ (for $L=0$ and $L=x+1$ only one bound is used, with weight $1$), and sum over $L=0,\dots,x+1$. Each $\Phi_x(L')$ receives total weight $\frac{(x+1-L')+(L'+1)}{x+1}=\frac{x+2}{x+1}$, so $(x+2)\gamma(x+1)\ge\frac{x+2}{x+1}(x+1)\gamma(x)$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:array}}
+
+The map $k\mapsto\rho_{k+1}$ is non-increasing, and $\lr$ implies $\st$.
+
+\emph{(1).} By Lemma~\ref{lem:A}, $\psi_{j+1}/\psi_j=\E\rho_{D_j+1}$ with $D_j\sim q^N_j$. By Lemma~\ref{lem:B}(i), $D_j\st D_{j+1}$, so $\psi_{j+2}/\psi_{j+1}\le\psi_{j+1}/\psi_j$.
+
+\emph{(2).} By Lemma~\ref{lem:B}(ii), $q^{N+1}_j\st q^N_j$, so $\psi_{j+1}(N+1)/\psi_j(N+1)=\E\rho_{D+1}$ ($D\sim q^{N+1}_j$) is at least $\psi_{j+1}(N)/\psi_j(N)$.
+
+\emph{(3).} Assume first that $a$ has full support. By Lemma~\ref{lem:C}, $\psi_j(N+1)/\psi_j(N)=\E\gamma(D)$ with $D\sim q^N_j$; by Lemma~\ref{lem:B}(ii) this is non-increasing in $N$, because $\gamma$ is non-decreasing. If $a$ has finite support $\{0,\dots,d\}$, put $\rho_m=\eps$ for $m>d$, with $0<\eps\le\rho_d$; the new sequence is log-concave with full support, and since only $a_0,\dots,a_{j+1}$ enter the inequality at fixed $(j,N)$, letting $\eps\downarrow0$ gives (3).
+
+If $B_j(N)=0$, then $B_{j+1}(N)=0$ and each inequality reads $0\ge0$. For geometric $a_i=c^i$, $B_j(N)=\binom{N+j-1}jc^j$, so $\psi_j(N)=c^j$ and all three are equalities. \qed
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $a_i=f_i/f_0$. Then $a$ is log-concave with $a_0=1$, and $f^{*N}_j=f_0^NB_j(N)$. Hence
+\[
+\frac{f^{*N}_j}{\nb(N,r)_j}=\frac{f_0^N}{r^N}\cdot\frac{B_j(N)}{\binom{N+j-1}j(1-r)^j}=\frac{f_0^N}{r^N}\,\psi_j(N)\,(1-r)^{-j},
+\]
+which is log-concave in $j$ by Theorem~\ref{thm:array}(1). The supports are intervals and $\operatorname{supp}f^{*N}\subseteq\mathbb Z_{\ge0}=\operatorname{supp}\nb(N,r)$.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[where the hypotheses enter]
+Integrality of $N$ is used only in Lemma~\ref{lem:B}, where $B(N-1)$ must be a convolution power of a log-concave sequence. Identical summands are used in Lemma~\ref{lem:A}: every box carries the same ratio sequence $\rho$, so the weight gained by adding a ball depends only on the content of the receiving box.
+\end{remark}
+
+\begin{remark}[relation to the known instances]
+Theorem~\ref{thm:main} has the same shape as Liggett's theorem, with the binomial reference replaced by the negative binomial. It is complementary to the Davenport--P\'olya theorem, which gives the opposite comparison $\nb(N,r)\lc f^{*N}$ under the opposite hypothesis $\nb(1,r)\lc f$ ($f$ log-convex). The failure of the non-identical version (Example~\ref{ex:nonid}) contrasts with both: Liggett's and Davenport--P\'olya's theorems allow different summands.
+\end{remark}
+
+\begin{example}[ordinary multinomials]
+For $a=(1,1,\dots,1)$ (length $q+1$), $B_j(N)$ are the ordinary multinomial coefficients $\binom Nj_q$, the number of ways to write $j$ as an ordered sum of $N$ parts in $\{0,\dots,q\}$. Theorem~\ref{thm:array} says that the proportion $\binom Nj_q/\binom{N+j-1}{j}$ of weak compositions of $j$ into $N$ parts with all parts at most $q$ is log-concave in $j$, log-concave in $N$, and TP$_2$.
+\end{example}
+
+\section{Verification}
+
+All identities and orderings of Lemmas~\ref{lem:A}--\ref{lem:C} and the three inequalities of Theorem~\ref{thm:array} were checked in exact rational arithmetic on $200$ random log-concave sequences of seven shapes (smooth, sudden drops, plateaus, finite support, fast decay, near-geometric, geometric) with $N\le9$ and $j\le13$: $23{,}400$ cases, no failures (script \texttt{checks/yu\_check.py}, output \texttt{checks/yu\_check.txt}). The same script confirms both counterexamples of Remark~\ref{rem:needed} and Example~\ref{ex:nonid}, and that a non-log-concave control sequence violates (1). An independent check by a second party covered $22{,}315$ further cases.
+
+\section*{Acknowledgements and use of computational tools}
+\emph{Use of AI tools.} The author used Claude (Anthropic) and DeepSeek as assistants in this work: for exploratory analysis, symbolic and numerical computation, the drafting and checking of proofs, and the preparation of the manuscript. These systems are not authors. The author takes full responsibility for the content of this paper.
+
+The exact-arithmetic verification is \texttt{checks/yu\_check.py}.
+
+\begin{thebibliography}{99}
+\bibitem{DP49} H.~Davenport and G.~P\'olya, On the product of two power series, \emph{Canad. J. Math.} \textbf{1} (1949), 1--5.
+\bibitem{Hoggar} S.~G.~Hoggar, Chromatic polynomials and logarithmic concavity, \emph{J. Combin. Theory Ser.~B} \textbf{16} (1974), 248--254.
+\bibitem{Liggett} T.~M.~Liggett, Ultra logconcave sequences and negative dependence, \emph{J. Combin. Theory Ser.~A} \textbf{79} (1997), 315--325.
+\bibitem{Pemantle} R.~Pemantle, Towards a theory of negative dependence, \emph{J. Math. Phys.} \textbf{41} (2000), 1371--1390.
+\bibitem{SS} M.~Shaked and J.~G.~Shanthikumar, \emph{Stochastic Orders}, Springer, New York, 2007.
+\bibitem{Whitt} W.~Whitt, Uniform conditional variability ordering of probability distributions, \emph{J. Appl. Probab.} \textbf{22} (1985), 619--633.
+\bibitem{Yu10} Y.~Yu, Relative log-concavity and a pair of triangle inequalities, \emph{Bernoulli} \textbf{16} (2010), 459--470.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,524 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{question}{Question}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Var}{Var}
+
+\title[Fekete's lemma on restricted windows and diagonal Ramsey numbers]{Fekete's lemma on narrow, off-centre\\ and averaged windows, and the ratio\\ of consecutive diagonal Ramsey numbers}
+
+\author{Micha\l{} Kardy\'s}
+\date{Draft of 24 October 2026. This version: 26 November 2026.}
+
+\begin{document}
+
+\begin{abstract}
+De Bruijn and Erd\H{o}s showed that a nearly subadditive sequence $a(n+m)\le a(n)+a(m)+f(n+m)$ with $\sum f(n)/n^2<\infty$ has a limiting slope if the inequality holds for $n\le m\le 2n$, and F\"uredi and Ruzsa replaced $2$ by any $\mu>1$. They asked whether windows $n\le m\le n+r(n)$ with $r(n)=o(n)$ can suffice. We show that for sequences with bounded increments the answer is decided exactly by $\sum_n (r(n)/n)^2/n$: if this series diverges, the limit exists; if it converges, there is a monotone sequence with bounded increments, \emph{exactly} subadditive on the window, whose slope oscillates. We also show that any fixed window of ratios $n/m\in[\theta_1,\theta_2]$ suffices, even one that does not contain $1$, with no regularity assumption; and that, for sequences with bounded increments, it is enough that the inequality holds on average over the splits of a window of positive width, and only at sizes where the slope is close to its limit superior.
+
+The motivating example is $L(k)=\log_2 R(k,k)$, where the existence of $\lim R(k,k)^{1/k}$ is Erd\H{o}s problem \#77. The window theorems need $L$ to have bounded increments. We prove, by a short self-contained argument, that
+\[
+R(k+1,k+1)\le 50\,R(k,k)\quad\text{for every }k\ge1,\qquad
+\limsup_{k\to\infty}\frac{R(k+1,k+1)}{R(k,k)}\le 48.29 .
+\]
+As far as we know no explicit constant was available before. Combined with the window theorems this gives several sufficient conditions, each weaker than the classical one, for the existence of $\lim R(k,k)^{1/k}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Nearly subadditive sequences}
+Fekete's lemma says that if $a(n+m)\le a(n)+a(m)$ for all $n,m$, then $a(n)/n$ converges (possibly to $-\infty$). De Bruijn and Erd\H{o}s \cite{dBE52} allowed an error term and restricted the pairs: if $f\ge0$ is non-decreasing with
+\begin{equation}\label{eq:dBE}
+\sum_{n\ge1}\frac{f(n)}{n^2}<\infty
+\end{equation}
+and
+\begin{equation}\label{eq:nearsub}
+a(n+m)\le a(n)+a(m)+f(n+m)
+\end{equation}
+holds for all $n\le m\le 2n$, then $\lim a(n)/n$ exists. F\"uredi and Ruzsa \cite{FR20} proved that \eqref{eq:dBE} cannot be weakened, and that the window $n\le m\le 2n$ can be replaced by $N\le n\le m\le\mu n$ for any fixed $\mu>1$. At the end of their paper they ask \cite[\S5]{FR20}:
+
+\begin{quote}
+Is it possible to replace the constraint $n\le m\le\mu n$ \dots\ by some condition like $n\le m\le n+r(n)$ where $r(n)=o(n)$ some slow growing function? (Probably not.)
+\end{quote}
+
+Our first two results answer this question for sequences with bounded increments, with a sharp threshold. Write $\eps_N=r(N)/N$, so that the window is $n\le m\le(1+\eps_{n+m})n$.
+
+\begin{theorem}[narrow windows]\label{thm:narrow}
+Let $a:\N\to\R$ satisfy $|a(n+1)-a(n)|\le K$ for all $n$. Let $f\ge0$ be non-decreasing and satisfy \eqref{eq:dBE}, and let $\eps_N\in(0,1]$ be non-increasing with
+\begin{equation}\label{eq:diverge}
+\sum_{N\ge1}\frac{\eps_N^2}{N}=\infty .
+\end{equation}
+If \eqref{eq:nearsub} holds whenever $N_0\le n\le m\le(1+\eps_{n+m})n$, then $\lim_{n\to\infty}a(n)/n$ exists and is finite.
+\end{theorem}
+
+For example $r(N)=N/\sqrt{\log N}$ is allowed, while $r(N)=N/(\log N)^{1/2+\delta}$ is not, by the next theorem.
+
+\begin{theorem}[sharpness]\label{thm:sharp}
+Let $\eps_N\in(0,\frac12]$ be non-increasing with $\sum_N\eps_N^2/N<\infty$. There is a non-decreasing sequence $a$ with $1\le a(n+1)-a(n)\le 3$ for all large $n$, such that
+\[
+a(n+m)\le a(n)+a(m)\qquad\text{whenever }N_0\le n\le m\le(1+\eps_{n+m})n,
+\]
+and $a(n)/n$ has two distinct limit points. It can be taken of the form $a(n)=n\,P(\log_2n)+o(n)$ with $P$ smooth, $1$-periodic and non-constant.
+\end{theorem}
+
+Thus for sequences with bounded increments the window $n\le m\le n+r(n)$ suffices if and only if $\sum_N (r(N)/N)^2/N=\infty$; this holds with or without the error term. Without the increment hypothesis the divergent case is open (Question~\ref{q:noLip}).
+
+The windows of de Bruijn--Erd\H{o}s and F\"uredi--Ruzsa contain the balanced pairs $m=n$, and their proofs use them. Balanced pairs are not needed.
+
+\begin{theorem}[fixed windows]\label{thm:fixed}
+Let $0<\theta_1<\theta_2<\infty$ and $N_0\in\N$. Let $f\ge0$ be non-decreasing with \eqref{eq:dBE}, and let $a:\N\to\R$ satisfy \eqref{eq:nearsub} whenever $\theta_1\le n/m\le\theta_2$ and $n+m\ge N_0$. Then $\lim a(n)/n$ exists in $[-\infty,\infty)$.
+\end{theorem}
+
+No monotonicity or increment bound is assumed, and the window may lie on one side of $1$ (for instance $2\le n/m\le 3$). F\"uredi and Ruzsa's theorem is the case $\theta_1=1$. A single ratio does not suffice (Remark~\ref{rem:single}).
+
+Finally, the inequality can be required only on average over a window of splits.
+
+\begin{theorem}[averaged windows at near-record sizes]\label{thm:avg}
+Let $0<\beta_1<\beta_2<1$ and $W_n=\{a\in\Z:\beta_1n\le a\le\beta_2n\}$. Let $L\ge0$ be non-decreasing with $L(n+1)-L(n)\le C$, let $e\ge0$ be non-decreasing with $\sum e(n)/n^2<\infty$, and put $u(n)=L(n)/n$ and $s=\limsup u(n)$. Suppose that for some $\delta>0$ and $n_0\ge1/(\beta_2-\beta_1)$, every $n\ge n_0$ with $u(n)\ge s-\delta$ satisfies
+\begin{equation}\label{eq:avg}
+L(n)\ \le\ \frac1{|W_n|}\sum_{a\in W_n}\bigl[L(a)+L(n-a)\bigr]+e(n).
+\end{equation}
+Then $L(n)/n$ converges. The same holds with the reversed inequality $L(n)\ge|W_n|^{-1}\sum_{a\in W_n}[L(a)+L(n-a)]-e(n)$ required at the $n\ge n_0$ with $u(n)\le\liminf u+\delta$, provided $L(n)\le Cn$.
+\end{theorem}
+
+Positive width is necessary: with $\beta_1=\beta_2=\frac12$ the conclusion fails (Remark~\ref{rem:balanced}).
+
+\subsection{Diagonal Ramsey numbers}
+Let $R(k)=R(k,k)$ be the diagonal Ramsey number. Erd\H{o}s \cite{Erd47} and Erd\H{o}s--Szekeres \cite{ES35} give $\sqrt2\le\liminf R(k)^{1/k}\le\limsup R(k)^{1/k}\le4$; the upper bound has been improved by Campos, Griffiths, Morris and Sahasrabudhe \cite{CGMS} to $4-2^{-7}=3.9921\ldots$, the best refereed bound, and in a preprint by Gupta, Ndiaye, Norin and Wei \cite{GNNW} to $3.7992$. Further unrefereed improvements are a computer-certified $3.79199$ \cite{Grinsztajn26}, a claimed $3.69507$ \cite{LuWang26}, and, since October 2026, claims below $3.5$ released only as code repositories with machine-generated proofs, from $3.4986$ \cite{ZBS26} to $3.4827$ \cite{Canli26}. None of these bounds enters the arguments below. Whether $\lim R(k)^{1/k}$ exists is Erd\H{o}s problem \#77 \cite{EP77}; it is open. Since $L(k)=\log_2R(k)$ is non-decreasing, Theorems~\ref{thm:narrow} and \ref{thm:avg} apply to it as soon as its increments are bounded, that is, as soon as $R(k+1)\le D\,R(k)$ for a constant $D$.
+
+That $R(k+1)/R(k)$ is bounded follows from the Erd\H{o}s--Szemer\'edi theorem \cite{ErdSz72} by a short argument (Section~\ref{sec:ramsey}), but the constant this route gives is not explicit, and we did not find an explicit constant stated anywhere. With the explicit Erd\H{o}s--Szemer\'edi theorem of Liu \cite{Liu26} one obtains about $4718$. A direct argument, tailored to the problem, does much better.
+
+\begin{theorem}\label{thm:ramsey}
+For all integers $k\ge2$ and $j\ge0$,
+\begin{equation}\label{eq:family}
+R(k+1,k+1)\ \le\ \frac{2(k-1)}{j+1}\,R(k,k)\;+\;2T(k,j)+\frac{2(k-1)j}{j+1}+2,
+\end{equation}
+where
+\[
+T(k,j)=\sum_{i=0}^{j}\binom{k-1}{i}\Bigl[\binom{i+k}{i}-1\Bigr].
+\]
+Consequently
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $R(k+1,k+1)\le 50\,R(k,k)$ for every $k\ge1$;
+\item $\limsup_{k\to\infty}R(k+1,k+1)/R(k,k)\le 2/\alpha^*=48.2867\ldots$, where $\alpha^*=0.0414193\ldots$ is the root in $(0,\frac12)$ of
+\[
+h(\alpha)+(1+\alpha)\,h\!\Bigl(\frac{\alpha}{1+\alpha}\Bigr)=\frac12,\qquad h(x)=-x\log_2x-(1-x)\log_2(1-x).
+\]
+\end{enumerate}
+\end{theorem}
+
+The case $j=0$ of \eqref{eq:family} is the classical $R(k+1,k+1)\le 2(k-1)R(k,k)+2$, which follows from the Erd\H{o}s--Szekeres recursion. Taking $j\approx\alpha k$ with $\alpha<\alpha^*$ makes the additive term $2T(k,j)\le2^{(1/2-c)k}$ negligible against $R(k,k)>2^{k/2}$. Under the diagonal conjecture $R(m+1,m-1)\le R(m,m)$ of Liang, Radziszowski and Xu \cite{LRX}, Walker's bound \cite{Walker} would give the constant $4$.
+
+\begin{corollary}[Erd\H{o}s \#77]\label{cor:77}
+Let $\psi\ge0$ be non-decreasing with $\sum\psi(k)/k^2<\infty$. The limit $\lim_kR(k,k)^{1/k}$ exists if any one of the following holds for all large $a,b$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $R(a+b,a+b)\le R(a,a)R(b,b)\,2^{\psi(a+b)}$ whenever $a\le b\le(1+\eps_{a+b})a$, for some non-increasing $\eps$ with $\sum\eps_N^2/N=\infty$, e.g.\ $\eps_N=(\log N)^{-1/2}$.
+\item $R(a+b,a+b)\le R(a,a)R(b,b)\,2^{\psi(a+b)}$, or $R(a+b,a+b)\ge R(a,a)R(b,b)\,2^{-\psi(a+b)}$, whenever $\theta_1\le a/b\le\theta_2$, for one fixed window $0<\theta_1<\theta_2$.
+\item For one fixed window $0<\beta_1<\beta_2<1$ and $\delta>0$: at every $N$ with $R(N,N)^{1/N}\ge2^{-\delta}\limsup_kR(k,k)^{1/k}$,
+\[
+\log_2R(N,N)\le\frac1{|W_N|}\sum_{a\in W_N}\log_2\bigl(R(a,a)R(N-a,N-a)\bigr)+\psi(N).
+\]
+\end{enumerate}
+By Theorem~\ref{thm:sharp}, in \textup{(a)} no faster-shrinking window can work without further information about $R$.
+\end{corollary}
+
+\begin{remark}[what Corollary~\ref{cor:77} does and does not say]\label{rem:what}
+These are reductions, not progress on \#77 itself: each hypothesis is a statement about numbers which, to be proved, would have to come from colourings. Condition (c) is implied by the upper form of (b) on the same window, but it is only modestly weaker. Indeed, $L(m)\le(s+o(1))m$ for all large $m$, so along sizes $N$ with $L(N)/N\to s$ every split has margin $L(a)+L(N-a)-L(N)\le(s-L(N)/N)N+o(N)=o(N)$. Hence at such sizes (c) forces the per-split inequality, up to $o(N)$, for all but a vanishing proportion of the window; averaging buys tolerance only at sizes where $L(N)/N$ stays bounded away from $s$.
+\end{remark}
+
+\subsection{Related work}
+Divide-and-conquer recurrences, which are equalities, show the same lattice/non-lattice dichotomy as Theorems~\ref{thm:narrow}--\ref{thm:avg}; see Roura \cite{Roura} and Drmota--Szpankowski \cite{DS13}. Gwynne, Holden and Sun \cite[Lemma 5.3]{GHS} treat the complementary regime of very unbalanced splits $n^p\le m\le\lambda n$ with polynomial error; Theorem~\ref{thm:fixed} implies their statement, since their range contains a fixed window. We did not find statements of Theorems~\ref{thm:narrow}--\ref{thm:avg} in the literature on Fekete-type lemmas (searches from September to November 2026). We also did not find an explicit bound for $R(k+1,k+1)/R(k,k)$. The known results on consecutive Ramsey numbers concern the other direction (lower bounds for $R(m,n)-R(m,n-1)$ linear in $m$, Burr, Erd\H{o}s, Faudree and Schelp \cite{BEFS}; see Erd\H{o}s problem \#1030) or fixed $k$ (the ratio $R(k,\ell+1)/R(k,\ell)\to1$ as $\ell\to\infty$, Erd\H{o}s problem \#1014, \cite{OpenAI1014}).
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} removes the error term. Sections~\ref{sec:narrow}, \ref{sec:fixed} and \ref{sec:avg} prove Theorems~\ref{thm:narrow}--\ref{thm:sharp}, \ref{thm:fixed} and \ref{thm:avg}. Section~\ref{sec:ramsey} proves Theorem~\ref{thm:ramsey} and Section~\ref{sec:77} Corollary~\ref{cor:77}. Section~\ref{sec:checks} describes the computer checks.
+
+\section{Removing the error term}\label{sec:prelim}
+
+\begin{lemma}[block estimate]\label{lem:block}
+Let $f\ge0$ be non-decreasing with \eqref{eq:dBE}. Then $f(n)/n\to0$, and for $0<r<1$ and $x\ge 2r/(1-r)$,
+\[
+\frac{f(x)}{x}\le\frac{2}{r(1-r)}\sum_{x<i\le x/r}\frac{f(i)}{i^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+The interval $(x,x/r]$ contains at least $x(1/r-1)-1\ge x(1-r)/(2r)$ integers, each with $f(i)/i^2\ge f(x)r^2/x^2$. This gives the inequality; the first claim follows because the right-hand side is a tail of a convergent series.
+\end{proof}
+
+The next lemma is the device of de Bruijn and Erd\H{o}s, as used by F\"uredi and Ruzsa \cite[proof of Theorem 5]{FR20}. We evaluate $f$ at $3x$ rather than at $x$: with $f$ at $x$, a jump of $f$ exactly at $n+m$ is not absorbed.
+
+\begin{lemma}[error removal]\label{lem:remove}
+Let $f\ge0$ be non-decreasing with \eqref{eq:dBE}, and put
+\[
+\omega(n)=\frac92\sum_{x\ge n}\frac{f(3x)}{x^2},\qquad G(n)=a(n)+n\,\omega(n).
+\]
+Then $\omega(n)<\infty$, $\omega(n)\to0$, and $G(n+m)\le G(n)+G(m)$ for every pair $n\le m\le2n$ that satisfies \eqref{eq:nearsub}. Moreover $|(G(n+1)-G(n))-(a(n+1)-a(n))|\le\omega(n+1)+\frac92f(3n)/n\to0$.
+\end{lemma}
+
+\begin{proof}
+Since $f$ is non-decreasing, $f(3x)/(3x)^2\le\frac13\sum_{i=3x}^{3x+2}f(i)/i^2\cdot(3x+2)^2/(3x)^2$, so $\sum_xf(3x)/x^2<\infty$ and $\omega(n)\to0$. Let $n\le m\le 2n$ satisfy \eqref{eq:nearsub}. As $\omega$ is non-increasing,
+\[
+G(n+m)-G(n)-G(m)\le f(n+m)-n\bigl[\omega(n)-\omega(n+m)\bigr]-m\bigl[\omega(m)-\omega(n+m)\bigr]\le f(n+m)-n\bigl[\omega(n)-\omega(n+m)\bigr].
+\]
+Now $\omega(n)-\omega(n+m)=\frac92\sum_{x=n}^{n+m-1}f(3x)/x^2\ge\frac92f(3n)\,m/(n+m)^2$, and $f(3n)\ge f(n+m)$ because $3n\ge n+m$. Since $nm/(n+m)^2\ge\frac29$ for $n\le m\le2n$, the right-hand side is at most $f(n+m)-f(n+m)=0$. The last claim is $(n+1)\omega(n+1)-n\omega(n)=\omega(n+1)-\frac92f(3n)/n$ and Lemma~\ref{lem:block}.
+\end{proof}
+
+\begin{remark}
+In \cite[proof of Theorem 5]{FR20} the function is displayed as $a(n)+3n\sum_{x\ge n}f(x)/x^2$, with $f$ evaluated at $x$. In that form subadditivity can fail when $f$ jumps exactly at $n+m$: for $f=\mathbf 1_{[X,\infty)}$ and a pair with $n+m=X$ and equality in \eqref{eq:nearsub}, the defect is $1$. Evaluating $f$ at $3x$, as above, repairs this; the rest of their argument is unchanged.
+\end{remark}
+
+Since $G(n)/n-a(n)/n=\omega(n)\to0$, in Theorems~\ref{thm:narrow} and \ref{thm:fixed} we may assume $f\equiv0$ for windows inside $[n,2n]$; for windows not inside $[n,2n]$ (Theorem~\ref{thm:fixed} with $\theta_2>2$ or $\theta_1<\frac12$) we keep $f$ and use Lemma~\ref{lem:block} directly.
+
+\section{Narrow windows: proofs of Theorems \ref{thm:narrow} and \ref{thm:sharp}}\label{sec:narrow}
+
+\subsection{Proof of Theorem \ref{thm:narrow}}
+By Lemma~\ref{lem:remove} we may assume $f\equiv0$, at the cost of replacing the increment bound by $|a(n+1)-a(n)|\le K+o(1)$. Put $\lambda(n)=a(n)/n$; then $|\lambda(n)|\le C_0$ and $|\lambda(n+1)-\lambda(n)|\le C_1/n$.
+
+\emph{Step 1: log-scale profile.} Let $u:[x_0,\infty)\to\R$ be the piecewise-linear interpolation, in the variable $x=\log_2n$, of the values $\lambda(n)$. Since consecutive nodes are $\log_2(1+1/n)\ge 1/(2n)$ apart and $\lambda$ changes by $O(1/n)$ between them, $u$ is Lipschitz with a constant $L_u$. For $0\le\eta\le1$ put
+\[
+w=\frac1{2+\eta},\qquad s_1=\log_2\Bigl(1+\frac\eta2\Bigr),\qquad s_2=\log_2(1+\eta),\qquad (T_\eta v)(x)=w\,v(x-s_1)+(1-w)\,v(x-s_1+s_2).
+\]
+A split $N=n+m$ with $m=(1+\eta)n$ has $n=N/(2+\eta)$, so $\log_2n=\log_2N-1-s_1$ and $\log_2m=\log_2n+s_2$, and subadditivity reads $\lambda(N)\le w\lambda(n)+(1-w)\lambda(m)$.
+
+\emph{Step 2: the two inequalities.} Let $\eta(x)=\frac12\min(\eps_{2^{x+2}},\eta_*)$, with $\eta_*\in(0,1]$ to be fixed (it will depend only on a Fourier index $k$). We claim that there is $c>0$ with, for all $x\ge x_0$,
+\begin{align}
+u(x+1)&\le u(x)+c\,2^{-x},\label{eq:B}\\
+u(x+1)&\le (T_\eta u)(x)+c\,2^{-x}\qquad(0\le\eta\le\eta(x)).\label{eq:W}
+\end{align}
+For \eqref{eq:B}: let $N$ be the even integer in $\{\lfloor2^{x+1}\rfloor,\lfloor2^{x+1}\rfloor-1\}$ and $N=2n$; then $\lambda(2n)\le\lambda(n)$ from the pair $(n,n)$, and $u(x+1)=\lambda(N)+O(2^{-x})$, $u(x)=\lambda(n)+O(2^{-x})$ by the Lipschitz bound. For \eqref{eq:W}: let $N=\lfloor2^{x+1}\rfloor$ and let $n$ be an integer with $|n-N/(2+\eta)|\le1$, $m=N-n$, and $\eta'=m/n-1$, so $|\eta'-\eta|\le C_2/N$. If $\eta\ge 2C_2/N$, then $0\le\eta'\le\eta+C_2/N\le\eps_N$ (as $\eta\le\eps_N/2$), so $(n,m)$ is admissible, and replacing $\eta'$ by $\eta$ moves the evaluation points of $u$ by $O(1/N)$ and the weights by $O(1/N)$; this gives \eqref{eq:W}. If $\eta<2C_2/N$, then \eqref{eq:W} follows from \eqref{eq:B}, because $|(T_\eta u)(x)-u(x)|\le L_u(s_1+s_2)=O(\eta)=O(2^{-x})$.
+
+\emph{Step 3: removing the rounding.} Put $\tilde u(x)=u(x)+2c\,2^{-x}$. A direct check gives $T_\eta(2^{-\cdot})(x)=2^{-x}\,(1+\frac\eta2)\bigl(w+\frac{1-w}{1+\eta}\bigr)=2^{-x}$, so \eqref{eq:B} and \eqref{eq:W} hold for $\tilde u$ with $c=0$:
+\begin{equation}\label{eq:BW}
+\tilde u(x+1)\le\tilde u(x),\qquad \tilde u(x+1)\le(T_\eta\tilde u)(x)\quad(0\le\eta\le\eta(x)).
+\end{equation}
+Since $\tilde u-u\to0$, it suffices to show that $\tilde u$ converges.
+
+\emph{Step 4: the limit profile.} By \eqref{eq:BW}, for each $x$ the sequence $j\mapsto\tilde u(x+j)$ is non-increasing and bounded below, so $\Phi(x):=\lim_j\tilde u(x+j)$ exists, and $\Phi$ is $1$-periodic and $L_u$-Lipschitz. The functions $y\mapsto\tilde u(y+j)$ on $[x_0,x_0+1]$ are continuous and decrease to the continuous $\Phi$, so by Dini's theorem the convergence is uniform. Hence $D:=\tilde u-\Phi\ge0$ and $\sup_{y\ge x}D(y)\to0$ as $x\to\infty$.
+
+\emph{Step 5: two facts about $T_\eta$.} Let $Z_\eta$ take the value $s_1$ with probability $w$ and $s_1-s_2$ with probability $1-w$, so that $(T_\eta v)(x)=\mathbb E\,v(x-Z_\eta)$. Expanding,
+\[
+\mathbb EZ_\eta=s_1-(1-w)s_2=-\frac{\eta^2}{8\ln2}+O(\eta^3),\qquad \mathbb EZ_\eta^2=\frac{\eta^2}{4\ln^22}+O(\eta^3).
+\]
+\emph{Fact 1.} For $e_k(x)=e^{2\pi ikx}$, $T_\eta e_k=\tau_\eta(k)e_k$ with $\tau_\eta(k)=\mathbb Ee^{-2\pi ikZ_\eta}$, and
+\[
+1-\tau_\eta(k)=\eta^2\gamma_k+O_k(\eta^3),\qquad \gamma_k=\frac{\pi^2k^2}{2\ln^22}-\frac{i\pi k}{4\ln2}\ne0.
+\]
+\emph{Fact 2.} For $\psi_{k,\vartheta}(y)=1+\cos(2\pi ky+\vartheta)$ and $T^*_\eta v(y):=\mathbb E\,v(y+Z_\eta)$, $\sup_y|T^*_\eta\psi_{k,\vartheta}(y)-\psi_{k,\vartheta}(y)|\le C_k\eta^2$, by a second-order Taylor expansion and the two moments.
+
+\emph{Step 6: every Fourier mode of $\Phi$ vanishes.} Suppose $\hat\Phi(k)\ne0$ for some $k\ge1$. Choose $\eta_*=\eta_*(k)$ so small that $|1-\tau_\eta(k)|\ge\frac12|\gamma_k|\eta^2$ and $|\arg(1-\tau_\eta(k))-\arg\gamma_k|\le\pi/3$ for $0<\eta\le\eta_*$. Put $\vartheta=\arg\gamma_k+\arg\hat\Phi(k)$, $\psi=\psi_{k,\vartheta}$, and for integers $j$ let $\eta_j=\eta(j+1)$, which is $\le\eta(x)$ for $x\in[j,j+1)$. Writing $\tilde u=\Phi+D$ in \eqref{eq:BW} and using $\Phi(x+1)=\Phi(x)$,
+\begin{equation}\label{eq:pointwise}
+(\Phi-T_{\eta_j}\Phi)(x)\le(T_{\eta_j}D)(x)-D(x+1)\qquad(x\in[j,j+1)).
+\end{equation}
+Multiply by $\psi\ge0$ and integrate over $[j,j+1)$. On the left, $\int_0^1T_\eta\Phi=\int_0^1\Phi$, and $\Phi-T_\eta\Phi$ has $k$-th Fourier coefficient $(1-\tau_\eta(k))\hat\Phi(k)$; by the choice of $\vartheta$,
+\[
+\int_j^{j+1}(\Phi-T_{\eta_j}\Phi)\psi=\bigl|1-\tau_{\eta_j}(k)\bigr|\,|\hat\Phi(k)|\cos\bigl(\arg(1-\tau_{\eta_j}(k))-\arg\gamma_k\bigr)\ge\frac{|\gamma_k|}4|\hat\Phi(k)|\,\eta_j^2 .
+\]
+On the right put $Q=D\psi\ge0$ and $s_3=s_1-s_2$. Changing variables,
+\[
+\int_j^{j+1}(T_{\eta_j}D)\psi=w_j\!\int_{j-s_1}^{j+1-s_1}\!D(y)\psi(y+s_1)\,dy+(1-w_j)\!\int_{j-s_3}^{j+1-s_3}\!D(y)\psi(y+s_3)\,dy,
+\]
+with $w_j,s_1,s_3$ evaluated at $\eta_j$. Write $\psi(y+s)=\psi(y)+[\psi(y+s)-\psi(y)]$. The two integration ranges differ by a shift $|s_2|=O(\eta_j)$ and the brackets are $O(\eta_j)$, so the bracket terms together equal $\int_j^{j+1}D\,(T^*_{\eta_j}\psi-\psi)+O(\eta_j^2\sup_{[j-1,j+2]}D)$, which by Fact 2 is $O(\eta_j^2\sup_{[j-1,j+2]}D)$. Since $\int_j^{j+1}D(x+1)\psi(x)\,dx=\int_{j+1}^{j+2}Q$, it remains to compare
+\[
+A_j:=w_j\int_{j-s_1}^{j+1-s_1}Q+(1-w_j)\int_{j-s_3}^{j+1-s_3}Q\qquad\text{with}\qquad\int_{j+1}^{j+2}Q .
+\]
+For real $s$ let $\Lambda_j(s)=\int_{j-s}^{j}Q$; then $\int_{j-s}^{j+1-s}Q=\int_j^{j+1}Q+\Lambda_j(s)-\Lambda_{j+1}(s)$, so $A_j=\int_j^{j+1}Q+\Psi_j(\eta_j)-\Psi_{j+1}(\eta_j)$ with $\Psi_j(\eta)=w(\eta)\Lambda_j(s_1(\eta))+(1-w(\eta))\Lambda_j(s_3(\eta))$. Each $\Psi_j$ is bounded by $O(\sup Q)$ and Lipschitz in $\eta$ with constant $O(\sup Q)$. Summation by parts gives, for $J\le J'$,
+\[
+\sum_{j=J}^{J'}\Bigl(A_j-\int_{j+1}^{j+2}Q\Bigr)=\int_J^{J+1}Q-\int_{J'+1}^{J'+2}Q+\Psi_J(\eta_J)-\Psi_{J'+1}(\eta_{J'})+\sum_{j=J+1}^{J'}\bigl[\Psi_j(\eta_j)-\Psi_j(\eta_{j-1})\bigr]=O(1),
+\]
+because $\sum_j|\eta_j-\eta_{j-1}|\le\eta_J$ by monotonicity. Collecting,
+\[
+\frac{|\gamma_k|}4|\hat\Phi(k)|\sum_{j=J}^{J'}\eta_j^2\ \le\ O(1)+C'_k\sum_{j=J}^{J'}\eta_j^2\sup_{[j-1,j+2]}D .
+\]
+Choose $J$ with $C'_k\sup_{y\ge J-1}D(y)\le\frac{|\gamma_k|}8|\hat\Phi(k)|$. Then $\sum_{j\ge J}\eta_j^2<\infty$. But $\eps$ is non-increasing, so by Cauchy condensation \eqref{eq:diverge} is equivalent to $\sum_j\eps_{2^j}^2=\infty$, hence to $\sum_j\eta_j^2=\infty$. This contradiction shows $\hat\Phi(k)=0$ for all $k\ne0$ (for $k<0$ by conjugation).
+
+\emph{Step 7: conclusion.} $\Phi$ is continuous with vanishing non-constant Fourier coefficients, so $\Phi\equiv c$. By Step 4, $\tilde u\to c$ uniformly, hence $\lambda(n)\to c$ and $a(n)/n\to c$. \qed
+
+\begin{remark}\label{rem:mechanism}
+The proof shows the mechanism. Balanced splits alone ($\eps=0$) allow a non-constant $1$-periodic profile in $\log_2n$. A split of relative imbalance $\eta$ acts on that profile as one step of a random walk with drift $O(\eta^2)$ and variance $\eta^2/(4\ln^22)$; the total variance $\sum_j\eta_j^2$ decides whether the profile is flattened. The increment bound is used only to make the profile continuous (Steps 1 and 4). A numerical illustration: for the maximal admissible profile $u_{j+1}=\min(u_j,T_{\eps_j}u_j)$ the first Fourier mode dies out when $\eps_j=j^{-1/2}$ and persists when $\eps_j=j^{-3/4}$.
+\end{remark}
+
+\subsection{Proof of Theorem \ref{thm:sharp}}
+Let $P(x)=2+\delta\sin(2\pi x)$ with $\delta=\frac1{20}$ and $b(n)=nP(\log_2n)$.
+
+\emph{The defect of $b$.} For integers $n\le m$ write $m=(1+\eta)n$ and $x=\log_2n$, and put $\varphi(t)=t\,P(x+\log_2t)$. Then $b(n+m)-b(n)-b(m)=n[\varphi(2+\eta)-\varphi(1+\eta)-\varphi(1)]=:nF(\eta)$. Periodicity gives $F(0)=2P(x+1)-2P(x)=0$, and $\varphi'(t)=P+P'/\ln2$ (evaluated at $x+\log_2t$) gives $F'(0)=\varphi'(2)-\varphi'(1)=0$. Since $\varphi''(t)=(P'+P''/\ln2)/(t\ln2)$, $|F''|\le C_P:=2\sup|P'+P''/\ln2|/\ln2$. Hence
+\begin{equation}\label{eq:bdefect}
+b(n+m)-b(n)-b(m)\le\tfrac12C_P\,\eta^2n\le\tfrac12C_P\,\eps_{n+m}^2(n+m)\qquad(n\le m\le(1+\eps_{n+m})n).
+\end{equation}
+\emph{The correction.} Let $\kappa=C_P/(2\ln(5/3))$, $\nu(y)=\kappa\sum_{x\ge y}\eps_x^2/x$ (finite and tending to $0$ by hypothesis), and $g(n)=n\nu(n)$. For $n\le m\le(1+\eps_{n+m})n$, since $\nu$ and $\eps$ are non-increasing,
+\[
+\nu(n)-\nu(n+m)\ge\kappa\eps_{n+m}^2\ln\frac{n+m}n\ge\kappa\eps_{n+m}^2\ln2,\qquad
+\nu(m)-\nu(n+m)\ge\kappa\eps_{n+m}^2\ln\frac{n+m}m\ge\kappa\eps_{n+m}^2\ln\frac53,
+\]
+using $m\le\frac32n$. Therefore $g(n+m)-g(n)-g(m)=-n[\nu(n)-\nu(n+m)]-m[\nu(m)-\nu(n+m)]\le-\kappa\ln(5/3)\,\eps_{n+m}^2(n+m)$.
+
+\emph{The sequence.} Put $a=b+g$ for $n\ge N_0$. By \eqref{eq:bdefect} and the choice of $\kappa$, $a(n+m)\le a(n)+a(m)$ on the window. Next, $a(n)/n=P(\log_2n)+\nu(n)$ has limit points $2\pm\delta$. Finally, $b(n+1)-b(n)=P+P'/\ln2+O(1/n)\in[2-10.1\delta,2+10.1\delta]+O(1/n)$ and $g(n+1)-g(n)=\nu(n+1)-\kappa\eps_n^2\to0$ (since $\eps_n\to0$), so $1\le a(n+1)-a(n)\le3$ for large $n$. \qed
+
+\begin{remark}\label{rem:eps3N}
+Taking $\eps_N=3/N$ in Theorem~\ref{thm:sharp}, whose window then contains the pairs $(n,n)$ and $(n,n+1)$, shows that the balanced splits alone never suffice, even for monotone sequences with bounded increments and exact subadditivity.
+\end{remark}
+
+\begin{question}\label{q:noLip}
+Does Theorem~\ref{thm:narrow} hold without the bound on increments, say for windows $n\le m\le n+n/\log\log n$?
+\end{question}
+
+\section{Fixed windows: proof of Theorem \ref{thm:fixed}}\label{sec:fixed}
+
+Condition \eqref{eq:nearsub} is symmetric in $n$ and $m$, so the windows $[\theta_1,\theta_2]$ and $[1/\theta_2,1/\theta_1]$ describe the same pairs; we may assume $\theta_1\theta_2\ge1$. Put
+\[
+\rho_j=\frac{\theta_j}{1+\theta_j}\ (j=1,2),\qquad q=\frac1{\rho_2}>1,\qquad\lambda(n)=\frac{a(n)}n .
+\]
+For an integer $N$, the admissible $n$ (those with $n/(N-n)\in[\theta_1,\theta_2]$) are the integers in $[\rho_1N,\rho_2N]$, and \eqref{eq:nearsub} reads
+\begin{equation}\label{eq:conv}
+\lambda(N)\le w\lambda(n)+(1-w)\lambda(N-n)+\frac{f(N)}N,\qquad w=\frac nN\in[\rho_1,\rho_2].
+\end{equation}
+Enlarge $N_0$ so that $N_0(\rho_2-\rho_1)\ge1+\rho_1$.
+
+\begin{lemma}\label{lem:parts}
+Let $X\ge N_0$ be real and $N\in[X,qX)$ an integer. Both parts of every admissible split of $N$ lie in $[X/(1+\theta_2),X)$.
+\end{lemma}
+
+\begin{proof}
+$n\le\rho_2N<\rho_2qX=X$, and $n\ge\rho_1N\ge\rho_1X\ge X/(1+\theta_2)$, the last step being $\theta_1\theta_2\ge1$. For $m=N-n$: $m\ge N/(1+\theta_2)\ge X/(1+\theta_2)$, and $m\le N/(1+\theta_1)<qX/(1+\theta_1)=X\frac{1+\theta_2}{\theta_2(1+\theta_1)}\le X$, again by $\theta_1\theta_2\ge1$.
+\end{proof}
+
+\emph{Step 1: the window maximum.} For real $X\ge N_0$ let $B(X)=\max\{\lambda(j):X/(1+\theta_2)\le j<X\}$ and $g(X)=\max\{f(N)/N:N\in[X,qX)\}$. By Lemma~\ref{lem:parts} and \eqref{eq:conv}, $\lambda(N)\le B(X)+g(X)$ for $N\in[X,qX)$. As $qX/(1+\theta_2)=X/\theta_2\ge X/(1+\theta_2)$, this gives $B(qX)\le B(X)+g(X)$, and by induction
+\begin{equation}\label{eq:Bdrift}
+\lambda(N)\le B(X)+T(X)\quad(N\ge X),\qquad T(X):=\sum_{i\ge0}g(q^iX).
+\end{equation}
+By Lemma~\ref{lem:block} (with $r=1/q$) applied block by block, $T(X)\le\frac{2q^3}{q-1}\sum_{n>qX}f(n)/n^2\to0$. Let $M=\limsup\lambda$; by \eqref{eq:Bdrift}, $M<\infty$. If $M=-\infty$ we are done. Otherwise
+\begin{equation}\label{eq:window-near-max}
+B(X)\ge M-T(X)\qquad(X\ge N_0):
+\end{equation}
+every window $[X/(1+\theta_2),X)$ contains a point where $\lambda$ is within $T(X)$ of $M$.
+
+\begin{lemma}[reachability]\label{lem:reach}
+For $k\ge0$ and an integer $N\ge N_0/\rho_1^k$, call $N=n_0,n_1,\dots,n_k$ a $k$-chain if $n_{i+1}\in\Z\cap[\rho_1n_i,\rho_2n_i]$ for each $i$. Every integer in $[\rho_1^kN+2k,\ \rho_2^kN-2k]$ is the endpoint of a $k$-chain from $N$.
+\end{lemma}
+
+\begin{proof}
+Let $S(N)=\Z\cap[\rho_1N,\rho_2N]$. For $N\ge N_0$, $\lceil\rho_1(N+1)\rceil\le\rho_1N+\rho_1+1\le\rho_2N$, so $S(N)$ and $S(N+1)$ overlap or are adjacent, and $\bigcup_{N\in[A,B]}S(N)\supseteq\Z\cap[\rho_1A+1,\rho_2B-1]$ for integers $N_0\le A\le B$. If every integer of $[\rho_1^kN+c,\rho_2^kN-c]$ is reachable in $k$ steps, then the least such integer is $\le\rho_1^kN+c+1$ and the largest $\ge\rho_2^kN-c-1$, so in $k+1$ steps every integer of $[\rho_1^{k+1}N+\rho_1(c+1)+1,\rho_2^{k+1}N-\rho_2(c+1)-1]$ is reachable. Thus slack $c_k=2k$ works.
+\end{proof}
+
+\emph{Step 2: near-maximal values propagate.} Let $\eps(j)=\sup_{j'\ge j}(\lambda(j')-M)^+\to0$. If $n_{i+1}\in[\rho_1n_i,\rho_2n_i]$ and $D_i=M-\lambda(n_i)$, then \eqref{eq:conv} with $\lambda(n_i-n_{i+1})\le M+\eps(n_i/(1+\theta_2))$ and $w\ge\rho_1$ gives
+\begin{equation}\label{eq:prop}
+D_{i+1}\le\rho_1^{-1}\bigl(D_i+\eps(n_i/(1+\theta_2))+f(n_i)/n_i\bigr).
+\end{equation}
+
+\emph{Step 3: conclusion.} Fix $k$ with $(\rho_2/\rho_1)^k>1+\theta_2$. For a large integer $Y$ put $X=(Y-2k)/\rho_1^k$. For large $Y$, $(Y-2k)(\rho_2/\rho_1)^k\ge(1+\theta_2)(Y+2k)$, so the window $[X/(1+\theta_2),X)$ lies in $[(Y+2k)/\rho_2^k,(Y-2k)/\rho_1^k]$ and, by Lemma~\ref{lem:reach}, every integer $N$ of the window starts a $k$-chain ending at $Y$. By \eqref{eq:window-near-max} choose such an $N$ with $D_0\le T(X)$. Every $n_i\ge Y$, so by \eqref{eq:prop}
+\[
+M-\lambda(Y)=D_k\le\rho_1^{-k}\Bigl(T(X)+k\sup_{j\ge Y/(1+\theta_2)}\bigl(\eps(j)+f(j)/j\bigr)\Bigr)\xrightarrow[Y\to\infty]{}0 .
+\]
+Hence $\liminf\lambda\ge M$, and $\lambda$ converges. \qed
+
+\begin{remark}[near-record sizes]\label{rem:record}
+If $a(n)\le Kn$, Theorem~\ref{thm:fixed} holds when \eqref{eq:nearsub} is assumed only for $n+m$ with $a(n+m)/(n+m)\ge M-\delta$, for a fixed $\delta>0$: in Step 1 use $B'(X)=\max(B(X),M-\delta)$, which still satisfies $B'(qX)\le B'(X)+g(X)$; in Step 3 every size along the chain has $D_i<\delta$ for large $Y$.
+\end{remark}
+
+\begin{remark}[a single ratio is not enough]\label{rem:single}
+If $\theta_1=\theta_2=p/q$, only $N$ divisible by $p+q$ are constrained; if $\theta$ is irrational, no integer pair is. Even the continuous analogue fails at the golden ratio $\varphi$: since $1+\varphi=\varphi^2$, $a(x)=xP(\log_\varphi x)$ with $P$ $1$-periodic satisfies $a(y+\varphi y)=a(y)+a(\varphi y)$, and $a(x)/x$ has no limit.
+\end{remark}
+
+\begin{remark}[the rate]
+The only quantitative input is $k=\lceil\ln(1+\theta_2)/\ln(\rho_2/\rho_1)\rceil$ and the amplification $\rho_1^{-k}$, which is unbounded as the window shrinks. For windows shrinking to the ratio $1$ the sharp condition is \eqref{eq:diverge} (Theorems~\ref{thm:narrow}, \ref{thm:sharp}); for windows shrinking to a ratio $\theta_0\ne1$ the sharp condition is open. There the first-order terms in Step 5 of Section~\ref{sec:narrow} do not cancel, so the answer may differ.
+\end{remark}
+
+\section{Averaged windows: proof of Theorem \ref{thm:avg}}\label{sec:avg}
+
+\subsection{A random split chain}
+Let $0<\beta_1<\beta_2<1$. For $n$ with $W_n\ne\emptyset$ and $y<n$ put
+\[
+K(n,y)=\frac yn\cdot\frac{\mathbf 1[y\in W_n]+\mathbf 1[n-y\in W_n]}{|W_n|}.
+\]
+This is the law of the next state of the chain \emph{pick $a\in W_n$ uniformly; move to $a$ with probability $a/n$, otherwise to $n-a$}. Hence $K\ge0$, $\sum_yK(n,y)=1$, and with $u(y)=L(y)/y$,
+\begin{equation}\label{eq:Kavg}
+\sum_yK(n,y)u(y)=\frac1{n|W_n|}\sum_{a\in W_n}\bigl[L(a)+L(n-a)\bigr],
+\end{equation}
+so \eqref{eq:avg} reads $u(n)\le\sum_yK(n,y)u(y)+e(n)/n$. Every next state lies in $[r_{\rm lo}n,r_{\rm hi}n]$ with $r_{\rm lo}=\min(\beta_1,1-\beta_2)$ and $r_{\rm hi}=\max(\beta_2,1-\beta_1)<1$.
+
+\begin{lemma}[optional stopping]\label{lem:stop}
+Let $S\subseteq\N$, $N\in\N$, and define by strong recursion $\mathrm{hit}(x)=1$ for $x\in S$, $\mathrm{hit}(x)=0$ for $x\notin S$, $x<N$, and $\mathrm{hit}(x)=\sum_yK(x,y)\mathrm{hit}(y)$ otherwise; and $\mathrm{err}(x)=0$ for $x\in S$ or $x<N$, $\mathrm{err}(x)=e(x)/x+\sum_yK(x,y)\mathrm{err}(y)$ otherwise. Suppose $d\ge c$ on $S$, $d\ge0$ on $[r_{\rm lo}N,\infty)$, and $d(x)\ge\sum_yK(x,y)d(y)-e(x)/x$ for $x\ge N$, $x\notin S$. Then $d(x)\ge c\,\mathrm{hit}(x)-\mathrm{err}(x)$ for $x\ge r_{\rm lo}N$.
+\end{lemma}
+
+\begin{proof}
+Strong induction on $x$: for $x\ge N$, $x\notin S$, combine the one-step inequality with the induction hypothesis at the next states, which are $<x$ and $\ge r_{\rm lo}N$.
+\end{proof}
+
+\begin{lemma}[error budget]\label{lem:budget}
+If $N\ge M\ge1$ and $N\ge 2r_{\rm hi}/(1-r_{\rm hi})$, then $\mathrm{err}(x)\le K_0\sum_{i>M}e(i)/i^2$ for all $x$, with $K_0=2/(r_{\rm hi}(1-r_{\rm hi}))$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal B(x)=K_0\sum_{M<i\le x/r_{\rm hi}}e(i)/i^2$. For $x\ge N$ and $y\le r_{\rm hi}x$, Lemma~\ref{lem:block} gives $e(x)/x+\mathcal B(y)\le\mathcal B(x)$; so $\mathrm{err}\le\mathcal B$ by strong induction.
+\end{proof}
+
+\subsection{Hitting a dip}
+On the branch "move to $a$" the logarithmic step is $\log(x/a)\in[\sigma_1,\sigma_2]=[\log(1/\beta_2),\log(1/\beta_1)]$. Put $\bar\sigma=(\sigma_1+\sigma_2)/2$, $\eta=(\sigma_2-\sigma_1)/4$, $B=\log(1/r_{\rm lo})$, $c_1=\beta_1^2/(2(\beta_2-\beta_1))$ and $x_0=2/(\beta_2-\beta_1)$.
+
+\begin{lemma}[sub-density]\label{lem:subdens}
+Let $x\ge x_0$ and $[\alpha',\beta']\subseteq[\sigma_1,\sigma_2]$ with $t:=\beta_1x(\beta'-\alpha')\ge4$. One step from $x$ lands at a point $y$ with $\log(x/y)\in[\alpha',\beta']$ with probability at least $c_1(\beta'-\alpha')$.
+\end{lemma}
+
+\begin{proof}
+The admissible $y$ include the integers of $[xe^{-\beta'},xe^{-\alpha'}]\subseteq W_x$, of which there are at least $xe^{-\beta'}(\beta'-\alpha')-1\ge t-1$. Each is chosen with probability $1/|W_x|$ and then taken with probability $y/x\ge\beta_1$. With $D'=(\beta_2-\beta_1)x\ge2$ and $|W_x|\le D'+1$, the probability is at least $\beta_1(t-1)/(D'+1)\ge\beta_1t/(2D')=c_1(\beta'-\alpha')$, where the middle inequality is $D'(t-2)\ge t$.
+\end{proof}
+
+\begin{lemma}[hitting]\label{lem:hit}
+Let $0<w<(\sigma_2-\sigma_1)/2$ and $I=[n_1,e^wn_1]$. Put $D_0=\bar\sigma^2/\eta+w$, $J=\lceil(D_0+B)/\bar\sigma\rceil$, $p=(c_1w/J)^J$ and $n^*=\max(x_0,4J/(\beta_1w))$. For every $n_1\ge n^*$ and every $n\ge n_1e^{D_0+B}$, the chain started at $n$ visits $I$ with probability at least $p$.
+\end{lemma}
+
+\begin{proof}
+\emph{Landing zone.} The chain strictly decreases and each step multiplies by at least $e^{-B}$. So it enters $Z=[n_1e^{D_0},n_1e^{D_0+B}]$ at a stopping time $\tau$.
+
+\emph{Planned descent.} At $X_\tau=x\in Z$ let $y=\log x-\log n_1-w/2\in[D_0-w/2,D_0+B]$ and $j=\lceil y/\bar\sigma\rceil\le J$. Then $y/j\le\bar\sigma$, and $y/j\ge\bar\sigma y/(y+\bar\sigma)\ge\bar\sigma-\eta$ because $y\ge\bar\sigma^2/\eta$. Plan $j$ steps on the branch "move to $a$", the $i$-th with logarithmic step in $[y/j-w/(2j),y/j+w/(2j)]\subseteq[\sigma_1,\sigma_2]$ (as $w/(2j)<\eta$). Along the plan every state is $\ge n_1\ge n^*$, so $t=\beta_1X\cdot w/j\ge4$, and Lemma~\ref{lem:subdens} gives conditional probability $\ge c_1w/j\ge c_1w/J$ for each planned step. If all steps comply, the total descent is $y\pm w/2$, so the chain is in $I$. Since $c_1w/J\le c_1(\sigma_2-\sigma_1)/2\le\beta_1/4<1$ (using $\log(\beta_2/\beta_1)\le(\beta_2-\beta_1)/\beta_1$), the probability is at least $(c_1w/J)^J=p$. The strong Markov property at $\tau$ completes the proof.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:avg}}
+First the reversed form. If $L$ is non-decreasing with $L(n+1)-L(n)\le C$ and $L(n)\le Cn$, then $L'(n)=Cn-L(n)$ is non-negative, non-decreasing, has steps at most $C$, satisfies $L'(n)/n=C-u(n)$, and the reversed averaged inequality for $L$ at near-$\liminf$ sizes is \eqref{eq:avg} for $L'$ at near-$\limsup$ sizes. So it suffices to prove the first form.
+
+Let $\ell=\liminf u<s$ and derive a contradiction. Fix constants in this order:
+\begin{itemize}[leftmargin=2em]
+\item $\lambda=\frac12\min(\delta,s-\ell)$ and $\delta_1=\frac13(s-\lambda-\ell)>0$;
+\item $w=\min\bigl(\delta_1/(C+1),(\sigma_2-\sigma_1)/4\bigr)$, and $p,D:=D_0+B,n^*$ from Lemma~\ref{lem:hit};
+\item $\sigma_0=\lambda p/8$, and $N$ with $N\ge n_0$, $N\ge2r_{\rm hi}/(1-r_{\rm hi})$, $K_0\sum_{i>N}e(i)/i^2\le\sigma_0$, and $u\le s+\sigma_0$ on $[r_{\rm lo}N,\infty)$.
+\end{itemize}
+\emph{Dip.} Pick $n_1\ge\max(N,n^*)$ with $u(n_1)\le\ell+\delta_1$. For $x\in I=[n_1,e^wn_1]$, $u(x)\le(L(n_1)+C(x-n_1))/x\le u(n_1)+Cw\le\ell+2\delta_1<s-\lambda$.
+
+\emph{Stopping set.} Let $S=\{x:u(x)<s-\lambda\}\supseteq I$ and $d=s+\sigma_0-u$. Then $d\ge0$ on $[r_{\rm lo}N,\infty)$ and $d>\lambda$ on $S$. For $x\ge N$ with $x\notin S$ we have $u(x)\ge s-\lambda\ge s-\delta$, so \eqref{eq:avg} holds at $x$, and by \eqref{eq:Kavg} and $\sum_yK(x,y)=1$ it gives $d(x)\ge\sum_yK(x,y)d(y)-e(x)/x$.
+
+\emph{Start.} Pick $n\ge n_1e^{D}$ with $u(n)\ge s-\lambda p/4$; then $d(n)\le\sigma_0+\lambda p/4$.
+
+\emph{Contradiction.} By Lemmas~\ref{lem:stop}, \ref{lem:budget} and \ref{lem:hit}, and since $I\subseteq S\cap[N,\infty)$, $d(n)\ge\lambda\,\mathrm{hit}(n)-\mathrm{err}(n)\ge\lambda p-\sigma_0$. Hence $\lambda p-\sigma_0\le\sigma_0+\lambda p/4$, that is $\frac34\lambda p\le\frac14\lambda p$, which is false. \qed
+
+\begin{remark}[positive width is needed]\label{rem:balanced}
+For $\beta_1=\beta_2=\frac12$ the hypothesis concerns only the balanced split, and the conclusion fails by Remark~\ref{rem:eps3N}. In the proof, positive width enters through Lemma~\ref{lem:subdens}, which needs $\sigma_2>\sigma_1$. Theorem~\ref{thm:avg} contains Theorem~\ref{thm:fixed} for sequences with bounded steps (pointwise inequalities imply averaged ones), and it contains Remark~\ref{rem:record}.
+\end{remark}
+
+\section{The ratio of consecutive diagonal Ramsey numbers}\label{sec:ramsey}
+
+All colourings are red/blue colourings of the pairs of a finite set. We use the Erd\H{o}s--Szekeres bound $R(s,t)\le\binom{s+t-2}{s-1}$ \cite{ES35} and Erd\H{o}s's bound $R(k,k)>2^{k/2}$ for $k\ge3$ \cite{Erd47}.
+
+\begin{lemma}\label{lem:es-maxclique}
+Let $k\ge2$, and let a colouring of a set $W$ of size $n$ have no red $K_k$ and no blue $K_{k+1}$. Let $\Delta$ be the largest number of blue neighbours that a vertex of $W$ has inside $W$. Then for every integer $j\ge0$,
+\[
+n\ \le\ (k-1)+\frac{(k-1)\Delta}{j+1}+T(k,j).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A$ be a red clique of maximum size $a$; then $1\le a\le k-1$. Call $v\in W\setminus A$ \emph{bad} if it has at least $j+1$ blue neighbours in $A$. Each vertex of $A$ has at most $\Delta$ blue neighbours, so there are at most $a\Delta$ blue pairs between $A$ and $W\setminus A$, and at most $a\Delta/(j+1)$ bad vertices. Every remaining vertex $v\in W\setminus A$ has a blue neighbourhood $S_v\subseteq A$ with $|S_v|\le j$; group these vertices into classes $C_S=\{v:S_v=S\}$.
+
+Fix $S$ with $|S|=i\le j$. Every vertex of $C_S$ is joined in red to all of $A\setminus S$. If $Q\subseteq C_S$ is a red clique, then $(A\setminus S)\cup Q$ is a red clique of size $a-i+|Q|$, so $|Q|\le i$ by maximality of $A$. Thus $C_S$ has no red $K_{i+1}$ and (being inside $W$) no blue $K_{k+1}$, so
+\[
+|C_S|\le R(i+1,k+1)-1\le\binom{i+k}{i}-1 .
+\]
+There are $\binom ai\le\binom{k-1}i$ sets $S$ of size $i$. Adding up, $n\le a+a\Delta/(j+1)+\sum_{i\le j}\binom{k-1}{i}\bigl[\binom{i+k}i-1\bigr]$, and $a\le k-1$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:family}]
+Let $N=R(k+1,k+1)-1$ and fix a colouring of $K_N$ with no monochromatic $K_{k+1}$. Fix a vertex $v_0$; one of its two colour classes, say the red one, $W$, has $n=|W|\ge(N-1)/2$. Inside $W$ there is no red $K_k$ (it would extend by $v_0$) and no blue $K_{k+1}$. Let $u\in W$ have the maximum number $\Delta$ of blue neighbours in $W$, and let $U$ be that set of neighbours. Then $U$ has no red $K_k$ (it lies in $W$) and no blue $K_k$ (it would extend by $u$), so $\Delta=|U|\le R(k,k)-1$. Lemma~\ref{lem:es-maxclique} gives
+\[
+\frac{N-1}2\le n\le(k-1)+\frac{(k-1)(R(k,k)-1)}{j+1}+T(k,j),
+\]
+which rearranges to \eqref{eq:family}.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(i)} and \textup{(ii)}]
+Write \eqref{eq:family} as $R(k+1,k+1)\le\bigl(\frac{2(k-1)}{j+1}+\frac{E(k,j)}{R(k,k)}\bigr)R(k,k)$ with $E(k,j)=2T(k,j)+2(k-1)j/(j+1)+2$, and let
+\[
+D(k)=\min_{j\ge0}\Bigl(\frac{2(k-1)}{j+1}+\frac{E(k,j)}{R_{\rm low}(k)}\Bigr),\qquad R_{\rm low}(2)=2,\ R_{\rm low}(3)=6,\ R_{\rm low}(k)=\lfloor2^{k/2}\rfloor+1\ (k\ge4).
+\]
+Since $R(k,k)\ge R_{\rm low}(k)$, $R(k+1,k+1)\le D(k)R(k,k)$.
+
+\emph{Entropy bounds.} For $j/(k-1)\le\alpha\le\frac12$, $\sum_{i\le j}\binom{k-1}i\le2^{(k-1)h(\alpha)}$; and since $y\mapsto(y+k)h(y/(y+k))$ is increasing, $\binom{j+k}j\le2^{k(1+\alpha)h(\alpha/(1+\alpha))}$ for $j\le\alpha k$. Hence $T(k,j)\le2^{kF(\alpha)}$ with $F(\alpha)=h(\alpha)+(1+\alpha)h(\alpha/(1+\alpha))$, which is increasing on $(0,\frac12)$ with $F(\alpha^*)=\frac12$.
+
+\emph{Large $k$.} Take $\alpha=0.0405$, for which $F(\alpha)<0.49153$, and $j=\lceil\alpha(k-1)\rceil-1$, so that $(j+1)\ge\alpha(k-1)$ and $j<\alpha k$. Then for $k\ge1000$
+\[
+D(k)\le\frac2\alpha+\frac{2\cdot2^{0.49153k}+2k}{2^{k/2}}\le49.383+2^{-7.4}+2^{-489}<50 .
+\]
+\emph{Small $k$.} For $2\le k\le1500$ we computed $D(k)$ exactly in rational arithmetic (Section~\ref{sec:checks}); in this range $D(k)\le47.63$, the maximum being at $k=1478$. For $k=1$, $R(2,2)=2\le50$. This proves (i).
+
+For (ii), let $\alpha<\alpha^*$ and $j=\lceil\alpha(k-1)\rceil-1$. Then $F(\alpha)<\frac12$ and $D(k)\le 2/\alpha+2^{1+k(F(\alpha)-1/2)}+o(1)\to2/\alpha$. Letting $\alpha\uparrow\alpha^*$ gives $\limsup D(k)\le2/\alpha^*$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+$k$ & optimal $j$ & $D(k)\le$ & $k$ & optimal $j$ & $D(k)\le$\\
+\midrule
+2 & 0 & 3.000 & 100 & 4 & 39.631\\
+5 & 0 & 8.333 & 200 & 9 & 42.925\\
+10 & 1 & 14.788 & 500 & 21 & 45.459\\
+20 & 1 & 19.762 & 1000 & 42 & 46.767\\
+31 & 2 & 29.935 & 1478 & 62 & 47.627\\
+50 & 2 & 32.760 & $\infty$ & $\sim\alpha^*k$ & 48.287\\
+\bottomrule
+\end{tabular}
+\caption{Bounds $R(k+1,k+1)\le D(k)R(k,k)$ from \eqref{eq:family} with $R(k,k)\ge\lfloor2^{k/2}\rfloor+1$. For $k\le8$ the optimum is $j=0$, the classical bound.}
+\end{table}
+
+\begin{remark}[comparison]
+Through the Erd\H{o}s--Szemer\'edi theorem the same cone argument gives a bounded ratio with an inexplicit constant; with Liu's explicit version \cite[Theorem 1]{Liu26} it gives $R(k+1,k+1)\le4718\,R(k,k)+4$ for $k\ge20$. An earlier, cruder optimisation of Lemma~\ref{lem:es-maxclique} (bad-vertex threshold $10\eps t$, $\eps=1/4000$) gives $R(k+1,k+1)\le8000\,R(k,k)+1$ for $k\ge200$; that version has been checked in Lean~4 with Mathlib (Section~\ref{sec:checks}). The constant in Theorem~\ref{thm:ramsey} is limited by two losses: the factor $2$ from choosing $W$ inside one neighbourhood, and the entropy balance $F(\alpha)=\frac12$, which compares the Erd\H{o}s--Szekeres count with Erd\H{o}s's lower bound. Improving either would lower $48.29$.
+\end{remark}
+
+\section{Consequences for Erd\H{o}s problem \#77}\label{sec:77}
+
+\begin{proof}[Proof of Corollary~\ref{cor:77}]
+Let $L(k)=\log_2R(k,k)$, with $L(0)=0$. It is non-decreasing, $0\le L(k)\le2k$, and by Theorem~\ref{thm:ramsey}(i) $0\le L(k+1)-L(k)\le\log_250<5.65$. Condition (a) is \eqref{eq:nearsub} for $L$ with $f=\psi$ on the window of Theorem~\ref{thm:narrow}. Condition (b) is \eqref{eq:nearsub} on a fixed window of ratios, either for $L$ (upper form) or for $2k-L(k)$ (lower form, using $L(k)\le2k$), so Theorem~\ref{thm:fixed} applies. Condition (c) is \eqref{eq:avg} for $L$ at near-record sizes, so Theorem~\ref{thm:avg} applies. In each case $L(k)/k$ converges, i.e.\ $R(k,k)^{1/k}$ converges.
+\end{proof}
+
+By Remark~\ref{rem:record}, in (b) the upper form is needed only at sizes within a factor $2^\delta$ of the $\limsup$, and the lower form only at sizes near the $\liminf$. The window in (b) may be chosen far from balanced, which matters because several natural proof strategies for inheritance inequalities fail on specific ranges of split ratios.
+
+\section{Computer checks and formal verification}\label{sec:checks}
+
+\emph{Exact computation for Theorem~\ref{thm:ramsey}(i).} The script \texttt{checks/ratio\_bound.py} computes $D(k)$ for $2\le k\le1500$ in exact rational arithmetic, scanning $j$ until the additive term exceeds $60R_{\rm low}(k)$. Its output \texttt{checks/ratio\_bound\_2\_1500.txt} ends with \texttt{all D(k)<=50: True; worst D=47.627269 at k=1478}. The script \texttt{checks/ratio\_asymptotic.py} certifies $F(0.0405)<0.49153$ and $\alpha^*\in[0.041419,0.041420]$ with interval arithmetic.
+
+\emph{Lean 4.} The project repository from which this paper grew contains Lean~4/Mathlib formalisations of: the cruder bound $R(k+1,k+1)\le8000R(k,k)+1$ ($k\ge200$), with the definitions of $R$; the fixed-window lemma (Theorem~\ref{thm:fixed}) with error term and its near-record form; and the averaged-window lemma (Theorem~\ref{thm:avg}) in kernel form, together with Corollary~\ref{cor:77}(c) given a bounded ratio. All depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Theorems~\ref{thm:narrow}, \ref{thm:sharp} and the constant $50$ are not formalised.
+
+\section*{Acknowledgements and use of computational tools}
+\emph{Use of AI tools.} The author used Claude (Anthropic) and DeepSeek as assistants in this work: for exploratory analysis, symbolic and numerical computation, the drafting and checking of proofs, and the preparation of the manuscript. These systems are not authors. The author takes full responsibility for the content of this paper.
+
+The Lean~4/Mathlib formalisations described in Section~\ref{sec:checks} were carried out in the project repository; the exact-arithmetic scripts are in \texttt{checks/}.
+
+\begin{thebibliography}{99}
+\bibitem{BEFS} S.~A.~Burr, P.~Erd\H{o}s, R.~J.~Faudree and R.~H.~Schelp, On the difference between consecutive Ramsey numbers, \emph{Utilitas Math.} \textbf{35} (1989), 115--118.
+\bibitem{Canli26} A.~Canli, $R(k,k)\le(3.4827+o(1))^k$, unconditionally, and off-diagonal bounds for $R(k,\gamma k)$, GitHub repository (November 2026), \url{https://github.com/arhancanli/quantavane-diagonal-ramsey}.
+\bibitem{CGMS} M.~Campos, S.~Griffiths, R.~Morris and J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, \emph{Ann. of Math. (2)} \textbf{203} (2026), no.~3, 869--932; arXiv:2303.09521.
+\bibitem{dBE52} N.~G.~de Bruijn and P.~Erd\H{o}s, Some linear and some quadratic recursion formulas.~II, \emph{Indag. Math.} \textbf{14} (1952), 152--163.
+\bibitem{DS13} M.~Drmota and W.~Szpankowski, A master theorem for discrete divide and conquer recurrences, \emph{J. ACM} \textbf{60} (2013), no.~3, 1--49 (extended abstract in SODA 2011).
+\bibitem{EP77} Erd\H{o}s Problems, Problem \#77, \url{https://www.erdosproblems.com/77}.
+\bibitem{Erd47} P.~Erd\H{o}s, Some remarks on the theory of graphs, \emph{Bull. Amer. Math. Soc.} \textbf{53} (1947), 292--294.
+\bibitem{ES35} P.~Erd\H{o}s and G.~Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\bibitem{ErdSz72} P.~Erd\H{o}s and A.~Szemer\'edi, On a Ramsey type theorem, \emph{Period. Math. Hungar.} \textbf{2} (1972), 295--299.
+\bibitem{FR20} Z.~F\"uredi and I.~Z.~Ruzsa, Nearly subadditive sequences, \emph{Acta Math. Hungar.} \textbf{161} (2020), 401--411; arXiv:1810.11723.
+\bibitem{GNNW} P.~Gupta, N.~Ndiaye, S.~Norin and L.~Wei, Optimizing the CGMS upper bound on Ramsey numbers, arXiv:2407.19026.
+\bibitem{Grinsztajn26} M.~Grinsztajn, Proof note and verifier for a diagonal Ramsey upper bound below 3.792, GitHub repository (2026), \url{https://github.com/maaxgrin/ramsey-3792-bound}.
+\bibitem{GHS} E.~Gwynne, N.~Holden and X.~Sun, A distance exponent for Liouville quantum gravity, \emph{Probab. Theory Related Fields} \textbf{173} (2019), 931--997; arXiv:1606.01214.
+\bibitem{LRX} M.~Liang, S.~Radziszowski and X.~Xu, On a diagonal conjecture for classical Ramsey numbers, \emph{Discrete Appl. Math.} \textbf{267} (2019), 195--200.
+\bibitem{Liu26} D.~Liu, Remarks on a theorem of Erd\H{o}s and Szemer\'edi, arXiv:2602.03865 (2026).
+\bibitem{LuWang26} Z.~Lu and S.~Wang, Retained-set descent for diagonal Ramsey numbers, arXiv:2609.14525 (2026).
+\bibitem{OpenAI1014} On the ratio of $R(k,\ell)$ and $R(k,\ell+1)$, note attributed to an internal model at OpenAI (2026), \url{https://cdn.openai.com/pdf/6dc7175d-d9e7-4b8d-96b8-48fe5798cd5b/Ramsey.pdf}.
+\bibitem{Roura} S.~Roura, Improved master theorems for divide-and-conquer recurrences, \emph{J. ACM} \textbf{48} (2001), 170--205.
+\bibitem{Walker} K.~Walker, Dichromatic graphs and Ramsey numbers, \emph{J. Combin. Theory} \textbf{5} (1968), 238--243.
+\bibitem{ZBS26} Z.~Zhao, W.~Booth-Clibborn and C.~Schwahn, $R(k,k)\le3.4986238^k$, Lean~4 development and preprint, GitHub repository (October 2026), \url{https://github.com/w2ll2am/diagonal-ramsey}.
+\end{thebibliography}
+
+\end{document}

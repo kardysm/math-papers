@@ -1,0 +1,15 @@
+(1) linear factor t + r  [hand proof in the paper; certificate as a cross-check]
+    m=1: 2 extreme rays, 3 coefficients, 0 negative
+    m=2: 3 extreme rays, 15 coefficients, 0 negative
+    m=3: 4 extreme rays, 35 coefficients, 0 negative
+    m=6: 5 extreme rays, 59 coefficients, 0 negative
+(2) quadratic factor t^2 + s t + s^2 (1/4 + v), 0 <= v <= 1/4
+    m=1: 2 extreme rays, 7 Bernstein coefficients, 0 negative
+    m=2: 3 extreme rays, 66 Bernstein coefficients, 0 negative
+    m=3: 4 extreme rays, 235 Bernstein coefficients, 0 negative
+    m=4: 5 extreme rays, 614 Bernstein coefficients, 0 negative
+    m=5: 6 extreme rays, 1299 Bernstein coefficients, 0 negative
+    m=8: 6 extreme rays, 1299 Bernstein coefficients, 0 negative
+(3) negative controls (must have negatives)
+    quadratic up to 60 degrees: 19;  linear without convexity at m: 19;  quadratic without convexity at m-1: 316
+CERTIFICATE VERIFIED

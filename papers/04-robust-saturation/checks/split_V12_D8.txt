@@ -1,0 +1,13 @@
+k=4 t=1 V=12 Delta=8: 3 classes in N_r x 3 in N_b = 9 cases
+  case (0,0): NONE after 12 iterations (0.1s)
+  case (2,0): NONE after 14 iterations (0.1s)
+  case (1,0): NONE after 16 iterations (0.1s)
+  case (0,1): NONE after 119 iterations (1.6s)
+  case (1,1): NONE after 161 iterations (2.4s)
+  case (2,2): ROBUST after 181 iterations (2.5s)
+  red pairs: [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 8), (1, 4), (1, 5), (1, 6), (1, 9), (1, 11), (2, 5), (2, 6), (2, 7), (2, 10), (2, 11), (3, 6), (3, 7), (3, 8), (3, 10), (3, 11), (4, 7), (4, 8), (4, 9), (4, 11), (5, 8), (5, 9), (5, 11), (6, 10), (6, 11), (7, 10), (7, 11), (8, 9), (8, 11), (9, 10)]
+  case (2,1): NONE after 191 iterations (2.8s)
+  case (0,2): ROBUST after 179 iterations (3.2s)
+  red pairs: [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 8), (1, 4), (1, 6), (1, 10), (1, 11), (2, 5), (2, 7), (2, 10), (2, 11), (3, 6), (3, 7), (3, 8), (3, 9), (3, 11), (4, 7), (4, 8), (4, 9), (4, 11), (5, 8), (5, 10), (5, 11), (6, 10), (6, 11), (7, 9), (7, 11), (8, 9), (8, 11), (9, 10)]
+  case (1,2): NONE after 211 iterations (4.4s)
+k=4 t=1 V=12 Delta=8: ROBUST over all 9 cases, 1084 CEGAR iterations (4.5s wall)

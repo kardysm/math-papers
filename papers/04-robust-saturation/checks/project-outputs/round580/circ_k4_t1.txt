@@ -1,0 +1,9 @@
+k=4 t=1 n=9: K_k-free circulants 8, 1-robust 0
+k=4 t=1 n=10: K_k-free circulants 4, 1-robust 0
+k=4 t=1 n=11: K_k-free circulants 10, 1-robust 0
+k=4 t=1 n=12: K_k-free circulants 4, 1-robust 0
+k=4 t=1 n=13: K_k-free circulants 8, 1-robust 8, e.g. D=[1, 2, 4]
+k=4 t=1 n=14: K_k-free circulants 0, 1-robust 0
+k=4 t=1 n=15: K_k-free circulants 0, 1-robust 0
+k=4 t=1 n=16: K_k-free circulants 0, 1-robust 0
+k=4 t=1 n=17: K_k-free circulants 2, 1-robust 2, e.g. D=[3, 5, 6, 7]

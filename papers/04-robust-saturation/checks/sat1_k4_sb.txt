@@ -1,0 +1,6 @@
+k=4 t=1 V=10 Delta=8: NONE after 72 CEGAR iterations (1.5s)
+k=4 t=1 V=10 Delta=7: NONE after 230 CEGAR iterations (21.4s)
+k=4 t=1 V=11 Delta=5: NONE after 1 CEGAR iterations (31.9s)
+k=4 t=1 V=10 Delta=6: NONE after 406 CEGAR iterations (79.2s)
+k=4 t=1 V=10 Delta=5: NONE after 285 CEGAR iterations (89.9s)
+k=4 t=1 V=11 Delta=8: NONE after 437 CEGAR iterations (529.7s)

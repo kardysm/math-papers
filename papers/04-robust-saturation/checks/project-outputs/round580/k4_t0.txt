@@ -1,0 +1,3 @@
+k=4 t=0 V=7: NONE after 26 CEGAR iterations (0.0s)
+k=4 t=0 V=8: NONE after 60 CEGAR iterations (0.4s)
+k=4 t=0 V=9: ROBUST after 49 CEGAR iterations (0.3s)

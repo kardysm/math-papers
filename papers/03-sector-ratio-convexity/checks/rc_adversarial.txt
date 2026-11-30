@@ -1,0 +1,11 @@
+48 workers x 40 starts; smallest normalised second difference found:
+  -9.549e-14  degrees 9,6
+  -9.516e-14  degrees 8,9
+  -9.474e-14  degrees 4,9
+  -9.136e-14  degrees 6,9
+  -8.695e-14  degrees 9,4
+  -8.304e-14  degrees 8,9
+  -7.951e-14  degrees 9,8
+  -7.939e-14  degrees 9,5
+
+[exited with code 0]

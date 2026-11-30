@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Twierdzenie}[section]
+\newtheorem{lemma}[theorem]{Lemat}
+\newtheorem{corollary}[theorem]{Wniosek}
+\newtheorem{proposition}[theorem]{Stwierdzenie}
+\newtheorem{conjecture}[theorem]{Hipoteza}
+\theoremstyle{definition}
+\newtheorem{definition}{Definicja}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Uwaga}[section]
+
+\renewcommand{\datename}{\textit{Data}:}
+
+\title[Pierwiastki w k\k{a}cie $45^\circ$ i wypuk\l{}e ilorazy wsp\'o\l{}czynnik\'ow]{Wielomiany o pierwiastkach odchylonych o co najwy\.zej $45^\circ$\\ od ujemnej p\'o\l{}osi maj\k{a} wypuk\l{}e ilorazy wsp\'o\l{}czynnik\'ow}
+\author{Micha\l{} Kardy\'s}
+\date{Wersja robocza z 26 października 2026 r. Ta wersja: 30 października 2026 r. Przekład polski wersji angielskiej z tego dnia; w razie rozbieżności rozstrzyga wersja angielska.}
+
+\begin{document}
+
+\begin{abstract}
+Dla wielomianu $p(t)=\sum_{k=0}^dp_kt^k$ o dodatnich współczynnikach połóżmy $\rho_0=0$ i $\rho_k=p_{k-1}/p_k$. Logarytmiczna wklęsłość współczynników oznacza, że ciąg $(\rho_k)$ jest niemalejący; Bahls, Devitt-Ryder i Nguyen pokazali, że tak jest zawsze, gdy wszystkie pierwiastki leżą w sektorze $|\arg(-t)|\le\pi/3$. Dowodzimy, że jeśli wszystkie pierwiastki leżą w węższym sektorze $|\arg(-t)|\le\pi/4$, to ciąg $(\rho_0,\rho_1,\dots,\rho_d)$ jest wypukły. Kąt $\pi/4$ jest optymalny. Wypukłość ilorazów przy $\rho_0=0$ pociąga ultralogarytmiczną wklęsłość rzędu $\infty$ i wynika z nierówności Newtona dla wielomianów o pierwiastkach rzeczywistych. Dowód dołącza czynniki po jednym. Dla czynników liniowych ten krok ma krótki dowód; dla czynników kwadratowych o pierwiastkach wewnątrz sektora sprowadzamy go do skończenie wielu tożsamości wielomianowych, które weryfikujemy w dokładnej arytmetyce. Stawiamy hipotezę, że wypukłość ilorazów współczynników jest zachowywana przez każdy splot, co sprowadziłoby przypadek kwadratowy do jednowierszowego rachunku.
+\end{abstract}
+
+\maketitle
+
+\section{Wstęp}
+
+Niech $p(t)=\sum_{k=0}^dp_kt^k$ ma dodatnie współczynniki. Piszemy
+\[
+\rho_0=0,\qquad\rho_k=\frac{p_{k-1}}{p_k}\quad(1\le k\le d)
+\]
+i nazywamy te liczby \emph{ilorazami współczynników}. Kilka klasycznych własności ciągów współczynników to stwierdzenia o $\rho$:
+\begin{itemize}[leftmargin=2em]
+\item $p$ jest \emph{logarytmicznie wklęsły} (LC, od ang.\ \emph{log-concave}) wtedy i tylko wtedy, gdy $\rho$ jest niemalejący;
+\item $p$ jest \emph{ultralogarytmicznie wklęsły rzędu $\infty$} (ULC), tzn.\ $k!\,p_k$ jest logarytmicznie wklęsły, wtedy i tylko wtedy, gdy $\rho_k/k$ jest niemalejący \cite{Liggett,Pemantle};
+\item jeśli wszystkie pierwiastki $p$ są rzeczywiste (a więc ujemne), zachodzą nierówności Newtona $\rho_{k+1}/\rho_k\ge\frac{(k+1)(d-k+1)}{k(d-k)}$ \cite{HLP}.
+\end{itemize}
+Mówimy, że $p$ (lub jego ciąg współczynników) jest \emph{ilorazowo wypukły} (RC, od ang.\ \emph{ratio-convex}), jeśli
+\[
+\rho_{k+1}-2\rho_k+\rho_{k-1}\ge0\qquad(1\le k\le d-1),
+\]
+tzn.\ ciąg $(\rho_0,\dots,\rho_d)$ jest wypukły przy $\rho_0=0$. Ciąg wypukły z $\rho_0=0$ ma niemalejące nachylenia $\rho_k/k$ mierzone od początku układu, więc
+\[
+\text{pierwiastki rzeczywiste}\ \Longrightarrow\ \text{RC}\ \Longrightarrow\ \text{ULC}\ \Longrightarrow\ \text{LC},
+\]
+gdzie pierwsza implikacja wynika z nierówności Newtona (Uwaga~\ref{rem:newton}), a wszystkie implikacje są ścisłe. Na przykład obcięty szereg wykładniczy $1+t+t^2/2$ jest RC i ma pierwiastki nierzeczywiste, a $\rho=(0,1,3,4{,}5)$ jest ULC, ale nie RC.
+
+Pierwiastki w sektorze wokół ujemnej półosi dają nierówności dla współczynników. Bahls, Devitt-Ryder i Nguyen \cite{BDN} udowodnili, że jeśli każdy pierwiastek $p$ spełnia $|\arg(-t)|\le\pi/3$, to $p$ jest logarytmicznie wklęsły; kąt jest optymalny już dla jednego czynnika kwadratowego. Zob.\ też Medina i Straub \cite{MS} oraz, w przeciwnym kierunku (nierówności dla współczynników, które wymuszają położenie pierwiastków w sektorach), Kurtz \cite{Kurtz} i Handelman \cite{Handelman}. Nasz wynik to analogiczne stwierdzenie o poziom wyżej.
+
+\begin{theorem}\label{thm:main}
+Niech $p$ ma dodatnie współczynniki i wszystkie pierwiastki w sektorze $\{t:|\arg(-t)|\le\pi/4\}$. Wtedy $p$ jest ilorazowo wypukły: ciąg $(\rho_0,\rho_1,\dots,\rho_d)$ jest wypukły.
+\end{theorem}
+
+\begin{proposition}[optymalność]\label{prop:sharp}
+Dla każdego $\varphi\in(\pi/4,\pi/2)$ wielomian kwadratowy $t^2+2\cos\varphi\,t+1$, o pierwiastkach $-e^{\pm i\varphi}$, nie jest ilorazowo wypukły.
+\end{proposition}
+
+\begin{proof}
+Tutaj $\rho=(0,\tfrac1{2\cos\varphi},2\cos\varphi)$, a $\rho_2-2\rho_1=(4\cos^2\varphi-2)/(2\cos\varphi)<0$ wtedy i tylko wtedy, gdy $\varphi>\pi/4$.
+\end{proof}
+
+\begin{corollary}\label{cor:ulc}
+Wielomian o dodatnich współczynnikach i wszystkich pierwiastkach w sektorze $|\arg(-t)|\le\pi/4$ jest ultralogarytmicznie wklęsły rzędu $\infty$: $k\,p_k^2\ge(k+1)\,p_{k-1}p_{k+1}$ dla $1\le k\le d-1$.
+\end{corollary}
+
+Sam Wniosek~\ref{cor:ulc} ma krótki dowód: próg ULC dla pojedynczego czynnika kwadratowego to również $\pi/4$, a ciągi ULC są zamknięte ze względu na splot (Walkup \cite{Walkup}, Liggett \cite{Liggett}). Twierdzenie~\ref{thm:main} jest silniejsze, a nie wiadomo, czy klasa RC jest zamknięta ze względu na splot; przypuszczamy, że tak (Hipoteza~\ref{conj:closure}).
+
+\subsection*{Metoda}
+Zapisujemy $p$ jako iloczyn czynników liniowych $t+r$ ($r>0$) i czynników kwadratowych $t^2+st+q$ o zespolonych pierwiastkach w sektorze. Mnożenie przez czynnik działa na ilorazy współczynników według jawnej reguły lokalnej (Lemat~\ref{lem:rules}). Pokazujemy, że każde takie mnożenie zachowuje ilorazową wypukłość: dla czynnika liniowego krótkim argumentem (Lemat~\ref{lem:linear}), dla czynnika kwadratowego dokładnym certyfikatem (Lemat~\ref{lem:quad}). Certyfikat wyraża odpowiednią drugą różnicę, na stożku wielościennym dopuszczalnych okien ilorazów, jako wielomian o nieujemnych współczynnikach.
+
+\section{Jak czynniki działają na ilorazy}
+
+\begin{lemma}\label{lem:rules}
+Niech $p$ ma dodatnie współczynniki i ilorazy $\rho_j$ $(0\le j\le d)$; przyjmijmy $\rho_j=0$ dla $j<0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Ilorazy wielomianu $p(t)(t+r)$ to $\rho'_0=0$, $\rho'_{d+1}=\rho_d+r$ oraz
+\[
+\rho'_j=\rho_j\,\frac{\rho_{j-1}+r}{\rho_j+r}\qquad(1\le j\le d).
+\]
+\item Ilorazy wielomianu $p(t)(t^2+st+q)$ to $\rho'_0=0$ oraz, dla $1\le j\le d$,
+\[
+\rho'_j=\rho_j\,\frac{q+s\rho_{j-1}+\rho_{j-2}\rho_{j-1}}{q+s\rho_j+\rho_{j-1}\rho_j},
+\]
+natomiast $\rho'_{d+1}$ i $\rho'_{d+2}$ są granicami tego wyrażenia przy $\rho_{d+1}\to\infty$, a następnie $\rho_{d+2}\to\infty$: $\rho'_{d+1}=(q+s\rho_d+\rho_{d-1}\rho_d)/(s+\rho_d)$ i $\rho'_{d+2}=s+\rho_d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Nowe współczynniki to $p'_j=rp_j+p_{j-1}$. Dzieląc $p'_{j-1}$ przez $p_{j-1}$ i $p'_j$ przez $p_j$, dostajemy $p'_{j-1}/p'_j=\rho_j(r+\rho_{j-1})/(r+\rho_j)$. (b) Analogicznie, z $p'_j=qp_j+sp_{j-1}+p_{j-2}$ i $p_{j-2}/p_j=\rho_{j-1}\rho_j$. Najwyższe ilorazy wynikają z $p'_{d+1}=sp_d+p_{d-1}$ i $p'_{d+2}=p_d$.
+\end{proof}
+
+\section{Czynniki liniowe}
+
+\begin{lemma}\label{lem:linear}
+Jeśli $p$ jest ilorazowo wypukły i $r>0$, to $p(t)(t+r)$ jest ilorazowo wypukły.
+\end{lemma}
+
+\begin{proof}
+Zamiana $t$ na $rt$ mnoży wszystkie ilorazy przez tę samą stałą, możemy więc założyć, że $r=1$. Piszemy $x_j=\rho_j$ i $\delta_j=x_j-x_{j-1}$ $(j\ge1)$; z założenia $0<\delta_1\le\delta_2\le\dots\le\delta_d$, i kładziemy $\delta_{d+1}=\infty$. Z Lematu~\ref{lem:rules}(a)
+\[
+y_j:=\rho'_j=x_{j-1}+\frac{\delta_j}{1+x_j}\qquad(1\le j\le d+1),
+\]
+gdzie dla $j=d+1$ ułamek odczytujemy jako $1$. Dla $1\le k\le d$ połóżmy $a=\delta_{k-1}$ (z $a=0$, gdy $k=1$), $b=\delta_k$, $c=\delta_{k+1}$ i $X=1+x_k$. Wtedy $0\le a\le b\le c\le\infty$, $X-b=1+x_{k-1}\ge1$ oraz
+\[
+y_{k+1}-2y_k+y_{k-1}=(b-a)+\frac{c}{X+c}-\frac{2b}X+\frac{a}{X-b},
+\]
+przy czym $y_0=0$ dla $k=1$ (gdy $a=0$ i $X-b=1$). Prawa strona jest niemalejąca względem $c$ oraz, ponieważ $\partial_a[-a+a/(X-b)]=-1+1/(X-b)\le0$, nierosnąca względem $a$. Jej minimum po dopuszczalnych $(a,c)$ jest więc osiągane w $a=c=b$:
+\[
+y_{k+1}-2y_k+y_{k-1}\ \ge\ b\Bigl(\frac1{X+b}+\frac1{X-b}-\frac2X\Bigr)=\frac{2b^3}{X(X^2-b^2)}\ \ge\ 0 .\qedhere
+\]
+\end{proof}
+
+\begin{remark}[wielomiany o pierwiastkach rzeczywistych]\label{rem:newton}
+Lemat~\ref{lem:linear} pokazuje ponownie, że wielomiany o pierwiastkach rzeczywistych są RC. Bezpośrednio z nierówności Newtona: przy $c_k=\frac{(k+1)(d-k+1)}{k(d-k)}$ mamy $\rho_{k+1}-\rho_k\ge(c_k-1)\rho_k=\frac{d+1}{k(d-k)}\rho_k$ oraz $\rho_k-\rho_{k-1}\le(1-c_{k-1}^{-1})\rho_k=\frac{d+1}{k(d-k+2)}\rho_k$ dla $k\ge2$, więc $\rho_{k+1}-\rho_k\ge\rho_k-\rho_{k-1}$; dla $k=1$ mamy $\rho_2-\rho_1\ge\frac{d+1}{d-1}\rho_1\ge\rho_1-\rho_0$.
+\end{remark}
+
+\section{Czynniki kwadratowe}
+
+\begin{lemma}\label{lem:quad}
+Jeśli $p$ jest ilorazowo wypukły oraz $s>0$, $s^2/4<q\le s^2/2$, to $p(t)(t^2+st+q)$ jest ilorazowo wypukły.
+\end{lemma}
+
+Warunek ten oznacza, że pierwiastki $t^2+st+q$ są nierzeczywiste i leżą w sektorze $|\arg(-t)|\le\pi/4$. (Jeśli $q\le s^2/4$, wielomian kwadratowy rozkłada się na dwa czynniki liniowe i Lemat~\ref{lem:linear} stosujemy dwukrotnie.) Zamieniając $t$ na $st$, moglibyśmy przyjąć $s=1$; zachowujemy jednak $s$ i piszemy
+\[
+q=s^2\bigl(\tfrac14+v\bigr),\qquad0<v\le\tfrac14 .
+\]
+
+\subsection{Wersja lokalna}
+Z Lematu~\ref{lem:rules}(b) $\rho'_j$ zależy od $\rho_{j-2},\rho_{j-1},\rho_j$. Druga różnica
+\[
+\Delta_m:=\rho'_{m+1}-2\rho'_m+\rho'_{m-1}
+\]
+zależy więc od $\rho_{m-3},\dots,\rho_{m+1}$ oraz od $(s,v)$. Ilorazowa wypukłość $p$ (przy $\rho_0=0$) pociąga, na oknie $W_m=\{m-4,\dots,m+1\}$, przy $\rho_j=0$ dla $j\le0$:
+\begin{equation}\label{eq:cone}
+\rho_{j+1}-2\rho_j+\rho_{j-1}\ge0\ \ (j\in W_m\text{ wewnątrz okna},\ j\ge1),\qquad \rho_{j+1}\ge\rho_j,\qquad\rho_j\ge0 .
+\end{equation}
+Te nierówności liniowe w zmiennych swobodnych $\rho_j$, $j\in W_m$, $j\ge1$, wyznaczają ostry stożek wielościenny $\mathcal C_m$. Dla $m\ge5$ wszystkie sześć indeksów jest swobodnych, a nierówności nie zależą od $m$, więc z dokładnością do przenumerowania $\mathcal C_m=\mathcal C_5$. Dla $m\le4$ niektóre indeksy są ustalone na $0$ (\emph{okna dolne}).
+
+\begin{lemma}[lemat lokalny]\label{lem:local}
+Dla każdego $m\ge1$, każdego $\rho\in\mathcal C_m$, każdego $s>0$ i $0\le v\le\frac14$ zachodzi $\Delta_m\ge0$. (Mianowniki w Lemacie~\ref{lem:rules}(b) są $\ge q>0$.)
+\end{lemma}
+
+\begin{proof}[Dowód (wspomagany komputerowo, dokładny)]
+Niech $\mathcal C_m$ ma promienie skrajne $e_1,\dots,e_R$; piszemy $\rho=\sum_i\lambda_ie_i$, gdzie $\lambda_i\ge0$. Mnożymy $\Delta_m$ przez trzy mianowniki $\rho'_{m+1},\rho'_m,\rho'_{m-1}$, które są dodatnie. Wynikiem jest wielomian $N_m(\lambda,s,v)$. Rozwijamy go w jednomianach zmiennych $(\lambda,s)$, a każdy współczynnik, będący wielomianem od $v$, rozwijamy w bazie Bernsteina na przedziale $[0,\frac14]$. Jeśli każdy współczynnik Bernsteina jest $\ge0$, to $N_m\ge0$ dla $\lambda\ge0$, $s\ge0$, $0\le v\le\frac14$, a zatem $\Delta_m\ge0$. Tabela~\ref{tab:cert} podaje wynik dla $m=1,\dots,5$; ponieważ $\mathcal C_m=\mathcal C_5$ dla $m\ge5$, obejmuje to każde $m$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+czynnik & okno $m$ & \shortstack{promienie\\skrajne} & \shortstack{sprawdzone\\współczynniki} & ujemne\\
+\midrule
+$t+r$ (kontrola krzyżowa) & 1, 2, 3, $\ge4$ & 2, 3, 4, 5 & 3, 15, 35, 59 & 0\\
+$t^2+st+s^2(\frac14+v)$, $0\le v\le\frac14$ & 1, 2, 3, 4, $\ge5$ & 2, 3, 4, 5, 6 & 7, 66, 235, 614, 1299 & 0\\
+\midrule
+\multicolumn{5}{l}{\emph{kontrole negatywne}}\\
+\shortstack[l]{kwadratowy z $0\le v\le\frac12$\\(pierwiastki do $60^\circ$)} & $\ge5$ & 6 & 1299 & 19\\
+liniowy, bez wypukłości w $m$ & $\ge4$ & & & 19\\
+kwadratowy, bez wypukłości w $m-1$ & $\ge5$ & & & 316\\
+\bottomrule
+\end{tabular}
+\caption{Dokładny certyfikat (skrypt \texttt{checks/sector\_certificate.py}). Dla czynnika liniowego oknem jest $\{m-3,\dots,m+1\}$. Kontrole pokazują, że wykorzystywane są zarówno warunek sektora, jak i założenia wypukłości.}\label{tab:cert}
+\end{table}
+
+\begin{proof}[Dowód Lematu~\ref{lem:quad}]
+Niech $p$ ma stopień $d$; wtedy $p'=p\cdot(t^2+st+q)$ ma stopień $d+2$ i potrzebujemy $\Delta_m\ge0$ dla $1\le m\le d+1$. Jeśli $m+1\le d$, wszystkie występujące ilorazy są skończone i stosuje się Lemat~\ref{lem:local}. Dla $m\in\{d,d+1\}$ wzory zawierają $\rho_{d+1}$ lub $\rho_{d+2}$, które są nieskończone. Rozszerzmy $p$ o dwa współczynniki: $\rho_{d+1}=\rho_d+L$ i $\rho_{d+2}=\rho_d+2L$, gdzie $L\ge\rho_d-\rho_{d-1}$. Rozszerzony ciąg $p^{(L)}$ jest ilorazowo wypukły, więc na mocy Lematu~\ref{lem:local} iloczyn $p^{(L)}(t^2+st+q)$ jest ilorazowo wypukły we wszystkich indeksach $\le d+1$. Przy $L\to\infty$ mamy $p^{(L)}\to p$ współczynnik po współczynniku, więc współczynniki $p^{(L)}(t^2+st+q)$ w stopniach $0,\dots,d+2$ zbiegają do współczynników $p'$, które są dodatnie. Zatem ilorazy są zbieżne, a wypukłość w indeksach $\le d+1$ przechodzi do granicy.
+\end{proof}
+
+\section{Dowód Twierdzenia \ref{thm:main}}
+
+Rozłóżmy $p(t)=p_d\prod_i(t+r_i)\prod_l(t^2+s_lt+q_l)$, gdzie $r_i>0$ są liczbami przeciwnymi do pierwiastków rzeczywistych, a czynniki kwadratowe odpowiadają parom sprzężonym $-Re^{\pm i\varphi}$ z $0<\varphi\le\pi/4$, tak że $s_l=2R\cos\varphi>0$ i $q_l=R^2\in(s_l^2/4,s_l^2/2]$. Dodatnia stała nie zmienia ilorazów. Zaczynamy od wielomianu stałego $1$, którego ciąg ilorazów $(0)$ jest trywialnie wypukły, i dołączamy czynniki po jednym. Lematy~\ref{lem:linear} i \ref{lem:quad} pokazują, że ilorazowa wypukłość jest zachowywana w każdym kroku. \qed
+
+\section{Hipoteza}
+
+Lematy~\ref{lem:linear} i \ref{lem:quad} mówią, że mnożenie przez wielomian RC stopnia co najwyżej $2$ zachowuje ilorazową wypukłość. (Na mocy Stwierdzenia~\ref{prop:sharp} każdy wielomian kwadratowy RC ma pierwiastki rzeczywiste albo pierwiastki w sektorze $\pi/4$.) Stwierdzenie~\ref{prop:cubic} poniżej rozszerza to na stopień $3$. Sądzimy, że zachodzi to w każdym stopniu.
+
+\begin{conjecture}\label{conj:closure}
+Jeśli $a=(a_0,\dots,a_p)$ i $b=(b_0,\dots,b_q)$ są dodatnie i ilorazowo wypukłe, to $a*b$ również.
+\end{conjecture}
+
+Gdyby Hipoteza~\ref{conj:closure} była prawdziwa, klasa RC leżałaby między ciągami o pierwiastkach rzeczywistych a ciągami ULC jako klasa zamknięta ze względu na splot, podobnie jak klasy PF$_\infty$, ULC i LC (Hoggar \cite{Hoggar}, Walkup \cite{Walkup}, Liggett \cite{Liggett}). Dałaby też Twierdzenie~\ref{thm:main} bez żadnych obliczeń poza Stwierdzeniem~\ref{prop:sharp}.
+
+\emph{Przesłanki.} Po pierwsze, metoda Lematu~\ref{lem:local} sięga o jeden stopień dalej.
+
+\begin{proposition}[wspomagane komputerowo]\label{prop:cubic}
+Jeśli $a$ jest ilorazowo wypukły, a $b$ jest ilorazowo wypukłym wielomianem stopnia co najwyżej $3$, to $a*b$ jest ilorazowo wypukły.
+\end{proposition}
+
+\begin{proof}
+Normujemy $b_3=1$ i parametryzujemy $b$ przez jego ilorazy, które przebiegają stożek ciągów wypukłych $(0,\rho^b_1,\rho^b_2,\rho^b_3)$ (trzy promienie skrajne). Ilorazy $a*b$ w indeksie $j$ zależą od $\rho_{j-3},\dots,\rho_j$, więc druga różnica w indeksie $m$ zależy od okna $\{m-5,\dots,m+1\}$ ilorazów $a$. Po rozwinięciu obu stożków w ich promieniach skrajnych i usunięciu mianowników licznik jest wielomianem od dwóch rodzin wag promieni. Dla $m=1,\dots,6$ każdy współczynnik jest nieujemny: odpowiednio $30$, $506$, $2550$, $8437$, $22522$ i $52140$ współczynników, żaden ujemny (skrypt \texttt{checks/cubic\_multiplier\_certificate.py}). Dla $m\ge6$ ograniczenia okna nie zależą od $m$. Okna górne obsługujemy jak w dowodzie Lematu~\ref{lem:quad}. Stopień $\le2$ to Lematy~\ref{lem:linear} i \ref{lem:quad}.
+\end{proof}
+
+Po drugie, w dokładnej arytmetyce przetestowaliśmy $20\,000$ losowych par ciągów RC o długości do $10$, czterech typów (równe przyrosty, czyli obcięte ciągi Poissona; dwa poziomy przyrostów; przyrosty z dużymi skokami; losowe przyrosty), oraz $3\,000$ losowych trójek: ilorazowa wypukłość nigdy nie została utracona (\texttt{checks/rc\_closure\_test.py}). Dla kontroli: $64$ spośród $500$ losowych wielomianów o pierwiastkach w sektorze $60^\circ$ nie jest RC. Po trzecie, szukaliśmy kontrprzykładów bezpośrednio. Z $1\,920$ losowych punktów startowych, z oboma stopniami od $4$ do $9$ (poza zasięgiem Stwierdzenia~\ref{prop:cubic}), metoda Neldera--Meada minimalizowała najmniejszą unormowaną drugą różnicę $(\rho_{k+1}-2\rho_k+\rho_{k-1})/(\rho_{k+1}+\rho_{k-1})$ splotu $a*b$ po wagach promieni $a$ i $b$. Najlepsze znalezione punkty, przeliczone w dokładnej arytmetyce, pozostają dodatnie (najmniejsza wartość to $8\cdot10^{-19}$). Zbliżają się do $0$ tylko przez pary zdegenerowane, w których jeden z czynników ma późniejszą wagę promienia od $10^{16}$ do $10^{23}$ razy większą od pierwszej, tak że jego ilorazy gwałtownie skaczą (\texttt{checks/rc\_adversarial.py}, \texttt{checks/rc\_adversarial\_exact.py}).
+
+\emph{Co zawodzi.} Naiwny certyfikat dodatniości we współczynnikach $a_i,b_j$, mnożący przez jednomiany naturalnego stopnia formy sześcienne $a_{k-1}a_k^2+a_{k-2}a_ka_{k+1}-2a_{k-1}^2a_{k+1}$ (które są $\ge0$ dokładnie wtedy, gdy $a$ jest RC), nie istnieje nawet dla $p=q=2$; każdy dowód musi korzystać ze współrzędnych ilorazowych, jak powyżej, albo z nowego pomysłu.
+
+\section*{Podziękowania i wykorzystanie narzędzi obliczeniowych}
+\emph{Wykorzystanie narzędzi AI.} Autor korzystał z Claude (Anthropic) i DeepSeek jako asystentów: w analizie eksploracyjnej, obliczeniach symbolicznych i numerycznych, przygotowaniu i sprawdzaniu dowodów oraz redakcji manuskryptu. Systemy te nie są autorami. Autor ponosi pełną odpowiedzialność za treść pracy. Przekład polski przygotowano z pomocą Claude (Anthropic) i DeepSeek na podstawie wersji angielskiej.
+
+Dokładne certyfikaty i testy domkniętości znajdują się w \texttt{checks/}; certyfikat dla mnożników sześciennych to \texttt{cubic\_multiplier\_certificate.py}. Ten wynik powstał przy badaniu współczynników $[z^n]\exp(t(A(z)-1))$ dla logarytmicznie wklęsłego $A$.
+
+\begin{thebibliography}{99}
+\bibitem{BDN} P.~Bahls, R.~Devitt-Ryder i T.~Nguyen, The location of roots of logarithmically concave polynomials, preprint (2011), \url{https://ttn.people.clemson.edu/assets/bahlsdevittrydernguyenv2.pdf}.
+\bibitem{Handelman} D.~Handelman, Arguments of zeros of highly log concave polynomials, \emph{Rocky Mountain J. Math.} \textbf{43} (2013), 149--177.
+\bibitem{HLP} G.~H.~Hardy, J.~E.~Littlewood i G.~P\'olya, \emph{Inequalities}, wyd.~2, Cambridge University Press, 1952.
+\bibitem{Hoggar} S.~G.~Hoggar, Chromatic polynomials and logarithmic concavity, \emph{J. Combin. Theory Ser.~B} \textbf{16} (1974), 248--254.
+\bibitem{Kurtz} D.~C.~Kurtz, A sufficient condition for all the roots of a polynomial to be real, \emph{Amer. Math. Monthly} \textbf{99} (1992), 259--263.
+\bibitem{Liggett} T.~M.~Liggett, Ultra logconcave sequences and negative dependence, \emph{J. Combin. Theory Ser.~A} \textbf{79} (1997), 315--325.
+\bibitem{MS} L.~A.~Medina i A.~Straub, On multiple and infinite log-concavity, \emph{Ann. Comb.} \textbf{20} (2016), 125--138.
+\bibitem{Pemantle} R.~Pemantle, Towards a theory of negative dependence, \emph{J. Math. Phys.} \textbf{41} (2000), 1371--1390.
+\bibitem{Walkup} D.~W.~Walkup, P\'olya sequences, binomial convolution and the union of random sets, \emph{J. Appl. Probab.} \textbf{13} (1976), 76--85.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,7 @@
+k=5 t=3 n=22: K_k-free circulants 450, 3-robust 0
+k=5 t=3 n=23: K_k-free circulants 286, 3-robust 0
+k=5 t=3 n=24: K_k-free circulants 354, 3-robust 0
+k=5 t=3 n=25: K_k-free circulants 344, 3-robust 0
+k=5 t=3 n=26: K_k-free circulants 658, 3-robust 0
+k=5 t=3 n=27: K_k-free circulants 360, 3-robust 0
+k=5 t=3 n=28: K_k-free circulants 330, 3-robust 12, e.g. D=[1, 2, 4, 5, 7, 8, 9]

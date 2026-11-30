@@ -1,0 +1,276 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Twierdzenie}[section]
+\newtheorem{lemma}[theorem]{Lemat}
+\newtheorem{corollary}[theorem]{Wniosek}
+\newtheorem{proposition}[theorem]{Stwierdzenie}
+\theoremstyle{definition}
+\newtheorem{definition}{Definicja}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Uwaga}[section]
+\newtheorem{question}{Pytanie}[section]
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+
+\renewcommand{\datename}{\textit{Data}:}
+\setlength{\emergencystretch}{3em}
+
+\title[Bariery dla diagonalnej granicy Ramseya]{Trzy bariery dla dowodu, \.ze\\ $\lim R(k,k)^{1/k}$ istnieje}
+\author{Micha\l{} Kardy\'s}
+\date{Wersja robocza z 24 października 2026 r. Ta wersja: 26 listopada 2026 r. Przekład polski wersji angielskiej z tego dnia; w razie rozbieżności rozstrzyga wersja angielska.}
+
+\begin{document}
+
+\begin{abstract}
+Czy $\lim_kR(k,k)^{1/k}$ istnieje, to problem Erd\H{o}sa \#77. Na mocy lematów typu Fekete wynikałoby to z prawie-subaddytywności lub prawie-superaddytywności $\log_2R(k,k)$ na oknie stosunków podziału. Odnotowujemy trzy przeszkody w dowodzeniu takich nierówności.
+(1) \emph{Bariera relatywizacji}: jawna funkcja całkowitoliczbowa $r(s,t)$ spełnia rekurencję Erd\H{o}sa--Szekeresa z poprawką parzystości Greenwooda--Gleasona, nierówność Walkera, najlepsze znane asymptotyczne ograniczenia diagonalne i pozadiagonalne, ograniczony stosunek $r(k+1,k+1)\le50r(k,k)$ oraz hipotezę diagonalną Lianga, Radziszowskiego i Xu wraz z iteracją wzdłuż antyprzekątnej. Jednak $r(k,k)^{1/k}$ oscyluje między $2^{1{,}2}$ i $2^{1{,}5}$. Zatem żaden argument korzystający wyłącznie z tych nierówności nie dowodzi istnienia granicy.
+(2) \emph{Produkty skręcone} kolorowań krytycznych, naturalna rodzina konstrukcji dla superaddytywności, zawsze zawierają monochromatyczną klikę zakazanego rozmiaru.
+(3) \emph{Usuwanie oparte na zliczaniu}, które certyfikuje duże indukowane podkolorowanie bez kliki wyłącznie na podstawie liczby monochromatycznych klik, mogłoby dowieść potrzebnej nierówności dziedziczenia tylko wtedy, gdy $\limsup R(k,k)^{1/k}\le2{,}18\ldots$, czyli nie przekracza stałej krotności Conlona. Byłoby to nowe ograniczenie górne znacznie poniżej obecnego $3{,}8$.
+\end{abstract}
+
+\maketitle
+
+\section{Wprowadzenie}
+
+Niech $R(s,t)$ będzie dwukolorową liczbą Ramseya, $R(k)=R(k,k)$ i $L(k)=\log_2R(k)$. Wiadomo, że $\sqrt2\le\liminf R(k)^{1/k}\le\limsup R(k)^{1/k}\le3{,}8$ \cite{Erd47,CGMS,GNNW}, a pytanie o istnienie granicy to problem Erd\H{o}sa \#77 \cite{EP77}. Lematy typu Fekete redukują istnienie do nierówności dwuczłonowej na oknie stosunków podziału. Niech $\psi$ oznacza funkcję niemalejącą z $\sum\psi(n)/n^2<\infty$. Każdy z poniższych warunków wystarcza dla pewnego ustalonego okna $0<\theta_1<\theta_2$ \cite{FR20,paperA}:
+\begin{align}
+L(a+b)&\le L(a)+L(b)+\psi(a+b)\qquad(\theta_1\le a/b\le\theta_2),\tag{Sub}\\
+L(a+b)&\ge L(a)+L(b)-\psi(a+b)\qquad(\theta_1\le a/b\le\theta_2).\tag{Sup}
+\end{align}
+(Sub) wynikałoby ze \emph{stwierdzenia o dziedziczeniu}: każde kolorowanie $K_{R(a+b)-1}$ bez monochromatycznej $K_{a+b}$ zawiera indukowane podkolorowanie bez monochromatycznej $K_b$ na co najmniej $R(a+b)/(R(a)2^{\psi})$ wierzchołkach. (Sup) wynikałoby z \emph{konstrukcji}, która składa kolorowania krytyczne dla $K_a$ i $K_b$ w jedno dla $K_{a+b}$ z małą stratą. Ta notatka odnotowuje trzy bariery, po jednej dla każdego rodzaju argumentu:
+\begin{itemize}[leftmargin=2em]
+\item argumenty korzystające wyłącznie ze znanych nierówności liczbowych między liczbami Ramseya (Rozdział~\ref{sec:numerical});
+\item konstrukcje za pomocą produktów skręconych (Rozdział~\ref{sec:twisted});
+\item dowody dziedziczenia, których certyfikat zależy wyłącznie od liczby monochromatycznych klik (Rozdział~\ref{sec:count}).
+\end{itemize}
+Rozdział~\ref{sec:remarks} zbiera mniejsze uwagi.
+
+\section{Bariera relatywizacji}\label{sec:numerical}
+
+\subsection{Lista własności}
+Niech $r:\mathbb Z_{\ge1}^2\to\mathbb Z_{\ge1}$. Każde z poniższych jest twierdzeniem o $R$:
+\begin{enumerate}[label=(A\arabic*),leftmargin=3em]
+\item symetria $r(s,t)=r(t,s)$;
+\item $r(1,t)=1$ i $r(2,t)=t$;
+\item $r$ jest niemalejąca w każdej współrzędnej;
+\item[(A4)] Erd\H{o}s--Szekeres: $r(s,t)\le r(s-1,t)+r(s,t-1)$;
+\item[(A4$'$)] Greenwood--Gleason: nierówność w (A4) jest ostra, gdy oba wyrazy po prawej stronie są parzyste;
+\item[(A5)] Walker \cite{Walker}: $r(k,k)\le4r(k,k-2)+2$;
+\item[(A6)] $2^{k/2}<r(k,k)\le3{,}7992^k$ dla dużych $k$ \cite{Erd47,GNNW};
+\item[(A7)] dla ustalonego $s\ge3$: $c_st^{s-1}/(\log t)^{2s-4}\le r(s,t)\le(1+o(1))\,t^{s-1}/(\log t)^{s-2}$ \cite{Bradac,LRZ}; dla ustalonego $s\ge4$ także $r(s,t)\ge t^{s-1}/(\log t)^{s-2+o(1)}$ \cite{LZ26,OAIr5,OAIsharp}; oraz $r(3,t)\ge(\frac12-o(1))t^2/\log t$ \cite{HHKP};
+\item[(A8)] $r(s,k)\le e^{-\delta s}\binom{k+s-2}{s-1}$ dla $3\le s\le k$, dużych $k$, z $\delta<0{,}27$ (Morris \cite{Morris} dowodzi tego dla pewnego absolutnego $\delta>0$);
+\item[(A9)] dla każdego ustalonego $C\ge1$: $\log_2r(s,Cs)\ge s\,(\Phi_{\rm FM}(C)+0{,}7)$ dla dużych $s$, gdzie $2^{s\Phi_{\rm FM}(C)}$ jest ograniczeniem dolnym z pierwszego momentu dla $r(s,Cs)$. Obejmuje to znane wykładnicze poprawy przy ustalonym stosunku \cite{MSX,HMS,LN,Bradac}.
+\end{enumerate}
+Niech $\cA$ oznacza tę listę wraz ze wszystkimi jej konsekwencjami; zawiera ona każde ograniczenie otrzymane przez iterowanie podziałów sąsiedztwa względem jednego i dwóch wierzchołków (z parzystością) i łączenie ich z najlepszymi znanymi ograniczeniami asymptotycznymi. Rozważmy także
+\begin{enumerate}[label=(\Alph*),leftmargin=3em]
+\setcounter{enumi}{20}
+\item $r(u-e,u+e)\le r(u,u)$ dla wszystkich $0\le e<u$;
+\end{enumerate}
+co zawiera hipotezę diagonalną $R(m+1,m-1)\le R(m,m)$ Lianga, Radziszowskiego i Xu \cite{LRX}, oraz
+\begin{enumerate}[label=(X),leftmargin=3em]
+\item $r(k+1,k+1)\le50\,r(k,k)$ dla wszystkich $k$, która zachodzi dla $R$ na mocy \cite{paperA}.
+\end{enumerate}
+
+\subsection{Model}
+Niech $d_k=0{,}9$, jeśli $\lfloor\log_4k\rfloor$ jest parzyste, oraz $d_k=0{,}4$ w przeciwnym razie. Niech $\bar h:[0,\infty)\to[0,\infty)$ będzie funkcją liniową przedziałami z $\bar h=0$ na $[0,3]$ i nachyleniem $d_k$ na $[k-1,k]$ dla $k\ge4$. Połóżmy $g(x)=\log_2(1+\ln^+x)$, $w_3=3$ i $w_j=j^2$ dla $j\ge4$ oraz zdefiniujmy, przy $m=\min(s,t)$ i $M=\max(s,t)$,
+\[
+G(s,t)=\sum_{j=3}^{m}g(M/w_j),\qquad a(s,t)=\min\Bigl(\frac{2st}{s+t},\ 2m-3\Bigr),\qquad H(s,t)=\bar h\bigl(a(s,t)\bigr)+G(s,t),
+\]
+\[
+r(s,t)=\Bigl\lceil\binom{s+t-2}{s-1}\,2^{-H(s,t)}\Bigr\rceil .
+\]
+Na przekątnej $a(k,k)=k$, więc $H(k,k)=\bar h(k)+G(k,k)$.
+
+\begin{theorem}\label{thm:model}
+Funkcja $r$ spełnia \textup{(A1)--(A9)}, \textup{(U)} i \textup{(X)}, a $\lambda(k)=\log_2r(k,k)/k$ ma dwa punkty graniczne $1{,}2$ i $1{,}5$. Wzdłuż $K=4^{2i+1}$ zachodzi $L_r(2K)-2L_r(K)\ge(0{,}4-o(1))K$, gdzie $L_r=\log_2r(\cdot,\cdot)$ na przekątnej. Zatem żaden argument, którego jedyną informacją o $R$ jest $\cA\cup\{(\mathrm U),(\mathrm X)\}$, nie dowodzi (Sub), (Sup) ani istnienia $\lim R(k,k)^{1/k}$.
+\end{theorem}
+
+Logika jest tu logiką relatywizacji: wyprowadzenie z wymienionych własności stosowałoby się dosłownie do $r$, dla którego wniosek jest fałszywy. Model pochodzi z projektu, w którym powstała ta notatka; Twierdzenie~\ref{thm:model} łączy jego dwie wersje \cite[Twierdzenia 156 i 163]{log}.
+
+\begin{proof}[Dowód głównych własności]
+Zapiszmy $B(s,t)=\binom{s+t-2}{s-1}$ i $\rho=B\,2^{-H}$, więc $r=\lceil\rho\rceil$.
+
+\emph{$H$ jest niemalejąca w każdej współrzędnej.} $\partial_s\frac{2st}{s+t}=\frac{2t^2}{(s+t)^2}>0$; $2m-3$, $\bar h$ i $G$ są niemalejące (podniesienie $M$ podnosi każdy składnik $g$; podniesienie $m$ dodaje składnik).
+
+\emph{(A1), (A2), (A4).} $H$ jest symetryczna; jeśli $m\le2$, to $a\le1$ i $H=0$, więc $r(1,t)=1$, $r(2,t)=t$. Na mocy wzoru Pascala i monotoniczności $H$, $\rho(s,t)=[B(s-1,t)+B(s,t-1)]2^{-H(s,t)}\le\rho(s-1,t)+\rho(s,t-1)$, a $\lceil x\rceil\le\lceil y\rceil+\lceil z\rceil$, gdy $x\le y+z$.
+
+\emph{Oscylacja.} $\bar h(4^i)/4^i\to3\sum_{m\ge1}4^{-m}v_{i-m}$, gdzie $v$ przyjmuje naprzemiennie $0{,}4,0{,}9$; granica wynosi $0{,}5$ dla parzystego $i$ i $0{,}8$ dla nieparzystego $i$. Ponieważ $\log_2B(k,k)=2k-O(\log k)$ i $G(k,k)\le(\sqrt k+1)\log_2(1+\ln k)=o(k)$, $\lambda(4^i)\to1{,}5$ lub $1{,}2$. Dla $K=4^{2i+1}$ nachylenie na $[K,2K]$ wynosi $0{,}4$, więc $\bar h(2K)=\bar h(K)+0{,}4K$ i $L_r(2K)-2L_r(K)\ge\bar h(K)-0{,}4K-O(\sqrt K\log\log K)$, przy $\bar h(K)=(0{,}8+o(1))K$. Niemalejąca $\psi$ z $\psi(n)\ge\eps n$ nieskończenie często ma $\sum\psi(n)/n^2=\infty$, więc (Sub) zawodzi dla każdej dopuszczalnej $\psi$; a (Sup) zawodzi, bo $\lambda$ nie ma granicy (lub bezpośrednio przy $K=4^{2i}$).
+
+\emph{(U).} Niech $s=u-e$, $t=u+e$. Wtedy $\log_2\frac{B(u,u)}{B(s,t)}=\sum_{i\le e}\log_2\frac{u+i-1}{u-i}\ge\frac{2e^2}{(2u-1)\ln2}$. Gdy ogranicznik $2m-3$ nie działa, $a(s,t)=u-e^2/u$, więc $\bar h(u)-\bar h(a)\le0{,}9e^2/u\le\frac{2e^2}{(2u-1)\ln2}$, a $G(s,t)\ge G(u,u)$, bo składniki $g$ z $j>s$ znikają, gdy $w_j\ge u$. Gdy ogranicznik działa, deficyt jest liniowy w $e$, a zysk dwumianowy jest wypukły z nachyleniem powyżej $1{,}8$ w tym zakresie, co daje każde $u\ge63$; $u\le62$ sprawdzono dokładnie.
+
+\emph{(X).} $\log_2\frac{r(k+1,k+1)}{r(k,k)}\le\log_2\frac{B(k+1,k+1)}{B(k,k)}+1\le3$, bo $H$ jest niemalejąca, a sufit dodaje co najwyżej czynnik $2$; zatem stosunek wynosi co najwyżej $8<50$.
+
+Pozostałe własności (A3), (A4$'$), (A5)--(A9) są sprawdzone w Dodatku~\ref{app:verify}.
+\end{proof}
+
+\begin{remark}[nierówności międzyskaloowe]\label{rem:cross}
+Lista $\cA$ porównuje liczby Ramseya zasadniczo w jednej skali, a (U) i DC porównują wartości wzdłuż jednej antyprzekątnej. Istnienie wymaga porównań między skalami i model wykorzystuje dokładnie to: jego kara $\bar h$ zależy od skali tylko przez symetryczną średnią, która jest płaska do drugiego rzędu wzdłuż antyprzekątnych, i oscyluje na blokach geometrycznych. Kilka znanych ograniczeń dolnych istotnie wiąże różne skale. Sprawdziliśmy je na modelu w dokładnej arytmetyce dla wszystkich parametrów do $80$ (\texttt{checks/cross\_scale\_check.py}):
+\begin{itemize}[leftmargin=2em]
+\item ograniczenie produktowe Abbota $r(s_1s_2+1,t_1t_2+1)-1\ge(r(s_1+1,t_1+1)-1)(r(s_2+1,t_2+1)-1)$: naruszone tylko wtedy, gdy jedna z liczb $s_1,s_2,t_1,t_2$ równa się $1$, a pozostałe trzy równają się $2$ ($4$ z $128\,164$ przypadków);
+\item $r(k,p+q-1)\ge r(k,p)+r(k,q)-1$: naruszone raz, przy $(3,3,3)$; wzmocnienie Xu--Xie $\ge r(k,p)+r(k,q)+k-3$ \cite{DS1}: naruszone $17$ razy, zawsze z $p\le4$ i $k\le11$;
+\item Burr--Erd\H{o}s--Faudree--Schelp, $r(k,l)\ge r(k,l-1)+2k-3$ \cite{BEFS}: naruszone $14$ razy, zawsze z $\min(k,l)\le5$;
+\item $r(2k-1,l)\ge4r(k,l-1)-3$ \cite{DS1}: naruszone $16$ razy, przy $k=2$ ($l\le19$) i raz przy $(3,5)$;
+\item $r(3,3k+1)\ge4r(3,k+1)-3$, $r(3,4k+1)\ge6r(3,k+1)-5$: naruszone $5$ razy, przy małych $k$.
+\end{itemize}
+Liczby są takie same przy $40$ i przy $80$. Wszystkie naruszenia dotyczą małych parametrów, gdzie model jest znacznie poniżej prawdziwych wartości: $r(4,4)=12$ wobec $R(4,4)=18$. Bariera obejmuje więc argumenty korzystające z tych nierówności międzyskaloowych tylko poza takimi małymi parametrami i nie obejmuje dokładnych małych wartości liczb Ramseya. Jedno ograniczenie nie jest objęte przez (A9): ograniczenie Bradača $r(s,k)\ge(k/s)^{(1-\delta)s}$ dla $s\ge L(\delta)$ i $k\ge L(\delta)s$ \cite[Twierdzenie 1.3]{Bradac}. Dla $k/s=C\to\infty$ model ma $\frac1s\log_2r(s,Cs)\ge\log_2C+\log_2e-1{,}6-o(1)=\log_2C-0{,}157-o(1)$, więc spełnia to ograniczenie dokładnie wtedy, gdy $\delta\log_2(k/s)\ge0{,}157+o(1)$, tj.\ pod warunkiem $L(\delta)\ge2^{0{,}16/\delta}$. Ponieważ $L(\delta)$ nie jest jawna, nie możemy tego rozstrzygnąć. Wariant z mniejszymi przyrostami kary (maksymalna średnia blokowa poniżej $\frac12\log_2e$) spełniałby ograniczenie dla każdego $\delta$, ale jego pozostałe własności, w szczególności (A5) przy małych $k$ i (A8), trzeba by sprawdzić ponownie; tego nie zrobiliśmy.
+Czy istnieje model spełniający wszystkie znane nierówności dla wszystkich parametrów, jest pytaniem otwartym.
+\end{remark}
+
+\begin{question}
+Czy istnieje funkcja spełniająca $\cA$, (U), (X) oraz wszystkie międzyskaloowe ograniczenia dolne z Uwagi~\ref{rem:cross} przy każdym parametrze, bez granicy diagonalnej?
+\end{question}
+
+\section{Produkty skręcone zawsze zawodzą}\label{sec:twisted}
+
+Konstrukcje dla (Sup) zaczynają od kolorowań krytycznych $\chi_n$ na zbiorze $A$ ($|A|=R(n)-1$, bez monochromatycznej $K_n$) i $\chi_m$ na $B$ i kolorują pary $A\times B$. Produkt Abbota koloruje $\{(u,x),(v,y)\}$ przez $\chi_n(u,v)$, jeśli $u\ne v$, a przez $\chi_m(x,y)$ w przeciwnym razie; jego monochromatyczne kliki mają rozmiar co najwyżej $(n-1)(m-1)$, więc daje (Sup) tylko dla iloczynu indeksów. Naturalną poprawką jest \emph{skręcenie} par krzyżowych.
+
+\begin{definition}
+Niech $\sigma$ będzie dowolnym kolorowaniem par $A$ (skręceniem), a $d\in\{0,1\}$. Utożsammy kolory z $\{0,1\}$ i piszmy $\oplus$ dla dodawania modulo $2$. \emph{Produkt skręcony} koloruje pary $A\times B$ następująco:
+\begin{itemize}[leftmargin=2em]
+\item pary we włóknach $(u,x),(v,x)$ z $u\ne v$: kolor $\chi_n(u,v)$;
+\item pary w prostych $(u,x),(u,y)$ z $x\ne y$: kolor $\chi_m(x,y)\oplus d$;
+\item pary krzyżowe $(u,x),(v,y)$ z $u\ne v$, $x\ne y$: kolor $\chi_m(x,y)\oplus\sigma(u,v)$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:clone}
+Kolorowanie krytyczne dla $K_m$ ($m\ge3$) zawiera monochromatyczne $K_{m-1}$ w obu kolorach.
+\end{lemma}
+
+\begin{proof}
+Ma ono $R(m,m)-1\ge R(m-1,m)$ wierzchołków (ponieważ $R(m,m)\ge R(m-1,m)+2m-3$ \cite{BEFS}) i nie ma niebieskiej $K_m$, więc ma czerwoną $K_{m-1}$; symetrycznie ma niebieską.
+\end{proof}
+
+\begin{theorem}\label{thm:twisted}
+Niech $m\ge3$, $n\ge1$, $p=\lceil(n+m)/(m-1)\rceil$ i załóżmy, że $|A|\ge R\bigl(R(p,p),\,2(m-1)p+R(p,p)\bigr)$. Wtedy dla każdego skręcenia $\sigma$ i każdego $d$ produkt skręcony zawiera monochromatyczną klikę na $p(m-1)\ge n+m$ wierzchołkach.
+\end{theorem}
+
+\begin{proof}
+Zastosujmy twierdzenie Ramseya do $\sigma$ na $A$, z $R(p,p)$ dla koloru $d$ i $2(m-1)p+R(p,p)$ dla koloru $\bar d=1-d$.
+
+\emph{Przypadek 1: $\sigma$ ma $d$-klikę $S$ rozmiaru $R(p,p)$.} Wtedy $S$ zawiera $p$-zbiór $Q$, jednorodny względem $\chi_n$, pewnego koloru $c$. Na mocy Lematu~\ref{lem:clone} $\chi_m$ ma klikę $X$ koloru $c\oplus d$ na $m-1$ wierzchołkach. Na $Q\times X$ pary we włóknach mają kolor $c$, pary w prostych $(c\oplus d)\oplus d=c$, a pary krzyżowe $(c\oplus d)\oplus\sigma=(c\oplus d)\oplus d=c$.
+
+\emph{Przypadek 2: $\sigma$ ma $\bar d$-klikę $S$ rozmiaru $2(m-1)p+R(p,p)$.} Wybierzmy zachłannie z $S$ rozłączne $p$-zbiory jednorodne względem $\chi_n$, każdy znaleziony wśród dowolnych $R(p,p)$ pozostałych wierzchołków; daje to co najmniej $2(m-1)+1$ takich zbiorów, więc $m-1$ z nich ma ten sam kolor $c$, powiedzmy $Q_1,\dots,Q_{m-1}$. Niech $X=\{x_1,\dots,x_{m-1}\}$ będzie $\chi_m$-kliką koloru $c\oplus\bar d$ (Lemat~\ref{lem:clone}). Na $\bigcup_iQ_i\times\{x_i\}$ pary wewnątrz jednego $Q_i\times\{x_i\}$ są parami we włóknach koloru $c$, a pary między $Q_i\times\{x_i\}$ i $Q_j\times\{x_j\}$ są parami krzyżowymi koloru $\chi_m(x_i,x_j)\oplus\sigma=(c\oplus\bar d)\oplus\bar d=c$.
+
+W obu przypadkach klika ma $p(m-1)\ge n+m$ wierzchołków.
+\end{proof}
+
+\begin{corollary}
+Dla każdego ustalonego stosunku $\theta=n/m$ produkty skręcone kolorowań krytycznych dla $K_n$ i $K_m$ zawierają monochromatyczną $K_{n+m}$, gdy $m$ jest duże. Zatem nigdy nie dają świadectwa (Sup).
+\end{corollary}
+
+\begin{proof}
+Dla ustalonego $\theta$ i dużego $m$ mamy $p\le\theta+3$ ograniczone, więc $R(R(p,p),2(m-1)p+R(p,p))=m^{O_\theta(1)}$, podczas gdy $|A|=R(n)-1\ge2^{n/2}$.
+\end{proof}
+
+\begin{remark}
+Ta sama dychotomia — przy analizie przypadków rozstrzygniętej w asystencie dowodowym Lean — rozciąga się na wszystkie $2^8\times2^2$ \emph{reguł lokalnych}, które kolorują pary krzyżowe funkcją boolowską $(\chi_m(x,y),\sigma(u,v),\chi_n(u,v))$, a pary w prostych funkcją $\chi_m(x,y)$ \cite[Twierdzenie 342A]{log}. Nie obejmuje \emph{podwójnie skręconych} produktów, których pary krzyżowe używają drugiego kolorowania bazowego $\chi'_m\ne\chi_m$. Tam prostokąt z Przypadku~1 wymaga zbioru jednorodnego względem $\chi_m$ i $\chi'_m$ w zadanych kolorach, a pytanie staje się pytaniem, czy dwa kolorowania Ramseya mogą mieć niewiele wspólnych wzorców indukowanych. To pytanie jest otwarte.
+\end{remark}
+
+\section{Usuwanie oparte na zliczaniu kosztuje stałą Conlona}\label{sec:count}
+
+Dla kolorowania $\chi$ niech $M_b(\chi)$ oznacza liczbę monochromatycznych $K_b$. Najprostszym sposobem znalezienia dużego indukowanego podkolorowania bez monochromatycznej $K_b$ jest alteracja lub ograniczenie niezależności hipergrafu, które certyfikuje zbiór niezależny hipergrafu monochromatycznych $K_b$ o rozmiarze zależnym tylko od $N$ i $M_b$.
+
+\begin{definition}
+\emph{Certyfikat oparty na zliczaniu} to ograniczenie $\mathrm{cert}(b,N,M)$ z $\mathrm{cert}(b,N,M)\le2^{\eta(b)}N(N/M)^{1/(b-1)}$ dla wszystkich $M\ge1$, gdzie $\eta(b)=o(b)$. (Alteracja daje $\max_{q\le1}(qN-q^bM)\le N(N/M)^{1/(b-1)}$; poprawy typu Spencera i polilogarytmiczne zmieniają tylko $\eta$.) \emph{Usuwanie oparte na zliczaniu osiąga ostre dziedziczenie przy $(b,b)$}, jeśli dla wszystkich dużych $b$ każde kolorowanie $\chi$ grafu $K_N$, $N=R(2b)-1$, bez monochromatycznej $K_{2b}$ spełnia $\mathrm{cert}(b,N,M_b(\chi))\ge N/(R(b)2^{\psi(2b)})$.
+\end{definition}
+
+Ostre dziedziczenie daje $R(b)-1\ge R(2b)/(R(b)2^{\psi})$, tj.\ (Sub) dla zrównoważonych podziałów. Sens następnego twierdzenia polega na tym, że certyfikat zależny tylko od zliczania nie widzi $N$ w skali wykładniczej.
+
+\begin{theorem}\label{thm:count}
+Jeśli usuwanie oparte na zliczaniu osiąga ostre dziedziczenie przy $(b,b)$ dla wszystkich dużych $b$, to
+\[
+\limsup_{k\to\infty}R(k,k)^{1/k}\ \le\ C=2{,}18058\ldots,
+\]
+stała krotności Conlona. Korzystając tylko z elementarnego progu $\tau\equiv\frac12$, wniosek brzmi $\limsup\le2\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+Korzystamy z ograniczenia krotności w skali wykładniczej \cite[Stwierdzenie 2.2]{paperC}: dla każdego $\eta'>0$ istnieją $\sigma_b\le(\mu+\eta')b^2+O(b)$ i $c_b$ z $\log_2c_b\le(\gamma+\eta')b+O(\log b)$, takie że każde kolorowanie $K_N$ ma $M_b\ge2^{-\sigma_b}(N-c_b)_+^b/b!$, gdzie $(\mu,\gamma)=(\log_2C,2\log_2C)$ (progi Conlona) lub $(\frac32,2)$ ($\tau\equiv\frac12$). Niech $\chi$ będzie krytyczne dla $K_{2b}$, $N=R(2b)-1$.
+
+\emph{Przypadek 1: $N\ge2b\,c_b$.} Wtedy $(N-c_b)^b\ge N^b/2$, więc $M_b\ge2^{-\sigma_b}N^b/(2\,b!)$. Ostre dziedziczenie i ograniczenie certyfikatu dają $M_b\le N\bigl(R(b)2^{\psi(2b)+\eta(b)}\bigr)^{b-1}$. Porównując, $(b-1)\log_2N\le\sigma_b+\log_2(2\,b!)+(b-1)(L(b)+\psi(2b)+\eta(b))$, stąd
+\[
+L(2b)\le L(b)+(\mu+\eta')b+\psi(2b)+o(b).
+\]
+\emph{Przypadek 2: $N<2b\,c_b$.} Wtedy $L(2b)\le(\gamma+\eta')b+O(\log b)$.
+
+Niech $\Lambda=\limsup L(k)/k$ i $\eps>0$. Zbiór $\{n:\psi(n)>\eps n\}$ ma $\sum1/n<\infty$, więc dla każdego dużego $k$ pewne parzyste $2b\in[k,(1+\eps)k]$ go unika. Z monotoniczności $L(k)\le L(2b)$, a oba przypadki dają $\Lambda\le(1+\eps)\max\bigl(\frac\gamma2,\frac{\Lambda+\mu}2+\eps\bigr)+O(\eta')$, więc $\Lambda\le\max(\gamma/2,\mu)+O(\eps+\eta')$. Z progami Conlona $\max(\gamma/2,\mu)=\log_2C$; z $\tau\equiv\frac12$ wynosi ono $\frac32$.
+\end{proof}
+
+\begin{remark}
+Twierdzenie mówi, że usuwanie oparte na zliczaniu może dowieść ostrego dziedziczenia przy $(b,b)$ tylko w świecie z $\limsup R(k,k)^{1/k}\le2{,}18$. Taki dowód dawałby więc również ograniczenie górne znacznie poniżej obecnego $3{,}8$ \cite{GNNW}. Argument nie wykorzystuje kształtu $\psi$. Jego mechanizm: gdy $N\ge C^{(2+o(1))b}$, krotność Ramseya wymusza $M_b\ge N^bC^{-(1+o(1))b^2}$, więc certyfikat oparty na zliczaniu zatrzymuje co najwyżej $C^{(1+o(1))b}$ wierzchołków, niezależnie od $N$, podczas gdy ostre dziedziczenie wymaga $R(2b)/R(b)=2^{(\Lambda+o(1))b}$. Na mocy \cite[Wniosek 4.2]{paperC} stałej $C$ nie można poprawić w ramach metody progowej, więc obniżenie tej ceny wymaga innego argumentu krotności w skali $N\approx C^{2b}$.
+\end{remark}
+
+\section{Dalsze uwagi}\label{sec:remarks}
+
+\begin{remark}[luka przy połowieniu jest ograniczeniem dolnym]\label{rem:halving}
+Załóżmy, że $\log_2R(k,k+1)-\log_2R(\lceil k/2\rceil,k+1)\ge\gamma k$ dla wszystkich dużych $k$. Wtedy, pisząc $a_k=\log_2R(k,k+1)$ i korzystając z $R(\lceil k/2\rceil,k+1)\ge R(\lceil k/2\rceil,\lceil k/2\rceil+1)$, otrzymujemy $a_k\ge a_{\lceil k/2\rceil}+\gamma k$, więc $a_k\ge2\gamma k-O(1)$ i $\liminf R(k,k)^{1/k}\ge4^\gamma$. Zatem każde $\gamma>\frac14$ poprawiłoby dolne ograniczenie Erd\H{o}sa. Taka luka (przy $\ell=k-1$ i $\ell=k$ oraz z $\lfloor k/2\rfloor$ i $\lceil k/2\rceil$) jest tym, czego argument zależnego losowego wyboru na dolnym ograniczeniu stopnia grafów krytycznych, mechanizm rozwiązania problemu Erd\H{o}sa \#1014 \cite{OpenAI1014}, potrzebuje do ograniczenia $R(k+1,k+1)/R(k,k)$. Minimalny stopień grafu krytycznego dla $R(k,\ell+1)$ wynosi co najmniej $N(1-1/D)$, gdy $R(k,\ell)\le N/D$, więc oczekiwane wspólne sąsiedztwo $q$ losowych wierzchołków ma rozmiar co najmniej $N(1-1/D)^q$; przy $q=(1+o(1))k/\gamma$ daje to $R(k+1,k+1)\le D_0^2R(k,k)$ dla dużych $k$, gdzie $D_0=(1+o(1))/(1-2^{-\gamma^2})$. Ponieważ $\gamma\le\log_43{,}8<0{,}964$ na mocy pierwszej części tej uwagi, otrzymana w ten sposób stała wynosi co najmniej $D_0(0{,}964)^2>4{,}4$: ta droga nie może pobić stałej $4$, którą hipoteza diagonalna dałaby przez nierówność Walkera.
+\end{remark}
+
+\begin{remark}[usuwanie po wierzchołkach]
+Ograniczenia typu Caro--Tuza certyfikują zbiory niezależne na podstawie liczby klik zawierających dany wierzchołek, $d_v$, jako $\sum_v\min(1,d_v^{-1/(b-1)})$. Naturalne wzmocnienie Twierdzenia~\ref{thm:count} mówiłoby: gdyby takie ograniczenie dowodziło ostrego dziedziczenia dla \emph{każdego} kolorowania bez monochromatycznej $K_{n+m}$ (a nie tylko dla krytycznych), to zastosowanie go do podkolorowania o dużym minimalnym stopniu klikowym, otrzymanego przez obieranie, dawałoby $L(n+m)\le L(n)+(\log_2C+o(1))m$. Dziennik projektu szkicuje to \cite[Stwierdzenie 286B]{log}; nie zweryfikowaliśmy niezależnie kroku kasowania i nie twierdzimy tego tutaj. Gdyby było prawdą, oznaczałoby to, że dowód dziedziczenia przez usuwanie po wierzchołkach musi korzystać z maksymalności kolorowań krytycznych.
+\end{remark}
+
+\appendix
+\section{Weryfikacja pozostałych własności}\label{app:verify}
+
+Wszystkie poniższe stwierdzenia dotyczą modelu z Twierdzenia~\ref{thm:model}; $m=\min(s,t)$. Dokładne sprawdzenia całkowitoliczbowe dla $s,t\le124$ znajdują się w \texttt{checks/model163.py} (wynik \texttt{checks/model163\_124.txt}): (A2)--(A6), (U) i DC zachodzą dla wszystkich $s,t\le124$, a przekątna pokrywa się z prostszym modelem $H=h(m)+G$.
+
+\emph{(A3).} Potrzebujemy $\Delta H\le\log_2\frac{s+t-1}t$ przy $t\mapsto t+1$. Gdy ogranicznik działa, $\Delta\bar h=0$, a część $G$ jest obsługiwana jak w prostszym modelu: $\Delta G\le c/(t\ln2)$ ze zmianą $c\le\max(1,\sqrt t-2)$ składników, wobec $\log_2(1+\frac{s-1}t)\ge\frac{s-1}{(t+s-1)\ln2}$. W przeciwnym razie $\Delta\bar h\le0{,}9\,\Delta\frac{2st}{s+t}=\frac{1{,}8s^2}{(s+t)(s+t+1)}$; przy $x=t/s$ wystarcza, że $f(x)=\frac{1{,}8}{1+x}+\frac{(1+x)\log_2e}{\sqrt{xs}}\le\log_2e(1-\frac1s)$ na $1\le x\le\frac{2s-3}3$, co z wypukłości $f$ zachodzi na obu końcach dla $s\ge36$; dla $4\le s\le35$ nierówność sprawdzono na wszystkich $8668$ komórkach (mpmath, minimalny margines $0{,}0108$). Gdy rośnie mniejsza współrzędna ($t<s$), $\Delta\bar h\le0{,}9\min(\Delta\frac{2st}{s+t},2)$ i $\Delta G=g(s/(t+1)^2)$, a $\log_2\frac{s+t-1}t\ge1{,}8+g$ dla $t\ge5$ (przy $g(x)\le\log_2x$); dla $t=3,4$ przyrost $\bar h$ wynosi co najwyżej $0{,}8$.
+
+\emph{(A4$'$).} Połóżmy $\sigma=\rho(s-1,t)+\rho(s,t-1)-\rho(s,t)$; jeśli $\sigma\ge1$, to $r(s,t)\le r(s-1,t)+r(s,t-1)-1$. Dla $m\ge4$ obniżenie mniejszej współrzędnej obniża $a$ o co najmniej $\frac12$ w $[3,\infty)$, więc $H$ spada o co najmniej $0{,}2$ i $\sigma\ge(1-2^{-0{,}2})\rho(4,5)>1$. Dla $m=3$ model pokrywa się z $H(3,t)=G(3,t)$, a $\sigma\ge t\frac{\ln(t/3)}{1+\ln(t/3)}>1$ dla $t\ge5$, $\sigma\ge2{,}2$ przy $t=4$; przy $(3,3)$ i dla $m\le2$ jedna z wartości sąsiednich jest nieparzysta.
+
+\emph{(A5).} $B(k,k)/B(k,k-2)=4+\frac2{k-2}$ i $a(k-2,k)=\min(k-1-\frac1{k-1},2k-7)$, więc $\bar h(k)-\bar h(a(k-2,k))\ge0{,}4$ dla $k\ge4$ oraz $2^{-0{,}4}(1+\frac1{2k-4})\le1$. Przy $k=3$, $r(3,3)=6=4r(3,1)+2$.
+
+\emph{(A6).} $\bar h(k)\in[0{,}4(k-3),0{,}9k]$ i $G(k,k)\le(\sqrt k+1)\log_2(1+\ln k)$, więc $\log_2r(k,k)\in[1{,}1k-O(\sqrt k\log\log k),1{,}6k+1]$. Nierecenzowane wzmocnienia ograniczenia górnego do $3{,}79199$ \cite{Grinsztajn26} i $3{,}69507$ \cite{LuWang26} są również spełnione: przekątna modelu wynosi co najwyżej $2^{1{,}6k+1}$, czyli mniej niż $3{,}69507^k$ dla $k\ge6$, a jej wartości przy $k=1,\dots,5$ to $1,2,6,12,27$. To samo dotyczy wartości poniżej $3{,}5$ ogłaszanych od października 2026 r. jako repozytoria kodu, z których najmniejsza to $3{,}4827$ \cite{Canli26}: $2^{1{,}6k+1}\le3{,}4827^k$ dla $k\ge5$.
+
+\emph{(A7).} Dla ustalonego $s$ i dużego $t$ ogranicznik działa, $H=\bar h(2s-3)+G(s,t)$ i $2^{-G}=\prod_{j=3}^s(1+\ln\frac t{w_j})^{-1}$; więc $\rho=\frac{2^{-\bar h(2s-3)}}{(s-1)!}\frac{t^{s-1}}{(\ln t)^{s-2}}(1+o(1))$ ze stałą co najwyżej $\frac12$, między oboma ograniczeniami. Ponieważ $\rho=\Theta_s\bigl(t^{s-1}/(\ln t)^{s-2}\bigr)$, model spełnia też ostry wykładnik logarytmiczny z \cite{LZ26,OAIr5,OAIsharp}. Dla $s=3$, $\rho=\binom{t+1}2/(1+\ln\frac t3)\ge t^2/(2\ln t)$.
+
+\emph{(A8).} $a(s,k)\ge s$, więc $H\ge\bar h(s)\ge0{,}4(s-3)$, co bije $e^{-\delta s}$ dla $\delta<0{,}4\ln2=0{,}277$ i $s\ge s_0(\delta)$; dla $s<s_0$ składniki $g$ dają czynnik $(\ln k)^{-(s-2)}\to0$.
+
+\emph{(A9).} $H(s,Cs)\le\bar h(\frac{2C}{1+C}s)+o(s)$ i $\sup\bar h(x)/x\to0{,}8$, więc $\frac1s\log_2r(s,Cs)\ge(1+C)h_2(\frac1{1+C})-\frac{1{,}6C}{1+C}-o(1)$, gdzie $h_2$ jest entropią binarną. Margines nad wykładnikiem pierwszego momentu wynosi co najmniej $0{,}7$ dla każdego $C\ge1$, z minimum przy $C=1$ (numerycznie: $0{,}977$ przy $C=1$, $1{,}24$ przy $C=2$, $3{,}11$ przy $C=30$, $s=4000$).
+
+\section*{Podziękowania i wykorzystanie narzędzi obliczeniowych}
+\emph{Wykorzystanie narzędzi AI.} Autor korzystał z Claude (Anthropic) i DeepSeek jako asystentów: w analizie eksploracyjnej, obliczeniach symbolicznych i numerycznych, przygotowaniu i sprawdzaniu dowodów oraz redakcji manuskryptu. Systemy te nie są autorami. Autor ponosi pełną odpowiedzialność za treść pracy. Przekład polski przygotowano z pomocą Claude (Anthropic) i DeepSeek na podstawie wersji angielskiej.
+
+Sprawdzenia modelu to \texttt{checks/model163.py} i \texttt{checks/cross\_scale\_check.py}.
+
+\begin{thebibliography}{99}
+\bibitem{BEFS} S.~A.~Burr, P.~Erd\H{o}s, R.~J.~Faudree i R.~H.~Schelp, On the difference between consecutive Ramsey numbers, \emph{Utilitas Math.} \textbf{35} (1989), 115--118.
+\bibitem{Bradac} D.~Brada\v{c}, Off-diagonal Ramsey numbers, arXiv:2605.28793v3 (2026).
+\bibitem{Canli26} A.~Canli, $R(k,k)\le(3.4827+o(1))^k$, unconditionally, and off-diagonal bounds for $R(k,\gamma k)$, repozytorium GitHub (listopad 2026), \url{https://github.com/arhancanli/quantavane-diagonal-ramsey}.
+\bibitem{CGMS} M.~Campos, S.~Griffiths, R.~Morris i J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, \emph{Ann. of Math. (2)} \textbf{203} (2026), 869--932.
+\bibitem{EP77} Erd\H{o}s Problems, Problem \#77, \url{https://www.erdosproblems.com/77}.
+\bibitem{Erd47} P.~Erd\H{o}s, Some remarks on the theory of graphs, \emph{Bull. Amer. Math. Soc.} \textbf{53} (1947), 292--294.
+\bibitem{FR20} Z.~F\"uredi i I.~Z.~Ruzsa, Nearly subadditive sequences, \emph{Acta Math. Hungar.} \textbf{161} (2020), 401--411.
+\bibitem{GNNW} P.~Gupta, N.~Ndiaye, S.~Norin i L.~Wei, Optimizing the CGMS upper bound on Ramsey numbers, arXiv:2407.19026.
+\bibitem{Grinsztajn26} M.~Grinsztajn, Proof note and verifier for a diagonal Ramsey upper bound below 3.792, GitHub repository (2026), \url{https://github.com/maaxgrin/ramsey-3792-bound}.
+\bibitem{HHKP} Z.~Hefty, P.~Horn, D.~King i F.~Pfender, Improving $R(3,k)$ in just two bites, arXiv:2510.19718 (2025).
+\bibitem{LN} Q.~Lin i L.~Niu, Sharper Ramsey lower bounds from refined Gaussian estimates, arXiv:2605.25843 (2026).
+\bibitem{HMS} Z.~Hunter, A.~Milojevi\'c i B.~Sudakov, Gaussian random graphs and Ramsey numbers, arXiv:2512.17718 (2025).
+\bibitem{LRZ} Y.~Li, C.~C.~Rousseau i W.~Zang, Asymptotic upper bounds for Ramsey functions, \emph{Graphs Combin.} \textbf{17} (2001), 123--128.
+\bibitem{LRX} M.~Liang, S.~Radziszowski i X.~Xu, On a diagonal conjecture for classical Ramsey numbers, \emph{Discrete Appl. Math.} \textbf{267} (2019), 195--200.
+\bibitem{LZ26} Q.~Lin i Q.~Zhang, The logarithmic exponent of the Ramsey number $r(4,t)$, arXiv:2610.17891 (2026).
+\bibitem{LuWang26} Z.~Lu i S.~Wang, Retained-set descent for diagonal Ramsey numbers, arXiv:2609.14525 (2026).
+\bibitem{log} The Erd\H{o}s \#77 research log (project repository), Rounds 156, 163, 338--342; available from the authors.
+\bibitem{MSX} J.~Ma, W.~Shen i S.~Xie, An exponential improvement for Ramsey lower bounds, arXiv:2507.12926 (2025).
+\bibitem{Morris} R.~Morris, Some recent results in Ramsey theory, arXiv:2601.05221 (2026).
+\bibitem{OAIr5} OpenAI, The sharp logarithmic exponent of $r(5,t)$, preprint OpenAI Math Release (24 września 2026), \url{https://github.com/openai/math/blob/main/preprints/The-Sharp-Logarithmic-Exponent-of-r-5-t-September-24-2026/paper.pdf}.
+\bibitem{OAIsharp} OpenAI, Sharp logarithmic exponents for fixed off-diagonal Ramsey numbers, preprint OpenAI Math Release (24 września 2026), \url{https://github.com/openai/math/blob/main/preprints/Sharp-Logarithmic-Exponents-for-Fixed-Off-Diagonal-Ramsey-Numbers-September-24-2026/paper.pdf}.
+\bibitem{OpenAI1014} On the ratio of $R(k,\ell)$ and $R(k,\ell+1)$, note attributed to an internal model at OpenAI (2026).
+\bibitem{paperA} [Companion paper] Fekete's lemma on narrow, off-centre and averaged windows, and the ratio of consecutive diagonal Ramsey numbers.
+\bibitem{paperC} [Companion paper] Conlon's threshold recursion for Ramsey multiplicity: explicit scale, the exact one-sided exponent, and a closed form for Conlon's constant.
+\bibitem{DS1} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.} Dynamic Survey DS1, revision \#18 (2026).
+\bibitem{Walker} K.~Walker, Dichromatic graphs and Ramsey numbers, \emph{J. Combin. Theory} \textbf{5} (1968), 238--243.
+\end{thebibliography}
+
+\end{document}

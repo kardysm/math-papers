@@ -1,0 +1,8 @@
+Theorem 163 model, exact integers, arguments <= 80
+  X1 Abbott product                  instances  128164  violations      4  first: (1, 2, 2, 2)
+  X2 disjoint union                  instances  121680  violations      1  first: (3, 3, 3)
+  X2 Xu-Xie                          instances  121680  violations     17  first: (3, 2, 3)
+  X3 BEFS increment                  instances    6084  violations     14  first: (3, 4)
+  X4 r(2k-1,l) >= 4r(k,l-1)-3        instances    2964  violations     16  first: (2, 5)
+  X5 R(3,.) constructions            instances      44  violations      5  first: ('4k+1', 1)
+  X6 r(k+1,k+1) <= 50 r(k,k)         instances      79  violations      0

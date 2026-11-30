@@ -1,0 +1,32 @@
+Theorem 163 model, exact integers for 1 <= s,t <= 124
+  (A2) r(1,t)=1, r(2,t)=t: True
+  (A3) monotone: True
+  (A4) Erdos-Szekeres: True
+  (A4') parity: holds
+  (A5) Walker r(k,k) <= 4 r(k,k-2) + 2: True
+  (A6) 2^(k/2) < r(k,k) fails at none (k>=3); r(k,k) <= 3.7992^k fails at none
+  diagonal identical to Theorem 156's model: True
+  (U) r(u-e,u+e) <= r(u,u): holds
+  DC r(m+1,m-1) <= r(m,m): True
+  (P7) antidiagonal log-concavity r(s-1,t+1) r(s+1,t-1) <= r(s,t)^2: fails at 816 cells, e.g. [(3, 17), (4, 23), (4, 24), (4, 25), (4, 26), (4, 27)]
+      of which with min(s,t) >= 6: 728 [(6, 17), (6, 18), (6, 19), (6, 45), (6, 46), (6, 47)]
+Proof windows (mpmath, 40 digits; the analytic arguments of log/36 §163.3 cover everything outside them)
+  (A3) sufficient inequality 1.8 s^2/((s+t)(s+t+1)) + c/(t ln2) <= log2(1+(s-1)/t), 4<=s<=35, s<=t<(2s^2-3s)/3: 8668 cells, min margin 0.010777 (holds)
+  (U) analytic bound holds for u >= 63; exact integer check above covers u <= 62: complete
+Asymptotic rows (double precision)
+  (A7) s=3 t=1e+04: log2 r - log2[t^(s-1)/((s-1)!(ln t)^(s-2))] = +0.016
+  (A7) s=3 t=1e+08: log2 r - log2[t^(s-1)/((s-1)!(ln t)^(s-2))] = +0.008
+  (A7) s=4 t=1e+04: log2 r - log2[t^(s-1)/((s-1)!(ln t)^(s-2))] = -0.476
+  (A7) s=4 t=1e+08: log2 r - log2[t^(s-1)/((s-1)!(ln t)^(s-2))] = -0.646
+  (A7) s=6 t=1e+04: log2 r - log2[t^(s-1)/((s-1)!(ln t)^(s-2))] = -1.202
+  (A7) s=6 t=1e+08: log2 r - log2[t^(s-1)/((s-1)!(ln t)^(s-2))] = -1.843
+  (A7) s=10 t=1e+04: log2 r - log2[t^(s-1)/((s-1)!(ln t)^(s-2))] = -2.869
+  (A7) s=10 t=1e+08: log2 r - log2[t^(s-1)/((s-1)!(ln t)^(s-2))] = -4.917
+  (A9) C=1: log2 r(s,Cs)/s = 1.4770, first moment 0.5000, margin 0.9770 (s=4000)
+  (A9) C=2: log2 r(s,Cs)/s = 1.9350, first moment 0.6942, margin 1.2408 (s=4000)
+  (A9) C=3: log2 r(s,Cs)/s = 2.2685, first moment 0.8271, margin 1.4414 (s=4000)
+  (A9) C=5: log2 r(s,Cs)/s = 2.7628, first moment 1.0141, margin 1.7487 (s=4000)
+  (A9) C=10: log2 r(s,Cs)/s = 3.5412, first moment 1.2999, margin 2.2413 (s=4000)
+  (A9) C=30: log2 r(s,Cs)/s = 4.9255, first moment 1.8165, margin 3.1089 (s=4000)
+  (U) large u, pre-ceiling: u=1000: min over e of log2 r(u,u) - log2 r(u-e,u+e) = +0.021;  u=4000: min over e of log2 r(u,u) - log2 r(u-e,u+e) = +0.011;  u=16000: min over e of log2 r(u,u) - log2 r(u-e,u+e) = +0.005
+  lambda(k) (diagonal, double): k=1024: 1.1605, k=4096: 1.4795, k=16384: 1.1897, k=65536: 1.4948

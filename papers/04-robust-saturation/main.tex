@@ -1,0 +1,188 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{question}{Question}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\sat}{\mathrm{sat}}
+
+\title[Robust Ramsey saturation]{Robust Ramsey saturation}
+\author{Micha\l{} Kardy\'s}
+\date{Draft of 26 October 2026. This version: 30 October 2026.}
+
+\begin{document}
+
+\begin{abstract}
+A red/blue colouring of $K_n$ without monochromatic $K_k$ is \emph{saturated} if every extension by one vertex creates a monochromatic $K_k$. Damásdi, Keszegh, Malec, Tompkins, Wang and Zamora proved that the least order of a saturated colouring is exactly $(k-1)^2$, far below the Ramsey number. We ask how much of this survives perturbation. A colouring is \emph{$t$-robust} if every $K_k$-free colouring obtained from it by recolouring at most $t$ pairs is still saturated; let $\sat_t(k)$ be the least order of a $t$-robust colouring. Then $\sat_0(k)=(k-1)^2$ and $\sat_\infty(k)=R(k,k)-1$. We show that saturated colourings of order $(k-1)^2$ are grids, which reduces $\sat_1(k)>(k-1)^2$ to a finite check, verified by exact SAT computation for $k\le6$. We also determine $\sat_1(3)=5$ and $\sat_1(4)=12$, and give circulant upper bounds for $k=5$ and $t\le6$. Robustness cannot be built from disjoint saturated pieces. The main question is whether $t$-robustness for $t$ polynomial in $k$ already forces exponential order.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Colourings are red/blue colourings of the pairs of a finite set $V$; a colouring is \emph{$K_k$-free} if it has no monochromatic $K_k$. The Ramsey number $R(k)=R(k,k)$ is the least $n$ with no $K_k$-free colouring of $K_n$.
+
+Saturation problems ask for the smallest structure that is maximal with respect to a forbidden configuration (Erd\H{o}s, Hajnal and Moon). Damásdi, Keszegh, Malec, Tompkins, Wang and Zamora \cite{DKMTWZ} studied the Ramsey version: a $K_k$-free colouring $\chi$ of $K_n$ is \emph{saturated} if every colouring of $K_{n+1}$ that restricts to $\chi$ contains a monochromatic $K_k$. They proved \cite[Theorem 1]{DKMTWZ} that the least order of a saturated colouring (for two colours and cliques of sizes $k$ and $l$) is exactly $(k-1)(l-1)$. The extremal example is the \emph{grid}: $V=[k-1]\times[k-1]$, rows blue cliques, columns red cliques. So saturation, unlike criticality, carries no information about the size of the Ramsey number. Multicolour versions were studied by Tran \cite{Tran} and by Attwa, Mattheus, Szabó and Verstraëte \cite{AMSV}. A different maximality notion, where adding or removing any single edge creates a forbidden clique (\emph{doubly saturated} Ramsey graphs), was studied by Przybocki, Mackey, Heule and Subercaseaux \cite{PMHS}, answering a question of Grinstead and Roberts.
+
+We introduce a robust version, which interpolates between saturation and criticality.
+
+\begin{definition}
+For a colouring $\chi$ of $K_V$ and a set $F$ of pairs, $\chi\oplus F$ is $\chi$ with the colours of the pairs in $F$ switched. A $K_k$-free colouring $\chi$ of $K_V$ is \emph{$t$-robust} if for every $F$ with $|F|\le t$ such that $\chi\oplus F$ is $K_k$-free, $\chi\oplus F$ is saturated. Equivalently: no $K_k$-free colouring of $K_{V\cup\{x\}}$ agrees with $\chi$ on all but at most $t$ pairs of $V$. The \emph{robustness} $d(\chi)$ is the largest such $t$ ($\infty$ if no $K_k$-free colouring on $|V|+1$ vertices exists). Let $\sat_t(k)$ be the least $|V|$ of a $t$-robust $K_k$-free colouring.
+\end{definition}
+
+\begin{proposition}\label{prop:basic}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $t$-robust implies $(t-1)$-robust, so $\sat_t(k)$ is non-decreasing in $t$.
+\item If $t\ge\binom{|V|}2$, then $\chi$ is $t$-robust iff $|V|=R(k)-1$. Hence $\sat_t(k)=R(k)-1$ for large $t$, and the critical colourings are exactly those with $d=\infty$.
+\item $\sat_0(k)=(k-1)^2$ \cite[Theorem 1]{DKMTWZ}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) is immediate. (b) If $t\ge\binom{|V|}2$, every colouring of $K_V$ is within distance $t$, so $t$-robustness says that no $K_k$-free colouring of $K_{|V|+1}$ exists, i.e.\ $|V|+1\ge R(k)$; and $|V|\le R(k)-1$ since $\chi$ is $K_k$-free. (c) $0$-robust is saturated.
+\end{proof}
+
+So $\sat_t(k)$ increases from $(k-1)^2$ at $t=0$ to $R(k)-1\ge2^{k/2}$ for large $t$.
+
+\begin{question}\label{q:main}
+How does $\sat_t(k)$ grow with $t$? In particular, is $\sat_t(k)$ exponential in $k$ for some $t=k^{O(1)}$? For which $t=t(k)$ does $\sat_t(k)$ exceed $(k-1)^2$ by more than a constant factor?
+\end{question}
+
+\section{Structure}
+
+\begin{proposition}[saturated colourings are induced-maximal]\label{prop:maximal}
+If $S$ is a saturated $K_k$-free colouring and $S$ is an induced subcolouring of a $K_k$-free colouring $\Phi$ of $K_V$, then $V=V(S)$.
+\end{proposition}
+
+\begin{proof}
+For $x\in V\setminus V(S)$, $\Phi$ restricted to $V(S)\cup\{x\}$ is a $K_k$-free one-vertex extension of $S$.
+\end{proof}
+
+\begin{corollary}
+No $K_k$-free colouring contains two disjoint induced saturated subcolourings. In particular the construction ``$r$ disjoint copies of a saturated colouring, joined suitably'', which would force an adversary to spend one recolouring per copy, does not exist: robust colourings cannot be assembled from local saturated pieces.
+\end{corollary}
+
+For the extremal colouring of \cite{DKMTWZ} (red pairs forming $k-1$ disjoint red $K_{k-1}$, all other pairs blue) this is visible directly: an outside vertex must be blue to some vertex of each red clique (else it extends that clique to a red $K_k$), and these vertices form a blue $K_{k-1}$, which the vertex extends to a blue $K_k$.
+
+\begin{lemma}[minimum saturated colourings are grids]\label{lem:grid}
+Let $m=k-1\ge1$ and let $\chi$ be a saturated $K_k$-free colouring on $m^2$ vertices. Then $V$ is partitioned into $m$ blue $K_m$ (rows) and into $m$ red $K_m$ (columns), and each row meets each column in exactly one vertex.
+\end{lemma}
+
+\begin{proof}
+Extract maximum blue cliques greedily: $C_1$ a maximum blue clique of $V$, $C_2$ a maximum blue clique of $V\setminus C_1$, and so on. Their sizes are non-increasing and at most $m$. Let $i$ be the number of $C_j$ of size $m$. Suppose $i<m$. Add a vertex $x$, red to $C_1\cup\dots\cup C_i$ and blue to all other vertices. A blue $K_k$ through $x$ would need a blue $K_m$ in $V\setminus(C_1\cup\dots\cup C_i)$, whose blue clique number is $|C_{i+1}|<m$. A red $K_k$ through $x$ would need a red $K_m$ inside $C_1\cup\dots\cup C_i$; but a red clique meets each blue clique $C_j$ in at most one vertex, so it has at most $i<m$ vertices. So the extension is $K_k$-free, contradicting saturation. Hence $i\ge m$, and the $m$ disjoint blue $m$-cliques $C_1,\dots,C_m$ partition the $m^2$ vertices. By symmetry $V$ is also partitioned by $m$ red $m$-cliques. A red and a blue clique share at most one vertex, and $m$ rows and $m$ columns cover $m^2$ vertices, so each row meets each column exactly once.
+\end{proof}
+
+The same argument with $|V|<m^2$ shows $i<m$ automatically, which is the lower bound $\sat_0(k)\ge(k-1)^2$ of \cite{DKMTWZ}. In a grid, the pairs inside rows are blue and the pairs inside columns are red; only the pairs in different rows and different columns are free.
+
+\begin{proposition}[flips inside rows and columns]\label{prop:rowflip}
+Let $\chi$ be a $K_k$-free grid colouring and $uv$ a pair inside row $1$. If $\chi\oplus\{uv\}$ is $K_k$-free, it is not saturated. The same holds for column pairs. Hence a $1$-robust grid colouring must satisfy:
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=3em]
+\setcounter{enumi}{17}
+\item every recolouring of a row pair (blue to red) creates a red $K_k$;
+\setcounter{enumi}{2}
+\item every recolouring of a column pair (red to blue) creates a blue $K_k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Add $x$ red to rows $2,\dots,m$ and blue to row $1$. A red $K_m$ inside rows $2,\dots,m$ uses at most one vertex per row (rows are blue cliques), so it has at most $m-1$ vertices; and row $1$ minus the pair $uv$ has blue clique number $m-1$. So the extension of $\chi\oplus\{uv\}$ is $K_k$-free.
+\end{proof}
+
+Conditions (R) and (C) alone are not contradictory: at $k=3$ the grid whose free pairs form red and blue paths $P_4$ satisfies both, but it is not saturated. So a proof of Conjecture~\ref{conj:grid} below must use saturation itself.
+
+\section{Computations}
+
+All computations are exact SAT computations with a counterexample-guided loop (CEGAR): a master SAT instance proposes a $K_k$-free colouring $\chi$; a checker instance searches for at most $t$ recolourings and colours to a new vertex giving a $K_k$-free colouring on one more vertex; each counterexample is added to the master as the constraint "under these recolourings and these new-vertex colours, $\chi$ contains a monochromatic $K_k$". The loop ends with a $t$-robust colouring or with an unsatisfiable master (\texttt{NONE}). Scripts and outputs are in \texttt{checks/}.
+
+\begin{theorem}\label{thm:comp}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item No grid colouring on $(k-1)^2$ vertices is $1$-robust, for $k=3,4,5,6$. Hence, by Lemma~\ref{lem:grid}, $\sat_1(k)\ge(k-1)^2+1$ for $k\le6$.
+\item $\sat_1(3)=5=R(3,3)-1$.
+\item $\sat_1(4)=12$. The colouring of $K_{12}$ in Table~\ref{tab:k12} is $1$-robust and not $2$-robust. A $K_4$-free circulant on $\mathbb Z_{13}$ (red distances $\{1,2,4\}$ and their negatives) has robustness exactly $2$, so $\sat_2(4)\le13$.
+\item For $k=5$, the least orders of $t$-robust $K_5$-free \emph{circulant} colourings are $22,26,28,28,28,29$ for $t=1,\dots,6$ (searched up to order $31$). The circulant on $\mathbb Z_{28}$ with red distances $\{1,2,4,5,7,8,9\}$ has robustness exactly $5$. Hence $\sat_1(5)\le22$, $\sat_2(5)\le26$, $\sat_t(5)\le28$ for $t\le5$, and $\sat_6(5)\le29$, against $(k-1)^2=16$ and $R(5,5)-1\ge42$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Details]
+(a) Grid CEGAR over the free pairs: \texttt{NONE} after $5$, $21$, $167$ and $498$ iterations for $k=3,4,5,6$ (the last in about one hour). For $k=4$ an unrestricted CEGAR over all colourings of $K_9$ also returns \texttt{NONE}, a known-answer check of Lemma~\ref{lem:grid}; with $t=0$ the grid search finds saturated grids. (b) The only $K_3$-free colouring of $K_5$ is the pentagon colouring, which is critical ($R(3,3)=6$), hence $\infty$-robust; and by (a) no $1$-robust colouring has $4$ vertices, while no colouring on fewer than $4$ vertices is saturated. (c) \emph{Lower bound.} A $1$-robust colouring is saturated, so it has at least $9$ vertices, and by (a) not exactly $9$. For $n=10,11$ we break symmetry. Without loss of generality (colour swap and relabelling) vertex $0$ attains the largest monochromatic degree $\Delta$, in red, with red neighbours $1,\dots,\Delta$. Then all monochromatic degrees are at most $\Delta$, and $\lceil(n-1)/2\rceil\le\Delta\le R(3,4)-1=8$, since a red neighbourhood contains no red $K_3$ and no blue $K_4$. For $n=10$ each of the four cases ends with \texttt{NONE} after $72$ to $406$ iterations (\texttt{checks/robust\_cegar\_sb.py}); the same search reproduces the known answers at $9$ vertices ($t=1$: \texttt{NONE}; $t=0$: saturated grids found). For $n=11$ we split further. Permutations of the red neighbourhood $N_r=\{1,\dots,\Delta\}$ and of the blue neighbourhood $N_b=\{\Delta+1,\dots,n-1\}$ preserve this normal form. So we may fix the red graph on $N_r$, which is triangle-free with independence number at most $3$, to one representative of its isomorphism class, and likewise the blue graph on $N_b$. There are $1,1,2,3,6,9,15,9,3$ such classes on $0,\dots,8$ vertices, the known numbers of $(3,4)$-Ramsey graphs. All $81+90+27+6$ cases for $\Delta=5,6,7,8$ end with \texttt{NONE} (\texttt{checks/robust\_cegar\_split.py}). As known-answer checks, the split search reproduces every result of the unsplit search at $n=9,10$, and at $n=11$ for $\Delta\in\{5,8\}$. \emph{Upper bound.} The split search at $n=12$, $\Delta=8$ finds the colouring of Table~\ref{tab:k12}. We checked it independently in two ways (\texttt{checks/verify\_sat1\_k4\_n12.py}). By brute force, it is $K_4$-free, and every $K_4$-free colouring obtained from it by recolouring at most one pair (there are $28$ besides itself) is saturated: each of the $2^{12}$ ways to join a new vertex creates a monochromatic $K_4$. Recolouring the two pairs $01$, $03$ gives a $K_4$-free colouring that is not saturated, so the robustness is exactly $1$. With Glucose and the encoding of \texttt{verify\_robustness.py}, no $K_4$-free extension exists within distance $1$. The colouring is not a circulant: its red degrees are $5,6,8$, and its red graph has an automorphism group of order $16$. The exhaustive circulant search (CaDiCaL) finds the $1$-robust circulants of order $13$; the robustness $d=2$ was computed independently with a second solver (Glucose) and an independent encoding. (d) Exhaustive over circulant colourings of each order; robustness values recomputed independently (\texttt{checks/verify\_robustness.py}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cl@{\qquad}cl}
+\toprule
+vertex & red neighbours & vertex & red neighbours\\
+\midrule
+$0$ & $1,2,3,4,5,6,7,8$ & $6$ & $0,1,3,10,11$\\
+$1$ & $0,4,6,10,11$ & $7$ & $0,2,3,4,9,11$\\
+$2$ & $0,5,7,10,11$ & $8$ & $0,3,4,5,9,11$\\
+$3$ & $0,6,7,8,9,11$ & $9$ & $3,4,7,8,10$\\
+$4$ & $0,1,7,8,9,11$ & $10$ & $1,2,5,6,9$\\
+$5$ & $0,2,8,10,11$ & $11$ & $1,2,3,4,5,6,7,8$\\
+\bottomrule
+\end{tabular}
+\caption{A $1$-robust $K_4$-free colouring of $K_{12}$ ($35$ red pairs; all other pairs blue). It shows $\sat_1(4)\le12$.}\label{tab:k12}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $K_5$-free circulants & $4$-robust & $5$-robust & $6$-robust\\
+\midrule
+28 & 330 & 12 & 12 & 0\\
+29 & 394 & 16 & 2 & 2\\
+30 & 200 & 20 & 0 & 0\\
+31 & 370 & 130 & 40 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Robust $K_5$-free circulant colourings of $\mathbb Z_n$ (exact SAT). Among circulants, robustness is not monotone in $n$.}
+\end{table}
+
+\begin{conjecture}\label{conj:grid}
+$\sat_1(k)>(k-1)^2$ for every $k\ge3$: no minimum saturated colouring is $1$-robust.
+\end{conjecture}
+
+A quantitative form: call a row pair \emph{blocked} if recolouring it creates a red $K_k$, and similarly for column pairs. By Proposition~\ref{prop:rowflip}, a $1$-robust grid needs all $2m\binom m2$ row and column pairs blocked.
+
+\begin{conjecture}\label{conj:blocked}
+In every saturated $K_{m+1}$-free grid colouring, the number of blocked row pairs plus blocked column pairs is at most $m\binom m2$.
+\end{conjecture}
+
+Conjecture~\ref{conj:blocked} implies Conjecture~\ref{conj:grid}. For $m=3$ it holds with equality (exact census of all $2^{18}$ colourings of the free pairs of the $3\times3$ grid: the $26$ saturated grids have $6$ or $9$ blocked pairs, while non-saturated $K_4$-free grids reach $18$); for $m=2$ the two saturated grids have $2$.
+
+\section{Remarks}
+
+\begin{remark}[a heuristic lower bound]
+Take a uniformly random partition $(A,B)$ of $V$ and recolour one pair in each red $K_{k-1}$ inside $A$ and each blue $K_{k-1}$ inside $B$. Such recolourings cannot create a monochromatic $K_k$ through a new vertex joined red to $A$ and blue to $B$, though they may create one among the old vertices. If they could be chosen safely, $t$-robustness would force at least $t\,2^{k-2}$ monochromatic $K_{k-1}$, hence $|V|\gtrsim\frac{2(k-1)}e\,t^{1/(k-1)}$. For $t=k^{O(1)}$ this only gives order $\Omega(k)$; an exponential lower bound for Question~\ref{q:main} needs different ideas.
+\end{remark}
+
+\begin{remark}[origin]
+Robust saturation arose in an attempt to relate inheritance properties of critical colourings to a hereditary class: if $t$-robust colourings were forced to be near-critical in size, robustness might serve as an inductive substitute for criticality. This fails as a route to Erd\H{o}s problem \#77, because the only colourings at which such inequalities are consumed are critical ones ($d=\infty$), and because $t$-robustness is not inherited by induced subcolourings (Proposition~\ref{prop:maximal}). The extremal question remains of independent interest.
+\end{remark}
+
+\section*{Acknowledgements and use of computational tools}
+\emph{Use of AI tools.} The author used Claude (Anthropic) and DeepSeek as assistants in this work: for exploratory analysis, symbolic and numerical computation, the drafting and checking of proofs, and the preparation of the manuscript. These systems are not authors. The author takes full responsibility for the content of this paper.
+
+The SAT computations used PySAT with CaDiCaL and Glucose; the scripts and their outputs are in \texttt{checks/}.
+
+\begin{thebibliography}{99}
+\bibitem{AMSV} Y.~Attwa, S.~Mattheus, T.~Szabó and J.~Verstraëte, Improved bounds for the minimum degree of minimal multicolor Ramsey graphs, arXiv:2510.09068 (2025).
+\bibitem{DKMTWZ} G.~Damásdi, B.~Keszegh, D.~Malec, C.~Tompkins, Z.~Wang and O.~Zamora, Saturation problems in the Ramsey theory of graphs, posets and point sets, \emph{European J. Combin.} \textbf{95} (2021), 103321; arXiv:2004.06097.
+\bibitem{PMHS} B.~Przybocki, J.~Mackey, M.~J.~H.~Heule and B.~Subercaseaux, Doubly saturated Ramsey graphs: a case study in computer-assisted mathematical discovery, arXiv:2604.21187 (2026).
+\bibitem{Tran} T.~Tran, Two problems in graph Ramsey theory, arXiv:2008.07367 (2020).
+\end{thebibliography}
+
+\end{document}

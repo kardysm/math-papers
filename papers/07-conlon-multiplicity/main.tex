@@ -1,0 +1,277 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\LU}{\mathrm{LU}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Conlon's multiplicity recursion]{Conlon's threshold recursion for Ramsey multiplicity:\\ explicit scale, the exact one-sided exponent,\\ and a closed form for Conlon's constant}
+\author{Micha\l{} Kardy\'s}
+\date{Draft of 26 October 2026. This version: 30 October 2026.}
+
+\begin{document}
+
+\begin{abstract}
+Conlon proved that every red/blue colouring of $K_n$ contains at least $n^tC^{-(1+o(1))t^2}$ monochromatic copies of $K_t$, where $C\approx2.18$ is defined through the limit of solutions of an ordinary differential equation. The proof runs a threshold recursion on a lattice of pairs $(k,l)$. We make three remarks on this recursion.
+(1) With error terms replaced by an explicit shift, it holds for every $n$. The bound becomes non-trivial once $n\ge C^{(2+o(1))t}$, and no argument of this form says anything below about $4^t/\sqrt t$ vertices.
+(2) For the one-sided version (count red $K_k$ in a colouring without blue $K_l$), the optimal exponent over all threshold arrays is $K^2g(L/K)+O((K+L)\log(K+L))$, where $g$ is given by an explicit integral and satisfies $2^{-g'}+2^{-(2g-tg')}=1$.
+(3) Conlon's differential equation becomes linear when the roles of the variables are exchanged, so all its solutions are explicit. This gives $C=2^{u}/\sqrt{2^{u}-1}=2.1805874735\ldots$, where $u$ is the root of $u\int_u^\infty\frac{dv}{v^2(2^v-1)}=1$, and shows $C=2^{g(1)}$, the optimal one-sided diagonal exponent. So no choice of thresholds improves Conlon's constant within the method.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $k_t(n)$ be the minimum number of monochromatic $K_t$ in a red/blue colouring of $K_n$, and $c_t=\lim_nk_t(n)/\binom nt$. Erd\H{o}s observed that the Ramsey bound gives $c_t\ge4^{-(1+o(1))t^2}$. Conlon \cite{Conlon} improved this to
+\[
+c_t\ \ge\ C^{-(1+o(1))t^2},\qquad C\approx2.18,
+\]
+by a weighted version of the Erd\H{o}s--Szekeres argument \cite{ES35}: at each step the vertex set is split by a degree \emph{threshold} $\tau_{k,l}$, which depends on the current pair $(k,l)$ of clique sizes sought. The constant is given implicitly: $C=(L(1-L))^{-1/2}$, where $L=\lim_{\eps\to0}t_\eps(1)$ and $t_\eps$ solves
+\begin{equation}\label{eq:conlonode}
+t'(x)=\log t(x)\cdot\frac{t(x)\,(1-t(x))}{x-(1+x)\,t(x)},\qquad t(0)=\eps .
+\end{equation}
+Conlon remarks that his exact recursion for the best thresholds (his Theorem~4) ``appears to be very difficult to solve explicitly'', and analyses it through \eqref{eq:conlonode} instead. See also Conlon, Fox and Sudakov's survey \cite[\S2.6]{CFS}.
+
+We study the recursion itself. Section~\ref{sec:shift} gives a version valid for every $n$, with the error terms $O_{k,l}(n^{k-1})$ replaced by an explicit shift, and determines the scale at which it applies (Theorem~\ref{thm:shift}, Proposition~\ref{prop:scale}). Section~\ref{sec:onesided} determines the optimal exponent of the one-sided recursion exactly (Theorems~\ref{thm:lower} and \ref{thm:upper}). Section~\ref{sec:conlon} solves \eqref{eq:conlonode} explicitly and identifies $C$ with $2^{g(1)}$ (Theorem~\ref{thm:ode}).
+
+\emph{Notation.} An ordered red $K_k$ is a $k$-tuple of distinct vertices, pairwise joined in red. Logarithms $\log_2$ are base $2$ and $\ln$ is natural; $h(p)=-p\log_2p-(1-p)\log_2(1-p)$ is the binary entropy.
+
+\section{The recursion with an explicit shift}\label{sec:shift}
+
+Let $\tau_{k,l}\in(0,1)$ for $k,l\ge2$ (a \emph{threshold array}). Put $U_{k,l}=V_{k,l}=1$ and $c_{k,l}=0$ when $k=1$ or $l=1$, and for $k,l\ge2$, with $\tau=\tau_{k,l}$,
+\begin{align*}
+U_{k,l}&=\min\bigl(\tau^kU_{k,l-1},\ (1-\tau)^kU_{k-1,l}\bigr),\qquad V_{k,l}=\min\bigl(\tau^lV_{k,l-1},\ (1-\tau)^lV_{k-1,l}\bigr),\\
+c_{k,l}&=\max\Bigl(1+\frac{c_{k,l-1}}\tau,\ 1+\frac{c_{k-1,l}}{1-\tau}\Bigr).
+\end{align*}
+
+\begin{theorem}\label{thm:shift}
+For every threshold array, every $k,l\ge1$ and every $n$, every red/blue colouring of $K_n$ has at least $U_{k,l}\,(n-c_{k,l})_+^k$ ordered red $K_k$ or at least $V_{k,l}\,(n-c_{k,l})_+^l$ ordered blue $K_l$.
+\end{theorem}
+
+\begin{proof}
+Induct on $k+l$; if $\min(k,l)=1$ there is nothing to prove. Let $k,l\ge2$, $n>c=c_{k,l}$, $\tau=\tau_{k,l}$, and let $B$ be the set of vertices of blue degree at least $\tau(n-1)$. Suppose first $|B|\ge\tau n$. For $v\in B$ apply the induction hypothesis at $(k,l-1)$ to the blue neighbourhood $W_v$; since $c\ge1+c_{k,l-1}/\tau$, we have $|W_v|-c_{k,l-1}\ge\tau(n-1)-c_{k,l-1}\ge\tau(n-c)$. If some $W_v$ contains at least $U_{k,l-1}(\tau(n-c))^k\ge U_{k,l}(n-c)^k$ ordered red $K_k$, we are done. Otherwise every $W_v$ contains at least $V_{k,l-1}\tau^{l-1}(n-c)^{l-1}$ ordered blue $K_{l-1}$; prefixing $v$ gives ordered blue $K_l$, distinct for distinct $v$, so there are at least $\tau n\,V_{k,l-1}\tau^{l-1}(n-c)^{l-1}\ge V_{k,l}(n-c)^l$ of them. If $|B|<\tau n$, then more than $(1-\tau)n$ vertices have red degree greater than $(1-\tau)(n-1)$, and the same argument with the roles of the colours exchanged uses $(k-1,l)$.
+\end{proof}
+
+This is Conlon's Theorem~3 \cite{Conlon} (stated there with $\binom nk$ and error $O_{k,l}(n^{k-1})$, and with symmetric arrays $\tau_{l,k}=1-\tau_{k,l}$); counting ordered cliques makes the induction exact. As a sanity check we tested Theorem~\ref{thm:shift} on every colouring of $K_n$ for $n\le6$ and on $3000$ random colourings for each $n=7,8,9$, with $k,l\le4$ and three arrays: $1{,}157{,}382$ cases, no violation (\texttt{checks/shift\_check.py}).
+
+\begin{proposition}[the scale]\label{prop:scale}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every array, $c_{k,l}\ge\binom{k+l-2}{k-1}-1$. So the bound of Theorem~\ref{thm:shift} is vacuous for $n\le\binom{2t-2}{t-1}-1\approx4^t/(4\sqrt{\pi t})$.
+\item For $\tau\equiv\frac12$: $-\log_2U_{t,t}=-\log_2V_{t,t}=\frac{3t^2-3t-2}2$ and $c_{t,t}=2^{2t-3}-1$. Hence every colouring of $K_n$ has at least $2^{-(3t^2-3t-2)/2}(n-2^{2t-3}+1)_+^t/t!$ monochromatic $K_t$, for all $t\ge2$ and $n$.
+\item For every $\eta>0$ there is an array with $-\log_2\min(U_{t,t},V_{t,t})\le(\log_2C+\eta)t^2+O_\eta(t)$ and $\log_2c_{t,t}\le2(\log_2C+\eta)t+O_\eta(\log t)$, where $C$ is Conlon's constant. So
+\[
+\#\{\text{monochromatic }K_t\}\ \ge\ n^t\,C^{-(1+o(1))t^2}\qquad\text{for every }n\ge C^{(2+o(1))t}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\max(x/\tau,y/(1-\tau))\ge\tau\cdot\frac x\tau+(1-\tau)\frac y{1-\tau}=x+y$, so $c_{k,l}\ge1+c_{k,l-1}+c_{k-1,l}$, and induction gives the binomial bound.
+
+(b) With $\tau=\frac12$, $-\log_2U_{k,l}$ is the maximum over monotone lattice paths from $(k,l)$ to the boundary of $\sum k_i$, where $k_i$ is the first coordinate at the start of step $i$. The maximum takes all steps in the second coordinate first: from $(t,t)$ down to $(t,2)$ at cost $t$ each, then $(t,2)\to(1,2)$ at costs $t,t-1,\dots,2$. This gives $t(t-2)+\frac{t(t+1)}2-1=\frac{3t^2-3t-2}2$. Similarly $c_{k,l}=1+2\max(c_{k,l-1},c_{k-1,l})$ gives $c_{k,l}=2^{k+l-3}-1$.
+
+(c) Take Conlon's threshold array $T^\eps$ \cite[\S4]{Conlon}. His final estimate bounds every lattice path $P$ from the boundary to $(m,m)$: $\prod_is_i^{\max(a_i,b_i)}\ge C_\eps^{-m^2}e^{-o_\delta(m^2)}$ with $C_\eps\to C$. In other words, with $w_i=-\log_2s_i\ge0$, $\sigma^*(m):=\max_P\sum_i\max(a_i,b_i)w_i\le(\log_2C+\eta)m^2+O_\eta(m)$ for every $m$. The quantities $U,V$ are bounded below by these path minima, which gives the first claim. For the shift, unrolling the recursion gives $c_{k,l}\le(k+l)\max_P\prod_i1/s_i$. Along any path to $(t,t)$, $m_i=\max(a_i,b_i)$ is non-decreasing with increments at most $1$, and the partial sums $\Phi_j=\sum_{i\le j}m_iw_i$ satisfy $\Phi_j\le\sigma^*(m_j)$ (a partial path extends to a path to $(m_j,m_j)$ at non-negative cost). Abel summation gives
+\[
+\sum_iw_i=\frac{\Phi_n}{m_n}+\sum_i\Phi_i\Bigl(\frac1{m_i}-\frac1{m_{i+1}}\Bigr)\le\frac{\sigma^*(t)}t+\sum_{m<t}\frac{\sigma^*(m)}{m(m+1)}\le2(\log_2C+\eta)t+O_\eta(\log t).
+\]
+Finally, $n^t$ dominates the shift once $n\ge c_{t,t}^{1+o(1)}=C^{(2+o(1))t}$.
+\end{proof}
+
+\begin{remark}
+For Conlon's balanced thresholds (those of his Theorem~4, which make all paths to $(t,t)$ equally weighted) the Abel bound in (c) is essentially attained: numerically, at $t=1600$, $-\log_2M_{t,t}/t^2=1.12452$ while the max-plus path sum giving $\log_2c_{t,t}$ is $\approx1.121\cdot2t$ (\texttt{checks/g\_values.py}). Optimising the thresholds for multiplicity therefore costs scale: the Ramsey bound implied by the same argument is about $C^{2t}\approx4.75^t$, not $4^t$. The joint optimisation of exponent and shift is open (Remark~\ref{rem:joint}).
+\end{remark}
+
+\section{The one-sided recursion}\label{sec:onesided}
+
+If the colouring has no blue $K_l$, the $V$ alternative of Theorem~\ref{thm:shift} is impossible, and the recursion for $U$ alone gives at least $U_{k,l}(n-c_{k,l})^k$ ordered red $K_k$. This one-sided form arises, for example, inside the neighbourhoods of a critical Ramsey colouring. Write
+\[
+\LU_{k,l}=-\log_2U_{k,l}=\max\bigl(\LU_{k,l-1}+k\,a_{k,l},\ \LU_{k-1,l}+k\,b_{k,l}\bigr),\qquad a=-\log_2\tau,\ b=-\log_2(1-\tau),
+\]
+with $\LU=0$ on the boundary. Unrolling, $\LU_{K,L}$ is the maximum over monotone lattice paths from $(K,L)$ to $\{k=1\}\cup\{l=1\}$ of the step costs: $k\,a_{k,l}$ for a step $(k,l)\to(k,l-1)$, and $k\,b_{k,l}$ for a step $(k,l)\to(k-1,l)$.
+
+\subsection{The function $g$}
+For $u>0$ let
+\[
+I(u)=\int_u^\infty\frac{dv}{v^2(2^v-1)},\qquad K_2(u)=\int_u^\infty\frac{2^v\,dv}{v(2^v-1)^2},\qquad t(u)=u\,I(u),\qquad w(u)=-\log_2(1-2^{-u}).
+\]
+
+\begin{lemma}\label{lem:g}
+$u\mapsto t(u)$ is a decreasing bijection of $(0,\infty)$ onto itself. Hence
+\[
+g(t):=\tfrac12\bigl(t\,u+w(u)\bigr),\qquad u=u(t),
+\]
+is a well-defined function of $t>0$. It is increasing, concave and $C^2$, with
+\[
+g'(t)=u,\qquad g''(t)=-\frac1{\ln2\,K_2(u)},\qquad 2^{-g'(t)}+2^{-(2g(t)-t\,g'(t))}=1 .
+\]
+Moreover $t\,u\le\frac1{2\ln2}$ for all $t$, and $g(t)=O(t\log(2/t))$ as $t\to0$, $g(t)=\frac12\log_2t+O(1)$ as $t\to\infty$.
+\end{lemma}
+
+\begin{proof}
+$t'(u)=I(u)-J(u)$ with $J(u)=1/(u(2^u-1))$. Since $J(\infty)=0$,
+\[
+J(u)-I(u)=\int_u^\infty\Bigl(-J'(v)-\frac1{v^2(2^v-1)}\Bigr)dv=\int_u^\infty\frac{\ln2\cdot2^v}{v(2^v-1)^2}\,dv=\ln2\,K_2(u)>0 .
+\]
+As $u\to0$, $I(u)\ge\int_u^1\frac{dv}{2\ln2\,v^3}$ (using $2^v-1\le2v\ln2$ on $[0,1]$), so $t\to\infty$; as $u\to\infty$, $I(u)\le2^{1-u}/(u^2\ln2)$, so $t\to0$. Next, $w'(u)=-1/(2^u-1)$, so $t+w'=u\,t'(u)$ and $\frac{dg}{du}=\frac12(t'u+t+w')=u\,t'(u)$. Hence $g'(t)=u$ and $g''(t)=1/t'(u)$. The identity holds because $2g-tg'=w$ and $2^{-w}=1-2^{-u}$. From $2^v-1\ge v\ln2$, $I(u)\le1/(2u^2\ln2)$, i.e.\ $tu\le\frac1{2\ln2}$. The asymptotics follow from $t\asymp2^{-u}/u$ as $u\to\infty$ and $t\asymp1/u$ as $u\to0$.
+\end{proof}
+
+\subsection{The lower bound: every array}
+
+\begin{lemma}[duality]\label{lem:dual}
+Let $\mathcal D$ be any probability distribution on monotone paths from $(K,L)$ to the boundary, and let $P_l(k,l)$ and $P_k(k,l)$ be the probabilities that the path steps from $(k,l)$ in the second, respectively first, coordinate. Then for every array
+\[
+\LU_{K,L}\ \ge\ \sum_{k,l\ge2}k\,\bigl(P_l+P_k\bigr)\,h\Bigl(\frac{P_l}{P_l+P_k}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+A maximum is at least an average, so $\LU_{K,L}\ge\sum k(P_la_{k,l}+P_kb_{k,l})$, and for each cell $\min_\tau(-p\log_2\tau-(1-p)\log_2(1-\tau))=h(p)$, attained at $\tau=p$.
+\end{proof}
+
+\begin{lemma}[one step]\label{lem:step}
+Let $\Phi(k,l)=k^2g(l/k)$ and, for $k,l\ge2$, $t=l/k$ and $q=2^{-g'(t)}$. Then
+\[
+\Phi(k,l)\le k\,h(q)+q\,\Phi(k,l-1)+(1-q)\,\Phi(k-1,l)+e(k,l),
+\]
+where $0\le e(k,l)\le C_0\bigl(1+\log_2(1+1/t)\bigr)$ for an absolute constant $C_0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:g}, $-\log_2q=g'(t)=:u$ and $-\log_2(1-q)=2g-tg'=:w$, so $h(q)=qu+(1-q)w$, and $e=qA_1+(1-q)A_2$ with
+\[
+A_1=k^2\bigl(g(t)-g(t-\tfrac1k)\bigr)-k\,g'(t)=k^2\!\int_{t-1/k}^t\!(g'(s)-g'(t))\,ds\in\bigl[0,\ \tfrac12\sup_{[t/2,t]}|g''|\bigr],
+\]
+\[
+A_2=F(k)-F(k-1)-F'(k)\le\tfrac12\sup_{\kappa\in[k-1,k]}\bigl(F''(\kappa)\bigr)^-,\qquad F(\kappa)=\kappa^2g(l/\kappa),
+\]
+where $F'(\kappa)=\kappa\,w(l/\kappa)$ and $F''=2g-2sg'+s^2g''$ at $s=l/\kappa\in[t,2t]$. The bound on $e$ follows from the two-sided estimates
+\[
+\frac{2^{-u}}{u\ln2+2}\le t\le\frac{2^{1-u}}{u\ln2},\qquad K_2(u)\ge\frac{2^{-u}}{u\ln2+1}\qquad(u\ge1),
+\]
+and $K_2(u)\ge1/(8u^2\ln^22)$, $t\ge1/(8u\ln2)$ for $u\le1/\sqrt2$, which come from comparing integrands ($2^{-v}\le1/(2^v-1)\le2^{1-v}$ for $v\ge1$, and $v\ln2\le2^v-1\le v\ln2\,2^v$). For small $t$ they give $q|g''|=O(\log(2/t))$ and $(F'')^-=O(t\log(2/t))$. For large $t$ they give $q|g''|=O(1/t^2)$ and $(F'')^-=0$ once $t\ge6.1$. On the compact middle range continuity suffices.
+\end{proof}
+
+\begin{theorem}[lower bound]\label{thm:lower}
+There is an absolute constant $C_1$ such that for every threshold array and all $K,L\ge2$,
+\[
+-\log_2U_{K,L}\ \ge\ K^2g(L/K)-C_1(K+L)\bigl(1+\log_2(K+L)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Run the Markov walk that from $(k,l)$ steps in the second coordinate with probability $q(l/k)$. Iterating Lemma~\ref{lem:step} along the walk,
+\[
+\Phi(K,L)\le\mathbb E\Bigl[\sum_{\rm steps}k\,h(q)\Bigr]+\mathbb E[\Phi(\text{exit})]+\mathbb E\Bigl[\sum_{\rm steps}e\Bigr].
+\]
+There are at most $K+L$ steps and $t=l/k\ge2/k$ at interior cells, so $\sum e\le C(K+L)(1+\log_2K)$. At the exit, $\Phi(1,l)=g(l)=O(\log l)$ and $\Phi(k,1)=k^2g(1/k)=O(k\log k)$. Lemma~\ref{lem:dual} bounds $\LU_{K,L}$ below by the first expectation.
+\end{proof}
+
+\subsection{The upper bound: one explicit array}
+
+\begin{theorem}[upper bound]\label{thm:upper}
+For the array $\tau_{k,l}=2^{-g'(l/k)}$ and all $K,L\ge2$,
+\[
+-\log_2U_{K,L}\le K^2g(L/K)+\sum_{j=1}^{K-1}g(L/j),\qquad
+\log_2c_{K,L}\le\log_2(K+L)+2K\,g(L/K)+\frac K{2\ln2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $t=l/k$, $u=g'(t)$ and $w=2g-tu$; then $a_{k,l}=u$ and $b_{k,l}=w$.
+
+\emph{$U$.} Let $\hat\Phi=\Phi+\psi$ with $\psi(k,l)=\sum_{\kappa=2}^kg(l/(\kappa-1))$. Since $\hat\Phi\ge0$ and $\LU=0$ on the boundary, it suffices that $\hat\Phi(k,l)\ge\hat\Phi(k,l-1)+ku$ and $\hat\Phi(k,l)\ge\hat\Phi(k-1,l)+kw$. The first holds because $\Phi(k,l)-\Phi(k,l-1)-ku=k^2\int_{t-1/k}^t(g'(s)-g'(t))ds\ge0$ by concavity, and $\psi$ is non-decreasing in $l$. For the second, write $F(\kappa)=\kappa H(\kappa)$ with $H(\kappa)=\kappa g(l/\kappa)$. Then $F'(\kappa)=\kappa\,w(l/\kappa)$ and $F''=2H'+\kappa H''$, with $H'=g-sg'\le g$ and $H''=s^2g''/\kappa\le0$ ($s=l/\kappa$), so $F''\le2g(s)\le2g(l/(k-1))$ on $[k-1,k]$. Hence $F(k)-F(k-1)\ge F'(k)-\frac12\sup(F'')^+\ge kw-g(l/(k-1))$, and the increment $\psi(k,l)-\psi(k-1,l)=g(l/(k-1))$ pays for the loss.
+
+\emph{$c$.} Unrolling gives $c_{k,l}\le(k+l)\max_P\prod_i1/s_i$, so $\log_2c_{k,l}\le\log_2(k+l)+W_{k,l}$, where $W$ is the max-plus recursion with step costs $u$ and $w$ (no factor $k$). Let $\Psi(k,l)=2k\,g(l/k)+\frac k{2\ln2}\ge0$. For steps in $l$, $\Psi(k,l)-\Psi(k,l-1)=2k(g(t)-g(t-\frac1k))\ge2u\ge u$. For steps in $k$, concavity of $H$ gives $H(k)-H(k-1)\ge H'(k)=g-tu$, so $\Psi(k,l)-\Psi(k-1,l)\ge2g-2tu+\frac1{2\ln2}\ge2g-tu=w$ by $tu\le\frac1{2\ln2}$. So $W\le\Psi$.
+\end{proof}
+
+\begin{corollary}\label{cor:exact}
+$\min_\tau\bigl(-\log_2U_{K,L}\bigr)=K^2g(L/K)+O\bigl((K+L)\log(K+L)\bigr)$, uniformly in $K,L\ge2$. In particular the optimal one-sided diagonal exponent is $g(1)=1.1247168648\ldots$, i.e.\ $\min_\tau U_{t,t}=2^{-(g(1)+o(1))t^2}$ with $2^{g(1)}=2.1805874735\ldots$
+\end{corollary}
+
+\begin{proof}
+Theorems~\ref{thm:lower} and \ref{thm:upper}, with $\sum_{j<K}g(L/j)\le K\,g(L)=O(K\log L)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+$t$ & $1$ & $2$ & $3$ & $4$\\
+$g(t)$ & $1.1247169$ & $1.5105066$ & $1.7583158$ & $1.9418148$\\
+$2^{g(t)}$ & $2.180587$ & $2.8491$ & $3.3830$ & $3.8419$\\
+\bottomrule
+\end{tabular}
+\caption{Values of the one-sided exponent (mpmath, 30 digits; independently recomputed). $g(t)=\log_23.7992$ at $t=3.90151669605$.}
+\end{table}
+
+\begin{remark}[the joint price]\label{rem:joint}
+Theorem~\ref{thm:upper}'s array is optimal for $U$ but its shift exponent $\log_2c/(Ks)$ is not optimal in general; the price $\inf_\tau\max(-\log_2U/K^2,\log_2c/(Ks))$ at ratio $s=L/K$ is bounded below by $\max\bigl(g(s),(1+s)h(\frac1{1+s})/s\bigr)$ (Corollary~\ref{cor:exact} and Proposition~\ref{prop:scale}(a)). Numerical computations (not reproduced here) put it within about $0.002$ of this maximum for $s\in[1.5,2.4]$; whether equality holds is open.
+\end{remark}
+
+\section{Conlon's constant in closed form}\label{sec:conlon}
+
+In \eqref{eq:conlonode}, $\log$ is the natural logarithm. Exchanging the roles of the variables makes the equation linear: along a solution with $t'\ne0$,
+\[
+\frac{dx}{dt}=\frac{x-(1+x)t}{t(1-t)\ln t}=\frac{x}{t\ln t}-\frac1{(1-t)\ln t},
+\]
+and $-\ln t$ solves the homogeneous equation. This gives every solution explicitly. Let
+\[
+F(t)=\int_0^t\frac{ds}{(1-s)\ln^2s}\qquad(0\le t<1),
+\]
+which converges because the integrand tends to $0$ as $s\to0^+$.
+
+\begin{theorem}\label{thm:ode}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $0<\eps<1$ the function $x_\eps(t)=(-\ln t)\bigl(F(t)-F(\eps)\bigr)$ is a strictly increasing bijection of $[\eps,1)$ onto $[0,\infty)$. Its inverse is the unique solution $t_\eps$ of \eqref{eq:conlonode} with $t_\eps(0)=\eps$, and it is defined on $[0,\infty)$ with $\eps\le t_\eps<1$ and $x-(1+x)t_\eps(x)<0$.
+\item The function $x_0(t)=(-\ln t)F(t)$ is a strictly increasing bijection of $(0,1)$ onto $(0,\infty)$. Its inverse $T$ solves \eqref{eq:conlonode} on $(0,\infty)$, with $T(x)\to0$ as $x\to0^+$. In terms of Lemma~\ref{lem:g}, $T(x)=2^{-u}$ where $x=u\,I(u)$.
+\item For every $x>0$, $t_\eps(x)$ decreases to $T(x)$ as $\eps\downarrow0$. Hence Conlon's limit is $L=\lim_{\eps\to0}t_\eps(1)=T(1)=2^{-u^*}$, where $u^*$ is the root of $u^*I(u^*)=1$, and
+\[
+C=\bigl(L(1-L)\bigr)^{-1/2}=\frac{2^{u^*}}{\sqrt{2^{u^*}-1}}=2^{g(1)}=2.1805874735\ldots,
+\qquad u^*\!\int_{u^*}^\infty\frac{dv}{v^2(2^v-1)}=1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $F'(t)=1/((1-t)\ln^2t)$ and $F(t)-F(\eps)=x_\eps/(-\ln t)$,
+\begin{equation}\label{eq:xprime}
+x_\eps'(t)=-\frac{F(t)-F(\eps)}t+\frac1{(1-t)(-\ln t)}=\frac{x_\eps(t)-(1+x_\eps(t))\,t}{t(1-t)\ln t}.
+\end{equation}
+Let $G(t)=t/((1-t)(-\ln t))$. Then $G(0^+)=0=F(0)$ and $G'(t)-F'(t)=1/((1-t)^2(-\ln t))>0$, so $F<G$ on $(0,1)$. Hence $F(t)-F(\eps)<G(t)$, which by the first expression in \eqref{eq:xprime} says $x_\eps'>0$ on $[\eps,1)$. Also $x_\eps(\eps)=0$, and $x_\eps(t)\to\infty$ as $t\to1^-$: on $[\frac12,1)$ we have $0<-\ln s\le2(1-s)$, so $F'(s)\ge\frac14(1-s)^{-3}$ and $F(t)\ge\frac18(1-t)^{-2}-O(1)$, while $-\ln t\ge1-t$. So $x_\eps$ is a $C^1$ increasing bijection of $[\eps,1)$ onto $[0,\infty)$. Its inverse $t_\eps$ satisfies $t_\eps(0)=\eps$, and by \eqref{eq:xprime} $dt_\eps/dx=1/x_\eps'$ is the right-hand side of \eqref{eq:conlonode}. Since $x_\eps'>0$ and $t(1-t)\ln t<0$, \eqref{eq:xprime} also gives $x-(1+x)t_\eps(x)<0$. Uniqueness: any solution with $t(0)=\eps$ stays in $\Omega=\{x\ge0,\ x/(1+x)<t<1\}$, because the denominator of \eqref{eq:conlonode} cannot vanish and $t\equiv1$ is itself a solution. The right-hand side is locally Lipschitz in $t$ on $\Omega$, so Picard--Lindel\"of applies.
+
+(b) The same computation with $F(\eps)$ replaced by $0$ shows that $x_0$ is increasing and solves \eqref{eq:xprime}. Moreover $x_0(t)\le(-\ln t)G(t)=t/(1-t)\to0$ as $t\to0^+$, and $x_0(t)\to\infty$ as $t\to1^-$. Substituting $s=2^{-v}$ gives $\frac{dv}{v^2(2^v-1)}=-\ln2\,\frac{ds}{(1-s)\ln^2s}$, so $I(u)=\ln2\cdot F(2^{-u})$ and $u\,I(u)=x_0(2^{-u})$.
+
+(c) We have $x_\eps(t)=x_0(t)-(-\ln t)F(\eps)<x_0(t)$, and $F(\eps)$ decreases to $0$ as $\eps\downarrow0$. So $x_\eps$ increases pointwise to $x_0$, and the inverses $t_\eps(x)$ decrease and stay above $T(x)$. Given $x>0$ and $t_1\in(T(x),1)$, $x_\eps(t_1)\to x_0(t_1)>x$, so $t_\eps(x)<t_1$ for small $\eps$. Hence $t_\eps(x)\downarrow T(x)$. Finally, $x_0(T(1))=1$ means $u^*I(u^*)=1$ for $u^*=-\log_2T(1)$, and by Lemma~\ref{lem:g}, $2g(1)=u^*+w(u^*)$ with $2^{w(u^*)}=2^{u^*}/(2^{u^*}-1)$, so $2^{2g(1)}=1/(L(1-L))$.
+\end{proof}
+
+\begin{remark}
+(i) The general solution of \eqref{eq:conlonode} in $\Omega$ is $x=(-\ln t)(F(t)+A)$. Only $A=0$ gives a solution through the corner $(0,0)$: for $A>0$, $x\to\infty$ as $t\to0^+$, and for $A<0$ the curve is $x_\eps$ with $F(\eps)=-A$. So $T$ is the unique solution of \eqref{eq:conlonode} with $t(0^+)=0$.
+(ii) From $x_0(t_\eps(1))-1=(-\ln t_\eps(1))F(\eps)$ and $F(\eps)\sim\eps/\ln^2\eps$ one gets $t_\eps(1)-T(1)=O(\eps/\ln^2(1/\eps))$. As a check, the exact values of $t_\eps(1)$ agree to all printed digits with an \texttt{LSODA} solution of \eqref{eq:conlonode} at tolerance $10^{-12}$: $0.6992330609$, $0.6992320046$, $0.6992319426$, $0.6992319385$, $0.6992319382$ for $\eps=10^{-3},10^{-4},10^{-5},10^{-6},10^{-8}$, against $T(1)=0.69923193819990\ldots$ and $u^*=0.516157011836188\ldots$ (\texttt{checks/conlon\_exact.py}, \texttt{checks/conlon\_ode.py}).
+\end{remark}
+
+\begin{corollary}
+Within the threshold method (Theorem~\ref{thm:shift} with any array), the diagonal exponent cannot be smaller than $g(1)$: for every array, $-\log_2\min(U_{t,t},V_{t,t})\ge-\log_2U_{t,t}\ge g(1)\,t^2-O(t\log t)$. Conlon's array attains $\log_2C$, and $\log_2C=g(1)$ by Theorem~\ref{thm:ode}. So Conlon's choice of thresholds is optimal for the method, and improving $c_t\ge C^{-(1+o(1))t^2}$ requires a different argument. As an independent check, Conlon's exact recursion (his Theorem~4) gives $-\log_2M_{t,t}/t^2=1.12316,\,1.12412,\,1.12452$ at $t=100,400,1600$, increasing towards $g(1)=1.12471686\ldots$
+\end{corollary}
+
+\section*{Acknowledgements and use of computational tools}
+\emph{Use of AI tools.} The author used Claude (Anthropic) and DeepSeek as assistants in this work: for exploratory analysis, symbolic and numerical computation, the drafting and checking of proofs, and the preparation of the manuscript. These systems are not authors. The author takes full responsibility for the content of this paper.
+
+Scripts: \texttt{checks/conlon\_exact.py} (Theorem~\ref{thm:ode}), \texttt{checks/conlon\_ode.py} (numerical solution of the ODE), \texttt{checks/g\_values.py} (Lemma~\ref{lem:g}, the table and Conlon's Theorem~4 recursion), \texttt{checks/shift\_check.py} (Theorem~\ref{thm:shift}).
+
+\begin{thebibliography}{99}
+\bibitem{Conlon} D.~Conlon, On the Ramsey multiplicity of complete graphs, \emph{Combinatorica} \textbf{32} (2012), 171--186; arXiv:0711.4999.
+\bibitem{CFS} D.~Conlon, J.~Fox and B.~Sudakov, Recent developments in graph Ramsey theory, in \emph{Surveys in Combinatorics 2015}, London Math. Soc. Lecture Note Ser.~424, Cambridge Univ. Press, 2015, 49--118.
+\bibitem{ES35} P.~Erd\H{o}s and G.~Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\end{thebibliography}
+
+\end{document}

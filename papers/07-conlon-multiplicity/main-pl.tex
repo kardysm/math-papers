@@ -1,0 +1,283 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Twierdzenie}[section]
+\newtheorem{lemma}[theorem]{Lemat}
+\newtheorem{corollary}[theorem]{Wniosek}
+\newtheorem{proposition}[theorem]{Stwierdzenie}
+\theoremstyle{remark}
+\newtheorem{remark}{Uwaga}[section]
+
+\newcommand{\LU}{\mathrm{LU}}
+\newcommand{\eps}{\varepsilon}
+
+\renewcommand{\datename}{\textit{Data}:}
+\setlength{\emergencystretch}{3em}
+
+\title[Rekurencja progowa Conlona]{Rekurencja progowa Conlona dla krotno\'sci Ramseya:\\ jawna skala, dok\l{}adny wyk\l{}adnik jednostronny\\ i posta\'c zamkni\k{e}ta sta\l{}ej Conlona}
+\author{Micha\l{} Kardy\'s}
+\date{Wersja robocza z 26 października 2026 r. Ta wersja: 30 października 2026 r. Przekład polski wersji angielskiej z tego dnia; w razie rozbieżności rozstrzyga wersja angielska.}
+
+\begin{document}
+
+\begin{abstract}
+Conlon udowodnił, że każde czerwono-niebieskie kolorowanie $K_n$ zawiera co najmniej $n^tC^{-(1+o(1))t^2}$ monochromatycznych kopii $K_t$, gdzie $C\approx2{,}18$ jest określona przez granicę rozwiązań równania różniczkowego zwyczajnego. Dowód prowadzi rekurencję progową po kracie par $(k,l)$. Czynimy trzy uwagi o tej rekurencji.
+(1) Po zastąpieniu składników błędu jawnym przesunięciem zachodzi ona dla każdego $n$. Ograniczenie staje się nietrywialne, gdy $n\ge C^{(2+o(1))t}$, a żaden argument tej postaci nie mówi nic poniżej około $4^t/\sqrt t$ wierzchołków.
+(2) Dla wersji jednostronnej (zliczanie czerwonych $K_k$ w kolorowaniu bez niebieskiej $K_l$) optymalny wykładnik po wszystkich tablicach progowych wynosi $K^2g(L/K)+O((K+L)\log(K+L))$, gdzie $g$ jest dana jawną całką i spełnia $2^{-g'}+2^{-(2g-tg')}=1$.
+(3) Równanie różniczkowe Conlona staje się liniowe po zamianie ról zmiennych, więc wszystkie jego rozwiązania są jawne. Daje to $C=2^{u}/\sqrt{2^{u}-1}=2{,}1805874735\ldots$, gdzie $u$ jest pierwiastkiem $u\int_u^\infty\frac{dv}{v^2(2^v-1)}=1$, i pokazuje, że $C=2^{g(1)}$, optymalny jednostronny wykładnik diagonalny. Zatem żaden wybór progów nie poprawia stałej Conlona w ramach tej metody.
+\end{abstract}
+
+\maketitle
+
+\section{Wprowadzenie}
+
+Niech $k_t(n)$ będzie minimalną liczbą monochromatycznych $K_t$ w czerwono-niebieskim kolorowaniu $K_n$, a $c_t=\lim_nk_t(n)/\binom nt$. Erd\H{o}s zauważył, że ograniczenie Ramseya daje $c_t\ge4^{-(1+o(1))t^2}$. Conlon \cite{Conlon} poprawił to do
+\[
+c_t\ \ge\ C^{-(1+o(1))t^2},\qquad C\approx2{,}18,
+\]
+za pomocą ważonej wersji argumentu Erd\H{o}sa--Szekeresa \cite{ES35}: na każdym kroku zbiór wierzchołków jest dzielony przez \emph{próg} stopnia $\tau_{k,l}$, który zależy od bieżącej pary $(k,l)$ poszukiwanych rozmiarów klik. Stała jest dana pośrednio: $C=(L(1-L))^{-1/2}$, gdzie $L=\lim_{\eps\to0}t_\eps(1)$, a $t_\eps$ rozwiązuje
+\begin{equation}\label{eq:conlonode}
+t'(x)=\log t(x)\cdot\frac{t(x)\,(1-t(x))}{x-(1+x)\,t(x)},\qquad t(0)=\eps .
+\end{equation}
+Conlon zauważa, że jego dokładna rekurencja dla najlepszych progów (jego Twierdzenie~4) ,,appears to be very difficult to solve explicitly'', i analizuje ją zamiast tego przez \eqref{eq:conlonode}. Zobacz też przegląd Conlona, Foxa i Sudakova \cite[§2.6]{CFS}.
+
+Badamy samą rekurencję. Rozdział~\ref{sec:shift} podaje wersję obowiązującą dla każdego $n$, ze składnikami błędu $O_{k,l}(n^{k-1})$ zastąpionymi jawnym przesunięciem, i wyznacza skalę, w której ma ona zastosowanie (Twierdzenie~\ref{thm:shift}, Stwierdzenie~\ref{prop:scale}). Rozdział~\ref{sec:onesided} wyznacza dokładnie optymalny wykładnik rekurencji jednostronnej (Twierdzenia~\ref{thm:lower} i \ref{thm:upper}). Rozdział~\ref{sec:conlon} rozwiązuje \eqref{eq:conlonode} jawnie i utożsamia $C$ z $2^{g(1)}$ (Twierdzenie~\ref{thm:ode}).
+
+\emph{Notacja.} Uporządkowana czerwona $K_k$ to $k$-ka różnych wierzchołków, parami połączonych czerwono. Logarytmy $\log_2$ mają podstawę $2$, a $\ln$ jest logarytmem naturalnym; $h(p)=-p\log_2p-(1-p)\log_2(1-p)$ jest entropią binarną.
+
+\section{Rekurencja z jawnym przesunięciem}\label{sec:shift}
+
+Niech $\tau_{k,l}\in(0,1)$ dla $k,l\ge2$ (\emph{tablica progowa}). Połóżmy $U_{k,l}=V_{k,l}=1$ i $c_{k,l}=0$, gdy $k=1$ lub $l=1$, a dla $k,l\ge2$, przy $\tau=\tau_{k,l}$,
+\begin{align*}
+U_{k,l}&=\min\bigl(\tau^kU_{k,l-1},\ (1-\tau)^kU_{k-1,l}\bigr),\qquad V_{k,l}=\min\bigl(\tau^lV_{k,l-1},\ (1-\tau)^lV_{k-1,l}\bigr),\\
+c_{k,l}&=\max\Bigl(1+\frac{c_{k,l-1}}\tau,\ 1+\frac{c_{k-1,l}}{1-\tau}\Bigr).
+\end{align*}
+
+\begin{theorem}\label{thm:shift}
+Dla każdej tablicy progowej, każdych $k,l\ge1$ i każdego $n$ każde czerwono-niebieskie kolorowanie $K_n$ ma co najmniej $U_{k,l}\,(n-c_{k,l})_+^k$ uporządkowanych czerwonych $K_k$ albo co najmniej $V_{k,l}\,(n-c_{k,l})_+^l$ uporządkowanych niebieskich $K_l$.
+\end{theorem}
+
+\begin{proof}
+Indukcja po $k+l$; jeśli $\min(k,l)=1$, nie ma czego dowodzić. Niech $k,l\ge2$, $n>c=c_{k,l}$, $\tau=\tau_{k,l}$ i niech $B$ będzie zbiorem wierzchołków stopnia niebieskiego co najmniej $\tau(n-1)$. Przypuśćmy najpierw, że $|B|\ge\tau n$. Dla $v\in B$ zastosujmy założenie indukcyjne przy $(k,l-1)$ do niebieskiego sąsiedztwa $W_v$; ponieważ $c\ge1+c_{k,l-1}/\tau$, mamy $|W_v|-c_{k,l-1}\ge\tau(n-1)-c_{k,l-1}\ge\tau(n-c)$. Jeśli pewne $W_v$ zawiera co najmniej $U_{k,l-1}(\tau(n-c))^k\ge U_{k,l}(n-c)^k$ uporządkowanych czerwonych $K_k$, to koniec. W przeciwnym razie każde $W_v$ zawiera co najmniej $V_{k,l-1}\tau^{l-1}(n-c)^{l-1}$ uporządkowanych niebieskich $K_{l-1}$; poprzedzenie ich przez $v$ daje uporządkowane niebieskie $K_l$, różne dla różnych $v$, więc jest ich co najmniej $\tau n\,V_{k,l-1}\tau^{l-1}(n-c)^{l-1}\ge V_{k,l}(n-c)^l$. Jeśli $|B|<\tau n$, to więcej niż $(1-\tau)n$ wierzchołków ma stopień czerwony większy niż $(1-\tau)(n-1)$, a ten sam argument z zamienionymi rolami kolorów używa $(k-1,l)$.
+\end{proof}
+
+To jest Twierdzenie~3 Conlona \cite{Conlon} (sformułowane tam z $\binom nk$ i błędem $O_{k,l}(n^{k-1})$ oraz z symetrycznymi tablicami $\tau_{l,k}=1-\tau_{k,l}$); zliczanie uporządkowanych klik czyni indukcję dokładną. Jako sprawdzenie rozsądku przetestowaliśmy Twierdzenie~\ref{thm:shift} na każdym kolorowaniu $K_n$ dla $n\le6$ oraz na $3000$ losowych kolorowaniach dla każdego $n=7,8,9$, z $k,l\le4$ i trzema tablicami: $1\,157\,382$ przypadków, bez naruszenia (\texttt{checks/shift\_check.py}).
+
+\begin{proposition}[skala]\label{prop:scale}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Dla każdej tablicy $c_{k,l}\ge\binom{k+l-2}{k-1}-1$. Zatem ograniczenie z Twierdzenia~\ref{thm:shift} jest puste dla $n\le\binom{2t-2}{t-1}-1\approx4^t/(4\sqrt{\pi t})$.
+\item Dla $\tau\equiv\frac12$: $-\log_2U_{t,t}=-\log_2V_{t,t}=\frac{3t^2-3t-2}2$ i $c_{t,t}=2^{2t-3}-1$. Więc każde kolorowanie $K_n$ ma co najmniej $2^{-(3t^2-3t-2)/2}(n-2^{2t-3}+1)_+^t/t!$ monochromatycznych $K_t$, dla wszystkich $t\ge2$ i $n$.
+\item Dla każdego $\eta>0$ istnieje tablica z $-\log_2\min(U_{t,t},V_{t,t})\le(\log_2C+\eta)t^2+O_\eta(t)$ i $\log_2c_{t,t}\le2(\log_2C+\eta)t+O_\eta(\log t)$, gdzie $C$ jest stałą Conlona. Zatem
+\[
+\#\{\text{monochromatyczne }K_t\}\ \ge\ n^t\,C^{-(1+o(1))t^2}\qquad\text{dla każdego }n\ge C^{(2+o(1))t}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\max(x/\tau,y/(1-\tau))\ge\tau\cdot\frac x\tau+(1-\tau)\frac y{1-\tau}=x+y$, więc $c_{k,l}\ge1+c_{k,l-1}+c_{k-1,l}$, a indukcja daje ograniczenie dwumianowe.
+
+(b) Przy $\tau=\frac12$, $-\log_2U_{k,l}$ jest maksimum po monotonicznych ścieżkach kratowych z $(k,l)$ do brzegu sumy $\sum k_i$, gdzie $k_i$ jest pierwszą współrzędną na początku kroku $i$. Maksimum wykonuje najpierw wszystkie kroki w drugiej współrzędnej: z $(t,t)$ do $(t,2)$ po koszcie $t$ każdy, potem $(t,2)\to(1,2)$ po kosztach $t,t-1,\dots,2$. Daje to $t(t-2)+\frac{t(t+1)}2-1=\frac{3t^2-3t-2}2$. Podobnie $c_{k,l}=1+2\max(c_{k,l-1},c_{k-1,l})$ daje $c_{k,l}=2^{k+l-3}-1$.
+
+(c) Weźmy tablicę progową Conlona $T^\eps$ \cite[§4]{Conlon}. Jego końcowe oszacowanie ogranicza każdą ścieżkę kratową $P$ od brzegu do $(m,m)$: $\prod_is_i^{\max(a_i,b_i)}\ge C_\eps^{-m^2}e^{-o_\delta(m^2)}$ z $C_\eps\to C$. Innymi słowy, przy $w_i=-\log_2s_i\ge0$, $\sigma^*(m):=\max_P\sum_i\max(a_i,b_i)w_i\le(\log_2C+\eta)m^2+O_\eta(m)$ dla każdego $m$. Wielkości $U,V$ są ograniczone od dołu przez te minima ścieżkowe, co daje pierwsze twierdzenie. Dla przesunięcia rozwinięcie rekurencji daje $c_{k,l}\le(k+l)\max_P\prod_i1/s_i$. Wzdłuż dowolnej ścieżki do $(t,t)$, $m_i=\max(a_i,b_i)$ jest niemalejące z przyrostami co najwyżej $1$, a sumy częściowe $\Phi_j=\sum_{i\le j}m_iw_i$ spełniają $\Phi_j\le\sigma^*(m_j)$ (częściową ścieżkę można przedłużyć do ścieżki do $(m_j,m_j)$ przy nieujemnym koszcie). Sumowanie Abela daje
+\[
+\sum_iw_i=\frac{\Phi_n}{m_n}+\sum_i\Phi_i\Bigl(\frac1{m_i}-\frac1{m_{i+1}}\Bigr)\le\frac{\sigma^*(t)}t+\sum_{m<t}\frac{\sigma^*(m)}{m(m+1)}\le2(\log_2C+\eta)t+O_\eta(\log t).
+\]
+Wreszcie $n^t$ dominuje przesunięcie, gdy $n\ge c_{t,t}^{1+o(1)}=C^{(2+o(1))t}$.
+\end{proof}
+
+\begin{remark}
+Dla zrównoważonych progów Conlona (tych z jego Twierdzenia~4, które czynią wszystkie ścieżki do $(t,t)$ równo ważonymi) ograniczenie Abela w (c) jest zasadniczo osiągnięte: numerycznie, przy $t=1600$, $-\log_2M_{t,t}/t^2=1{,}12452$, a suma ścieżkowa max-plus dająca $\log_2c_{t,t}$ wynosi $\approx1{,}121\cdot2t$ (\texttt{checks/g\_values.py}). Optymalizacja progów pod kątem krotności kosztuje więc skalę: ograniczenie Ramseya wynikające z tego samego argumentu wynosi około $C^{2t}\approx4{,}75^t$, a nie $4^t$. Wspólna optymalizacja wykładnika i przesunięcia jest otwarta (Uwaga~\ref{rem:joint}).
+\end{remark}
+
+\section{Rekurencja jednostronna}\label{sec:onesided}
+
+Jeśli kolorowanie nie ma niebieskiej $K_l$, alternatywa $V$ z Twierdzenia~\ref{thm:shift} jest niemożliwa, a rekurencja samego $U$ daje co najmniej $U_{k,l}(n-c_{k,l})^k$ uporządkowanych czerwonych $K_k$. Ta postać jednostronna pojawia się na przykład w sąsiedztwach krytycznego kolorowania Ramseya. Piszemy
+\[
+\LU_{k,l}=-\log_2U_{k,l}=\max\bigl(\LU_{k,l-1}+k\,a_{k,l},\ \LU_{k-1,l}+k\,b_{k,l}\bigr),\qquad a=-\log_2\tau,\ b=-\log_2(1-\tau),
+\]
+z $\LU=0$ na brzegu. Po rozwinięciu $\LU_{K,L}$ jest maksimum po monotonicznych ścieżkach kratowych z $(K,L)$ do $\{k=1\}\cup\{l=1\}$ kosztów kroków: $k\,a_{k,l}$ dla kroku $(k,l)\to(k,l-1)$ i $k\,b_{k,l}$ dla kroku $(k,l)\to(k-1,l)$.
+
+\subsection{Funkcja $g$}
+Dla $u>0$ niech
+\[
+I(u)=\int_u^\infty\frac{dv}{v^2(2^v-1)},\qquad K_2(u)=\int_u^\infty\frac{2^v\,dv}{v(2^v-1)^2},\qquad t(u)=u\,I(u),\qquad w(u)=-\log_2(1-2^{-u}).
+\]
+
+\begin{lemma}\label{lem:g}
+Odwzorowanie $u\mapsto t(u)$ jest malejącą bijekcją $(0,\infty)$ na siebie. Zatem
+\[
+g(t):=\tfrac12\bigl(t\,u+w(u)\bigr),\qquad u=u(t),
+\]
+jest dobrze określoną funkcją $t>0$. Jest rosnąca, wklęsła i klasy $C^2$, przy czym
+\[
+g'(t)=u,\qquad g''(t)=-\frac1{\ln2\,K_2(u)},\qquad 2^{-g'(t)}+2^{-(2g(t)-t\,g'(t))}=1 .
+\]
+Ponadto $t\,u\le\frac1{2\ln2}$ dla wszystkich $t$ oraz $g(t)=O(t\log(2/t))$ przy $t\to0$, $g(t)=\frac12\log_2t+O(1)$ przy $t\to\infty$.
+\end{lemma}
+
+\begin{proof}
+$t'(u)=I(u)-J(u)$ z $J(u)=1/(u(2^u-1))$. Ponieważ $J(\infty)=0$,
+\[
+J(u)-I(u)=\int_u^\infty\Bigl(-J'(v)-\frac1{v^2(2^v-1)}\Bigr)dv=\int_u^\infty\frac{\ln2\cdot2^v}{v(2^v-1)^2}\,dv=\ln2\,K_2(u)>0 .
+\]
+Gdy $u\to0$, $I(u)\ge\int_u^1\frac{dv}{2\ln2\,v^3}$ (bo $2^v-1\le2v\ln2$ na $[0,1]$), więc $t\to\infty$; gdy $u\to\infty$, $I(u)\le2^{1-u}/(u^2\ln2)$, więc $t\to0$. Następnie $w'(u)=-1/(2^u-1)$, więc $t+w'=u\,t'(u)$ i $\frac{dg}{du}=\frac12(t'u+t+w')=u\,t'(u)$. Stąd $g'(t)=u$ i $g''(t)=1/t'(u)$. Tożsamość zachodzi, bo $2g-tg'=w$ i $2^{-w}=1-2^{-u}$. Z $2^v-1\ge v\ln2$ mamy $I(u)\le1/(2u^2\ln2)$, tj.\ $tu\le\frac1{2\ln2}$. Asymptotyka wynika z $t\asymp2^{-u}/u$ przy $u\to\infty$ i $t\asymp1/u$ przy $u\to0$.
+\end{proof}
+
+\subsection{Ograniczenie dolne: każda tablica}
+
+\begin{lemma}[dualność]\label{lem:dual}
+Niech $\mathcal D$ będzie dowolnym rozkładem prawdopodobieństwa na monotonicznych ścieżkach z $(K,L)$ do brzegu, a $P_l(k,l)$ i $P_k(k,l)$ — prawdopodobieństwami, że ścieżka wychodzi z $(k,l)$ w drugiej, odpowiednio pierwszej, współrzędnej. Wtedy dla każdej tablicy
+\[
+\LU_{K,L}\ \ge\ \sum_{k,l\ge2}k\,\bigl(P_l+P_k\bigr)\,h\Bigl(\frac{P_l}{P_l+P_k}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Maksimum jest co najmniej równe średniej, więc $\LU_{K,L}\ge\sum k(P_la_{k,l}+P_kb_{k,l})$, a dla każdej komórki $\min_\tau(-p\log_2\tau-(1-p)\log_2(1-\tau))=h(p)$, osiągane przy $\tau=p$.
+\end{proof}
+
+\begin{lemma}[jeden krok]\label{lem:step}
+Niech $\Phi(k,l)=k^2g(l/k)$ oraz, dla $k,l\ge2$, $t=l/k$ i $q=2^{-g'(t)}$. Wtedy
+\[
+\Phi(k,l)\le k\,h(q)+q\,\Phi(k,l-1)+(1-q)\,\Phi(k-1,l)+e(k,l),
+\]
+gdzie $0\le e(k,l)\le C_0\bigl(1+\log_2(1+1/t)\bigr)$ dla pewnej stałej absolutnej $C_0$.
+\end{lemma}
+
+\begin{proof}
+Na mocy Lematu~\ref{lem:g}, $-\log_2q=g'(t)=:u$ i $-\log_2(1-q)=2g-tg'=:w$, więc $h(q)=qu+(1-q)w$, a $e=qA_1+(1-q)A_2$ z
+\[
+A_1=k^2\bigl(g(t)-g(t-\tfrac1k)\bigr)-k\,g'(t)=k^2\!\int_{t-1/k}^t\!(g'(s)-g'(t))\,ds\in\bigl[0,\ \tfrac12\sup_{[t/2,t]}|g''|\bigr],
+\]
+\[
+A_2=F(k)-F(k-1)-F'(k)\le\tfrac12\sup_{\kappa\in[k-1,k]}\bigl(F''(\kappa)\bigr)^-,\qquad F(\kappa)=\kappa^2g(l/\kappa),
+\]
+gdzie $F'(\kappa)=\kappa\,w(l/\kappa)$ i $F''=2g-2sg'+s^2g''$ przy $s=l/\kappa\in[t,2t]$. Ograniczenie na $e$ wynika z dwustronnych oszacowań
+\[
+\frac{2^{-u}}{u\ln2+2}\le t\le\frac{2^{1-u}}{u\ln2},\qquad K_2(u)\ge\frac{2^{-u}}{u\ln2+1}\qquad(u\ge1),
+\]
+oraz $K_2(u)\ge1/(8u^2\ln^22)$, $t\ge1/(8u\ln2)$ dla $u\le1/\sqrt2$, które pochodzą z porównania całek ($2^{-v}\le1/(2^v-1)\le2^{1-v}$ dla $v\ge1$ i $v\ln2\le2^v-1\le v\ln2\,2^v$). Dla małych $t$ dają one $q|g''|=O(\log(2/t))$ i $(F'')^-=O(t\log(2/t))$. Dla dużych $t$ dają $q|g''|=O(1/t^2)$ i $(F'')^-=0$, gdy $t\ge6{,}1$. W zwartym środkowym zakresie wystarcza ciągłość.
+\end{proof}
+
+\begin{theorem}[ograniczenie dolne]\label{thm:lower}
+Istnieje stała absolutna $C_1$ taka, że dla każdej tablicy progowej i wszystkich $K,L\ge2$
+\[
+-\log_2U_{K,L}\ \ge\ K^2g(L/K)-C_1(K+L)\bigl(1+\log_2(K+L)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Uruchommy błądzenie Markowa, które z $(k,l)$ wychodzi w drugiej współrzędnej z prawdopodobieństwem $q(l/k)$. Iterując Lemat~\ref{lem:step} wzdłuż błądzenia,
+\[
+\Phi(K,L)\le\mathbb E\Bigl[\sum_{\rm steps}k\,h(q)\Bigr]+\mathbb E[\Phi(\text{wyjście})]+\mathbb E\Bigl[\sum_{\rm steps}e\Bigr].
+\]
+Kroków jest co najwyżej $K+L$, a $t=l/k\ge2/k$ w komórkach wewnętrznych, więc $\sum e\le C(K+L)(1+\log_2K)$. Na wyjściu $\Phi(1,l)=g(l)=O(\log l)$ i $\Phi(k,1)=k^2g(1/k)=O(k\log k)$. Lemat~\ref{lem:dual} ogranicza $\LU_{K,L}$ od dołu przez pierwszą wartość oczekiwaną.
+\end{proof}
+
+\subsection{Ograniczenie górne: jedna jawna tablica}
+
+\begin{theorem}[ograniczenie górne]\label{thm:upper}
+Dla tablicy $\tau_{k,l}=2^{-g'(l/k)}$ i wszystkich $K,L\ge2$
+\[
+-\log_2U_{K,L}\le K^2g(L/K)+\sum_{j=1}^{K-1}g(L/j),\qquad
+\log_2c_{K,L}\le\log_2(K+L)+2K\,g(L/K)+\frac K{2\ln2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Piszemy $t=l/k$, $u=g'(t)$ i $w=2g-tu$; wtedy $a_{k,l}=u$ i $b_{k,l}=w$.
+
+\emph{$U$.} Niech $\hat\Phi=\Phi+\psi$ z $\psi(k,l)=\sum_{\kappa=2}^kg(l/(\kappa-1))$. Ponieważ $\hat\Phi\ge0$ i $\LU=0$ na brzegu, wystarczy, że $\hat\Phi(k,l)\ge\hat\Phi(k,l-1)+ku$ i $\hat\Phi(k,l)\ge\hat\Phi(k-1,l)+kw$. Pierwsza zachodzi, bo $\Phi(k,l)-\Phi(k,l-1)-ku=k^2\int_{t-1/k}^t(g'(s)-g'(t))ds\ge0$ z wklęsłości, a $\psi$ jest niemalejąca w $l$. Dla drugiej napiszmy $F(\kappa)=\kappa H(\kappa)$ z $H(\kappa)=\kappa g(l/\kappa)$. Wtedy $F'(\kappa)=\kappa\,w(l/\kappa)$ i $F''=2H'+\kappa H''$, przy $H'=g-sg'\le g$ i $H''=s^2g''/\kappa\le0$ ($s=l/\kappa$), więc $F''\le2g(s)\le2g(l/(k-1))$ na $[k-1,k]$. Stąd $F(k)-F(k-1)\ge F'(k)-\frac12\sup(F'')^+\ge kw-g(l/(k-1))$, a przyrost $\psi(k,l)-\psi(k-1,l)=g(l/(k-1))$ pokrywa stratę.
+
+\emph{$c$.} Rozwinięcie daje $c_{k,l}\le(k+l)\max_P\prod_i1/s_i$, więc $\log_2c_{k,l}\le\log_2(k+l)+W_{k,l}$, gdzie $W$ jest rekurencją max-plus z kosztami kroków $u$ i $w$ (bez czynnika $k$). Niech $\Psi(k,l)=2k\,g(l/k)+\frac k{2\ln2}\ge0$. Dla kroków w $l$, $\Psi(k,l)-\Psi(k,l-1)=2k(g(t)-g(t-\frac1k))\ge2u\ge u$. Dla kroków w $k$ wklęsłość $H$ daje $H(k)-H(k-1)\ge H'(k)=g-tu$, więc $\Psi(k,l)-\Psi(k-1,l)\ge2g-2tu+\frac1{2\ln2}\ge2g-tu=w$ na mocy $tu\le\frac1{2\ln2}$. Zatem $W\le\Psi$.
+\end{proof}
+
+\begin{corollary}\label{cor:exact}
+$\min_\tau\bigl(-\log_2U_{K,L}\bigr)=K^2g(L/K)+O\bigl((K+L)\log(K+L)\bigr)$, jednostajnie w $K,L\ge2$. W szczególności optymalny jednostronny wykładnik diagonalny wynosi $g(1)=1{,}1247168648\ldots$, tj.\ $\min_\tau U_{t,t}=2^{-(g(1)+o(1))t^2}$ z $2^{g(1)}=2{,}1805874735\ldots$
+\end{corollary}
+
+\begin{proof}
+Twierdzenia~\ref{thm:lower} i \ref{thm:upper}, z $\sum_{j<K}g(L/j)\le K\,g(L)=O(K\log L)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+$t$ & $1$ & $2$ & $3$ & $4$\\
+$g(t)$ & $1{,}1247169$ & $1{,}5105066$ & $1{,}7583158$ & $1{,}9418148$\\
+$2^{g(t)}$ & $2{,}180587$ & $2{,}8491$ & $3{,}3830$ & $3{,}8419$\\
+\bottomrule
+\end{tabular}
+\caption{Wartości wykładnika jednostronnego (mpmath, 30 cyfr; przeliczone niezależnie). $g(t)=\log_23{,}7992$ przy $t=3{,}90151669605$.}
+\end{table}
+
+\begin{remark}[wspólna cena]\label{rem:joint}
+Tablica z Twierdzenia~\ref{thm:upper} jest optymalna dla $U$, ale jej wykładnik przesunięcia $\log_2c/(Ks)$ nie jest w ogólności optymalny; cena $\inf_\tau\max(-\log_2U/K^2,\log_2c/(Ks))$ przy stosunku $s=L/K$ jest ograniczona od dołu przez $\max\bigl(g(s),(1+s)h(\frac1{1+s})/s\bigr)$ (Wniosek~\ref{cor:exact} i Stwierdzenie~\ref{prop:scale}(a)). Obliczenia numeryczne (nieodtwarzane tutaj) umieszczają ją w odległości około $0{,}002$ od tego maksimum dla $s\in[1{,}5,2{,}4]$; czy zachodzi równość, jest otwarte.
+\end{remark}
+
+\section{Stała Conlona w postaci zamkniętej}\label{sec:conlon}
+
+W \eqref{eq:conlonode} $\log$ jest logarytmem naturalnym. Zamiana ról zmiennych czyni równanie liniowym: wzdłuż rozwiązania z $t'\ne0$,
+\[
+\frac{dx}{dt}=\frac{x-(1+x)t}{t(1-t)\ln t}=\frac{x}{t\ln t}-\frac1{(1-t)\ln t},
+\]
+a $-\ln t$ rozwiązuje równanie jednorodne. Daje to jawnie każde rozwiązanie. Niech
+\[
+F(t)=\int_0^t\frac{ds}{(1-s)\ln^2s}\qquad(0\le t<1),
+\]
+która jest zbieżna, bo całka dąży do $0$ przy $s\to0^+$.
+
+\begin{theorem}\label{thm:ode}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Dla $0<\eps<1$ funkcja $x_\eps(t)=(-\ln t)\bigl(F(t)-F(\eps)\bigr)$ jest ściśle rosnącą bijekcją $[\eps,1)$ na $[0,\infty)$. Jej odwrotność jest jedynym rozwiązaniem $t_\eps$ równania \eqref{eq:conlonode} z $t_\eps(0)=\eps$; jest ona określona na $[0,\infty)$ z $\eps\le t_\eps<1$ i $x-(1+x)t_\eps(x)<0$.
+\item Funkcja $x_0(t)=(-\ln t)F(t)$ jest ściśle rosnącą bijekcją $(0,1)$ na $(0,\infty)$. Jej odwrotność $T$ rozwiązuje \eqref{eq:conlonode} na $(0,\infty)$, przy czym $T(x)\to0$ przy $x\to0^+$. W terminach Lematu~\ref{lem:g}, $T(x)=2^{-u}$, gdzie $x=u\,I(u)$.
+\item Dla każdego $x>0$ funkcja $t_\eps(x)$ maleje do $T(x)$ przy $\eps\downarrow0$. Zatem granica Conlona wynosi $L=\lim_{\eps\to0}t_\eps(1)=T(1)=2^{-u^*}$, gdzie $u^*$ jest pierwiastkiem $u^*I(u^*)=1$, oraz
+\[
+C=\bigl(L(1-L)\bigr)^{-1/2}=\frac{2^{u^*}}{\sqrt{2^{u^*}-1}}=2^{g(1)}=2{,}1805874735\ldots,
+\qquad u^*\!\int_{u^*}^\infty\frac{dv}{v^2(2^v-1)}=1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Ponieważ $F'(t)=1/((1-t)\ln^2t)$ i $F(t)-F(\eps)=x_\eps/(-\ln t)$,
+\begin{equation}\label{eq:xprime}
+x_\eps'(t)=-\frac{F(t)-F(\eps)}t+\frac1{(1-t)(-\ln t)}=\frac{x_\eps(t)-(1+x_\eps(t))\,t}{t(1-t)\ln t}.
+\end{equation}
+Niech $G(t)=t/((1-t)(-\ln t))$. Wtedy $G(0^+)=0=F(0)$ i $G'(t)-F'(t)=1/((1-t)^2(-\ln t))>0$, więc $F<G$ na $(0,1)$. Stąd $F(t)-F(\eps)<G(t)$, co przy pierwszym wyrażeniu w \eqref{eq:xprime} mówi, że $x_\eps'>0$ na $[\eps,1)$. Ponadto $x_\eps(\eps)=0$ i $x_\eps(t)\to\infty$ przy $t\to1^-$: na $[\frac12,1)$ mamy $0<-\ln s\le2(1-s)$, więc $F'(s)\ge\frac14(1-s)^{-3}$ i $F(t)\ge\frac18(1-t)^{-2}-O(1)$, podczas gdy $-\ln t\ge1-t$. Zatem $x_\eps$ jest rosnącą bijekcją klasy $C^1$ z $[\eps,1)$ na $[0,\infty)$. Jej odwrotność $t_\eps$ spełnia $t_\eps(0)=\eps$, a z \eqref{eq:xprime} $dt_\eps/dx=1/x_\eps'$ jest prawą stroną \eqref{eq:conlonode}. Ponieważ $x_\eps'>0$ i $t(1-t)\ln t<0$, \eqref{eq:xprime} daje też $x-(1+x)t_\eps(x)<0$. Jedyność: każde rozwiązanie z $t(0)=\eps$ pozostaje w $\Omega=\{x\ge0,\ x/(1+x)<t<1\}$, bo mianownik \eqref{eq:conlonode} nie może się zerować, a $t\equiv1$ samo jest rozwiązaniem. Prawa strona jest lokalnie lipschitzowska w $t$ na $\Omega$, więc twierdzenie Picarda--Lindel\"ofa ma zastosowanie.
+
+(b) To samo obliczenie z $F(\eps)$ zastąpionym przez $0$ pokazuje, że $x_0$ rośnie i rozwiązuje \eqref{eq:xprime}. Ponadto $x_0(t)\le(-\ln t)G(t)=t/(1-t)\to0$ przy $t\to0^+$ i $x_0(t)\to\infty$ przy $t\to1^-$. Podstawienie $s=2^{-v}$ daje $\frac{dv}{v^2(2^v-1)}=-\ln2\,\frac{ds}{(1-s)\ln^2s}$, więc $I(u)=\ln2\cdot F(2^{-u})$ i $u\,I(u)=x_0(2^{-u})$.
+
+(c) Mamy $x_\eps(t)=x_0(t)-(-\ln t)F(\eps)<x_0(t)$, a $F(\eps)$ maleje do $0$ przy $\eps\downarrow0$. Zatem $x_\eps$ rośnie punktowo do $x_0$, a odwrotności $t_\eps(x)$ maleją i pozostają powyżej $T(x)$. Dla $x>0$ i $t_1\in(T(x),1)$, $x_\eps(t_1)\to x_0(t_1)>x$, więc $t_\eps(x)<t_1$ dla małych $\eps$. Stąd $t_\eps(x)\downarrow T(x)$. Wreszcie $x_0(T(1))=1$ oznacza $u^*I(u^*)=1$ dla $u^*=-\log_2T(1)$, a z Lematu~\ref{lem:g}, $2g(1)=u^*+w(u^*)$ z $2^{w(u^*)}=2^{u^*}/(2^{u^*}-1)$, więc $2^{2g(1)}=1/(L(1-L))$.
+\end{proof}
+
+\begin{remark}
+(i) Ogólne rozwiązanie \eqref{eq:conlonode} w $\Omega$ ma postać $x=(-\ln t)(F(t)+A)$. Tylko $A=0$ daje rozwiązanie przechodzące przez róg $(0,0)$: dla $A>0$, $x\to\infty$ przy $t\to0^+$, a dla $A<0$ krzywa to $x_\eps$ z $F(\eps)=-A$. Zatem $T$ jest jedynym rozwiązaniem \eqref{eq:conlonode} z $t(0^+)=0$.
+(ii) Z $x_0(t_\eps(1))-1=(-\ln t_\eps(1))F(\eps)$ i $F(\eps)\sim\eps/\ln^2\eps$ otrzymujemy $t_\eps(1)-T(1)=O(\eps/\ln^2(1/\eps))$. Jako sprawdzenie, dokładne wartości $t_\eps(1)$ zgadzają się we wszystkich drukowanych cyfrach z rozwiązaniem \texttt{LSODA} równania \eqref{eq:conlonode} przy tolerancji $10^{-12}$: $0{,}6992330609$, $0{,}6992320046$, $0{,}6992319426$, $0{,}6992319385$, $0{,}6992319382$ dla $\eps=10^{-3},10^{-4},10^{-5},10^{-6},10^{-8}$, wobec $T(1)=0{,}69923193819990\ldots$ i $u^*=0{,}516157011836188\ldots$ (\texttt{checks/conlon\_exact.py}, \texttt{checks/conlon\_ode.py}).
+\end{remark}
+
+\begin{corollary}
+W ramach metody progowej (Twierdzenie~\ref{thm:shift} z dowolną tablicą) wykładnik diagonalny nie może być mniejszy niż $g(1)$: dla każdej tablicy $-\log_2\min(U_{t,t},V_{t,t})\ge-\log_2U_{t,t}\ge g(1)\,t^2-O(t\log t)$. Tablica Conlona osiąga $\log_2C$, a $\log_2C=g(1)$ na mocy Twierdzenia~\ref{thm:ode}. Zatem wybór progów Conlona jest optymalny dla tej metody, a poprawa $c_t\ge C^{-(1+o(1))t^2}$ wymaga innego argumentu. Jako niezależne sprawdzenie, dokładna rekurencja Conlona (jego Twierdzenie~4) daje $-\log_2M_{t,t}/t^2=1{,}12316,\,1{,}12412,\,1{,}12452$ przy $t=100,400,1600$, rosnąc do $g(1)=1{,}12471686\ldots$
+\end{corollary}
+
+\section*{Podziękowania i wykorzystanie narzędzi obliczeniowych}
+\emph{Wykorzystanie narzędzi AI.} Autor korzystał z Claude (Anthropic) i DeepSeek jako asystentów: w analizie eksploracyjnej, obliczeniach symbolicznych i numerycznych, przygotowaniu i sprawdzaniu dowodów oraz redakcji manuskryptu. Systemy te nie są autorami. Autor ponosi pełną odpowiedzialność za treść pracy. Przekład polski przygotowano z pomocą Claude (Anthropic) i DeepSeek na podstawie wersji angielskiej.
+
+Skrypty: \texttt{checks/conlon\_exact.py} (Twierdzenie~\ref{thm:ode}), \texttt{checks/conlon\_ode.py} (numeryczne rozwiązanie równania), \texttt{checks/g\_values.py} (Lemat~\ref{lem:g}, tabela i rekurencja z Twierdzenia~4 Conlona), \texttt{checks/shift\_check.py} (Twierdzenie~\ref{thm:shift}).
+
+\begin{thebibliography}{99}
+\bibitem{Conlon} D.~Conlon, On the Ramsey multiplicity of complete graphs, \emph{Combinatorica} \textbf{32} (2012), 171--186; arXiv:0711.4999.
+\bibitem{CFS} D.~Conlon, J.~Fox i B.~Sudakov, Recent developments in graph Ramsey theory, w: \emph{Surveys in Combinatorics 2015}, London Math. Soc. Lecture Note Ser.~424, Cambridge Univ. Press, 2015, 49--118.
+\bibitem{ES35} P.~Erd\H{o}s i G.~Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\end{thebibliography}
+
+\end{document}

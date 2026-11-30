@@ -1,0 +1,530 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Twierdzenie}[section]
+\newtheorem{lemma}[theorem]{Lemat}
+\newtheorem{proposition}[theorem]{Stwierdzenie}
+\newtheorem{corollary}[theorem]{Wniosek}
+\theoremstyle{definition}
+\newtheorem{definition}{Definicja}[section]
+\newtheorem{question}{Pytanie}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Uwaga}[section]
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Var}{Var}
+
+\renewcommand{\datename}{\textit{Data}:}
+\setlength{\emergencystretch}{3em}
+
+\title[Lemat Fekete na ograniczonych oknach i diagonalne liczby Ramseya]{Lemat Fekete na w\k{a}skich, niecentralnych\\ i u\'srednionych oknach a iloraz\\ kolejnych diagonalnych liczb Ramseya}
+
+\author{Micha\l{} Kardy\'s}
+\date{Wersja robocza z 24 października 2026 r. Ta wersja: 26 listopada 2026 r. Przekład polski wersji angielskiej z tego dnia; w razie rozbieżności rozstrzyga wersja angielska.}
+
+\begin{document}
+
+\begin{abstract}
+De Bruijn i Erd\H{o}s pokazali, że prawie podaddytywny ciąg $a(n+m)\le a(n)+a(m)+f(n+m)$ z $\sum f(n)/n^2<\infty$ ma graniczne nachylenie, jeśli nierówność zachodzi dla $n\le m\le 2n$, a F\"uredi i Ruzsa zastąpili $2$ dowolnym $\mu>1$. Zapytali oni, czy mogą wystarczyć okna $n\le m\le n+r(n)$ z $r(n)=o(n)$. Pokazujemy, że dla ciągów o ograniczonych przyrostach odpowiedź rozstrzyga dokładnie szereg $\sum_n (r(n)/n)^2/n$: jeśli jest rozbieżny, granica istnieje; jeśli jest zbieżny, istnieje monotoniczny ciąg o ograniczonych przyrostach, \emph{dokładnie} podaddytywny na oknie, którego nachylenie oscyluje. Pokazujemy też, że wystarcza dowolne stałe okno stosunków $n/m\in[\theta_1,\theta_2]$, nawet niezawierające $1$, bez żadnych założeń regularności; oraz że dla ciągów o ograniczonych przyrostach wystarczy, by nierówność zachodziła średnio po podziałach w oknie o dodatniej szerokości, i to tylko przy rozmiarach, w których nachylenie jest bliskie swojej granicy górnej.
+
+Przykładem motywującym jest $L(k)=\log_2 R(k,k)$, gdzie istnienie $\lim R(k,k)^{1/k}$ to problem Erd\H{o}sa \#77. Twierdzenia o oknach wymagają, by $L$ miało ograniczone przyrosty. Krótkim, samodzielnym argumentem dowodzimy, że
+\[
+R(k+1,k+1)\le 50\,R(k,k)\quad\text{dla każdego }k\ge1,\qquad
+\limsup_{k\to\infty}\frac{R(k+1,k+1)}{R(k,k)}\le 48{,}29 .
+\]
+O ile nam wiadomo, wcześniej nie była znana żadna jawna stała. W połączeniu z twierdzeniami o oknach daje to kilka warunków wystarczających na istnienie $\lim R(k,k)^{1/k}$, z których każdy jest słabszy od klasycznego.
+\end{abstract}
+
+\maketitle
+
+\section{Wstęp}
+
+\subsection{Ciągi prawie podaddytywne}
+Lemat Fekete mówi, że jeśli $a(n+m)\le a(n)+a(m)$ dla wszystkich $n,m$, to $a(n)/n$ jest zbieżny (być może do $-\infty$). De Bruijn i Erd\H{o}s \cite{dBE52} dopuścili człon błędu i ograniczyli zbiór par: jeśli $f\ge0$ jest niemalejącą funkcją spełniającą
+\begin{equation}\label{eq:dBE}
+\sum_{n\ge1}\frac{f(n)}{n^2}<\infty
+\end{equation}
+a nierówność
+\begin{equation}\label{eq:nearsub}
+a(n+m)\le a(n)+a(m)+f(n+m)
+\end{equation}
+zachodzi dla wszystkich $n\le m\le 2n$, to $\lim a(n)/n$ istnieje. F\"uredi i Ruzsa \cite{FR20} udowodnili, że warunku \eqref{eq:dBE} nie można osłabić oraz że okno $n\le m\le 2n$ można zastąpić przez $N\le n\le m\le\mu n$ dla dowolnego ustalonego $\mu>1$. Na końcu swojej pracy pytają \cite[\S5]{FR20}:
+
+\begin{quote}
+Is it possible to replace the constraint $n\le m\le\mu n$ \dots\ by some condition like $n\le m\le n+r(n)$ where $r(n)=o(n)$ some slow growing function? (Probably not.)
+\end{quote}
+
+Nasze pierwsze dwa wyniki odpowiadają na to pytanie dla ciągów o ograniczonych przyrostach, z ostrym progiem. Piszemy $\eps_N=r(N)/N$, tak że okno ma postać $n\le m\le(1+\eps_{n+m})n$.
+
+\begin{theorem}[wąskie okna]\label{thm:narrow}
+Niech $a:\N\to\R$ spełnia $|a(n+1)-a(n)|\le K$ dla wszystkich $n$. Niech $f\ge0$ będzie niemalejącą funkcją spełniającą \eqref{eq:dBE}, a $\eps_N\in(0,1]$ niech będzie nierosnący i taki, że
+\begin{equation}\label{eq:diverge}
+\sum_{N\ge1}\frac{\eps_N^2}{N}=\infty .
+\end{equation}
+Jeśli \eqref{eq:nearsub} zachodzi zawsze, gdy $N_0\le n\le m\le(1+\eps_{n+m})n$, to $\lim_{n\to\infty}a(n)/n$ istnieje i jest skończona.
+\end{theorem}
+
+Na przykład $r(N)=N/\sqrt{\log N}$ jest dopuszczalne, a $r(N)=N/(\log N)^{1/2+\delta}$ nie jest, na mocy następnego twierdzenia.
+
+\begin{theorem}[optymalność]\label{thm:sharp}
+Niech $\eps_N\in(0,\frac12]$ będzie nierosnący i $\sum_N\eps_N^2/N<\infty$. Istnieje niemalejący ciąg $a$ z $1\le a(n+1)-a(n)\le 3$ dla wszystkich dużych $n$, taki że
+\[
+a(n+m)\le a(n)+a(m)\qquad\text{zawsze, gdy }N_0\le n\le m\le(1+\eps_{n+m})n,
+\]
+a $a(n)/n$ ma dwa różne punkty skupienia. Można go wybrać w postaci $a(n)=n\,P(\log_2n)+o(n)$, gdzie $P$ jest gładka, $1$-okresowa i niestała.
+\end{theorem}
+
+Zatem dla ciągów o ograniczonych przyrostach okno $n\le m\le n+r(n)$ wystarcza wtedy i tylko wtedy, gdy $\sum_N (r(N)/N)^2/N=\infty$; zachodzi to zarówno z członem błędu, jak i bez niego. Bez założenia o przyrostach przypadek rozbieżny pozostaje otwarty (Pytanie~\ref{q:noLip}).
+
+Okna de Bruijna--Erd\H{o}sa i F\"urediego--Ruzsy zawierają pary zrównoważone $m=n$, a ich dowody z nich korzystają. Pary zrównoważone nie są potrzebne.
+
+\begin{theorem}[stałe okna]\label{thm:fixed}
+Niech $0<\theta_1<\theta_2<\infty$ i $N_0\in\N$. Niech $f\ge0$ będzie niemalejącą funkcją spełniającą \eqref{eq:dBE}, a $a:\N\to\R$ niech spełnia \eqref{eq:nearsub} zawsze, gdy $\theta_1\le n/m\le\theta_2$ i $n+m\ge N_0$. Wtedy $\lim a(n)/n$ istnieje w $[-\infty,\infty)$.
+\end{theorem}
+
+Nie zakładamy monotoniczności ani ograniczenia przyrostów, a okno może leżeć po jednej stronie $1$ (na przykład $2\le n/m\le 3$). Twierdzenie F\"urediego i Ruzsy to przypadek $\theta_1=1$. Pojedynczy stosunek nie wystarcza (Uwaga~\ref{rem:single}).
+
+Wreszcie, nierówności można wymagać tylko średnio po oknie podziałów.
+
+\begin{theorem}[okna uśrednione przy rozmiarach bliskich rekordowym]\label{thm:avg}
+Niech $0<\beta_1<\beta_2<1$ i $W_n=\{a\in\Z:\beta_1n\le a\le\beta_2n\}$. Niech $L\ge0$ będzie niemalejącą funkcją, dla której $L(n+1)-L(n)\le C$, niech $e\ge0$ będzie niemalejącą funkcją, dla której $\sum e(n)/n^2<\infty$, i połóżmy $u(n)=L(n)/n$ oraz $s=\limsup u(n)$. Załóżmy, że dla pewnych $\delta>0$ i $n_0\ge1/(\beta_2-\beta_1)$ każde $n\ge n_0$ z $u(n)\ge s-\delta$ spełnia
+\begin{equation}\label{eq:avg}
+L(n)\ \le\ \frac1{|W_n|}\sum_{a\in W_n}\bigl[L(a)+L(n-a)\bigr]+e(n).
+\end{equation}
+Wtedy $L(n)/n$ jest zbieżny. To samo zachodzi, gdy odwróconej nierówności $L(n)\ge|W_n|^{-1}\sum_{a\in W_n}[L(a)+L(n-a)]-e(n)$ wymaga się w tych $n\ge n_0$, dla których $u(n)\le\liminf u+\delta$, pod warunkiem że $L(n)\le Cn$.
+\end{theorem}
+
+Dodatnia szerokość jest konieczna: przy $\beta_1=\beta_2=\frac12$ teza nie zachodzi (Uwaga~\ref{rem:balanced}).
+
+\subsection{Diagonalne liczby Ramseya}
+Niech $R(k)=R(k,k)$ oznacza diagonalną liczbę Ramseya. Erd\H{o}s \cite{Erd47} oraz Erd\H{o}s i Szekeres \cite{ES35} dają $\sqrt2\le\liminf R(k)^{1/k}\le\limsup R(k)^{1/k}\le4$; ograniczenie górne poprawili Campos, Griffiths, Morris i Sahasrabudhe \cite{CGMS} do $4-2^{-7}=3{,}9921\ldots$, co jest najlepszym zrecenzowanym ograniczeniem, a w preprincie Gupta, Ndiaye, Norin i Wei \cite{GNNW} do $3{,}7992$. Dalsze niezrecenzowane poprawki to certyfikowana komputerowo $3{,}79199$ \cite{Grinsztajn26}, deklarowana $3{,}69507$ \cite{LuWang26} oraz, od października 2026 r., wartości poniżej $3{,}5$ ogłoszone wyłącznie jako repozytoria kodu z dowodami wygenerowanymi maszynowo, od $3{,}4986$ \cite{ZBS26} do $3{,}4827$ \cite{Canli26}. Żadne z tych ograniczeń nie wchodzi do poniższych argumentów. To, czy $\lim R(k)^{1/k}$ istnieje, jest problemem Erd\H{o}sa \#77 \cite{EP77}; pozostaje on otwarty. Ponieważ $L(k)=\log_2R(k)$ jest niemalejąca, Twierdzenia~\ref{thm:narrow} i \ref{thm:avg} stosują się do niej, gdy tylko jej przyrosty są ograniczone, tzn.\ gdy tylko $R(k+1)\le D\,R(k)$ dla pewnej stałej $D$.
+
+Ograniczoność $R(k+1)/R(k)$ można krótkim argumentem wyprowadzić z twierdzenia Erd\H{o}sa--Szemer\'ediego \cite{ErdSz72} (Rozdział~\ref{sec:ramsey}), ale stała uzyskana tą drogą nie jest jawna i nigdzie nie znaleźliśmy jawnej stałej. Z jawną wersją twierdzenia Erd\H{o}sa--Szemer\'ediego podaną przez Liu \cite{Liu26} otrzymuje się około $4718$. Bezpośredni argument, dopasowany do problemu, daje znacznie więcej.
+
+\begin{theorem}\label{thm:ramsey}
+Dla wszystkich liczb całkowitych $k\ge2$ i $j\ge0$
+\begin{equation}\label{eq:family}
+R(k+1,k+1)\ \le\ \frac{2(k-1)}{j+1}\,R(k,k)\;+\;2T(k,j)+\frac{2(k-1)j}{j+1}+2,
+\end{equation}
+gdzie
+\[
+T(k,j)=\sum_{i=0}^{j}\binom{k-1}{i}\Bigl[\binom{i+k}{i}-1\Bigr].
+\]
+W konsekwencji
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $R(k+1,k+1)\le 50\,R(k,k)$ dla każdego $k\ge1$;
+\item $\limsup_{k\to\infty}R(k+1,k+1)/R(k,k)\le 2/\alpha^*=48{,}2867\ldots$, gdzie $\alpha^*=0{,}0414193\ldots$ jest pierwiastkiem w $(0,\frac12)$ równania
+\[
+h(\alpha)+(1+\alpha)\,h\!\Bigl(\frac{\alpha}{1+\alpha}\Bigr)=\frac12,\qquad h(x)=-x\log_2x-(1-x)\log_2(1-x).
+\]
+\end{enumerate}
+\end{theorem}
+
+Przypadek $j=0$ nierówności \eqref{eq:family} to klasyczne $R(k+1,k+1)\le 2(k-1)R(k,k)+2$, wynikające z rekurencji Erd\H{o}sa--Szekeresa. Wybór $j\approx\alpha k$ z $\alpha<\alpha^*$ sprawia, że człon addytywny $2T(k,j)\le2^{(1/2-c)k}$ jest zaniedbywalny wobec $R(k,k)>2^{k/2}$. Przy hipotezie diagonalnej $R(m+1,m-1)\le R(m,m)$ Lianga, Radziszowskiego i Xu \cite{LRX} ograniczenie Walkera \cite{Walker} dałoby stałą $4$.
+
+\begin{corollary}[Erd\H{o}s \#77]\label{cor:77}
+Niech $\psi\ge0$ będzie niemalejącą funkcją, dla której $\sum\psi(k)/k^2<\infty$. Granica $\lim_kR(k,k)^{1/k}$ istnieje, jeśli dla wszystkich dużych $a,b$ zachodzi którykolwiek z następujących warunków.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $R(a+b,a+b)\le R(a,a)R(b,b)\,2^{\psi(a+b)}$ zawsze, gdy $a\le b\le(1+\eps_{a+b})a$, dla pewnego nierosnącego $\eps$ z $\sum\eps_N^2/N=\infty$, np.\ $\eps_N=(\log N)^{-1/2}$.
+\item $R(a+b,a+b)\le R(a,a)R(b,b)\,2^{\psi(a+b)}$ lub $R(a+b,a+b)\ge R(a,a)R(b,b)\,2^{-\psi(a+b)}$ zawsze, gdy $\theta_1\le a/b\le\theta_2$, dla jednego ustalonego okna $0<\theta_1<\theta_2$.
+\item Dla jednego ustalonego okna $0<\beta_1<\beta_2<1$ i $\delta>0$: w każdym $N$, dla którego $R(N,N)^{1/N}\ge2^{-\delta}\limsup_kR(k,k)^{1/k}$,
+\[
+\log_2R(N,N)\le\frac1{|W_N|}\sum_{a\in W_N}\log_2\bigl(R(a,a)R(N-a,N-a)\bigr)+\psi(N).
+\]
+\end{enumerate}
+Na mocy Twierdzenia~\ref{thm:sharp} w \textup{(a)} żadne szybciej zwężające się okno nie może zadziałać bez dodatkowej informacji o $R$.
+\end{corollary}
+
+\begin{remark}[co mówi, a czego nie mówi Wniosek~\ref{cor:77}]\label{rem:what}
+To są redukcje, a nie postęp w samym problemie \#77: każde założenie jest stwierdzeniem o liczbach, które, by zostało udowodnione, musiałoby pochodzić z kolorowań. Warunek (c) wynika z górnej postaci (b) na tym samym oknie, ale jest od niej tylko nieznacznie słabszy. Istotnie, $L(m)\le(s+o(1))m$ dla wszystkich dużych $m$, więc wzdłuż rozmiarów $N$ z $L(N)/N\to s$ każdy podział ma zapas $L(a)+L(N-a)-L(N)\le(s-L(N)/N)N+o(N)=o(N)$. Zatem przy takich rozmiarach (c) wymusza nierówność dla pojedynczego podziału, z dokładnością do $o(N)$, dla wszystkich podziałów okna poza znikającym ułamkiem; uśrednianie daje tolerancję tylko przy rozmiarach, przy których $L(N)/N$ pozostaje oddalone od $s$.
+\end{remark}
+
+\subsection{Prace pokrewne}
+Rekurencje typu ,,dziel i zwyciężaj'', które są równościami, wykazują tę samą dychotomię kratową/niekratową co Twierdzenia~\ref{thm:narrow}--\ref{thm:avg}; zob.\ Roura \cite{Roura} oraz Drmota i Szpankowski \cite{DS13}. Gwynne, Holden i Sun \cite[Lemat 5.3]{GHS} rozważają komplementarny reżim bardzo niezrównoważonych podziałów $n^p\le m\le\lambda n$ z wielomianowym błędem; Twierdzenie~\ref{thm:fixed} pociąga ich wynik, ponieważ ich zakres zawiera stałe okno. Nie znaleźliśmy sformułowań Twierdzeń~\ref{thm:narrow}--\ref{thm:avg} w literaturze o lematach typu Fekete (wyszukiwania od września do listopada 2026 r.). Nie znaleźliśmy też jawnego ograniczenia dla $R(k+1,k+1)/R(k,k)$. Znane wyniki o kolejnych liczbach Ramseya dotyczą przeciwnego kierunku (dolne ograniczenia dla $R(m,n)-R(m,n-1)$ liniowe względem $m$, Burr, Erd\H{o}s, Faudree i Schelp \cite{BEFS}; zob.\ problem Erd\H{o}sa \#1030) albo ustalonego $k$ (iloraz $R(k,\ell+1)/R(k,\ell)\to1$ przy $\ell\to\infty$, problem Erd\H{o}sa \#1014, \cite{OpenAI1014}).
+
+\subsection{Układ pracy}
+Rozdział~\ref{sec:prelim} usuwa człon błędu. Rozdziały~\ref{sec:narrow}, \ref{sec:fixed} i \ref{sec:avg} dowodzą Twierdzeń~\ref{thm:narrow}--\ref{thm:sharp}, \ref{thm:fixed} i \ref{thm:avg}. Rozdział~\ref{sec:ramsey} dowodzi Twierdzenia~\ref{thm:ramsey}, a Rozdział~\ref{sec:77} Wniosku~\ref{cor:77}. Rozdział~\ref{sec:checks} opisuje sprawdzenia komputerowe.
+
+\section{Usunięcie członu błędu}\label{sec:prelim}
+
+\begin{lemma}[oszacowanie blokowe]\label{lem:block}
+Niech $f\ge0$ będzie niemalejącą funkcją spełniającą \eqref{eq:dBE}. Wtedy $f(n)/n\to0$, a dla $0<r<1$ i $x\ge 2r/(1-r)$
+\[
+\frac{f(x)}{x}\le\frac{2}{r(1-r)}\sum_{x<i\le x/r}\frac{f(i)}{i^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Przedział $(x,x/r]$ zawiera co najmniej $x(1/r-1)-1\ge x(1-r)/(2r)$ liczb całkowitych, a dla każdej z nich $f(i)/i^2\ge f(x)r^2/x^2$. Daje to nierówność; pierwsza teza wynika stąd, że prawa strona jest ogonem zbieżnego szeregu.
+\end{proof}
+
+Następny lemat to chwyt de Bruijna i Erd\H{o}sa w postaci użytej przez F\"urediego i Ruzsę \cite[dowód Twierdzenia 5]{FR20}. Obliczamy $f$ w $3x$, a nie w $x$: przy $f$ obliczanym w $x$ skok $f$ dokładnie w $n+m$ nie zostaje zaabsorbowany.
+
+\begin{lemma}[usunięcie błędu]\label{lem:remove}
+Niech $f\ge0$ będzie niemalejącą funkcją spełniającą \eqref{eq:dBE}; połóżmy
+\[
+\omega(n)=\frac92\sum_{x\ge n}\frac{f(3x)}{x^2},\qquad G(n)=a(n)+n\,\omega(n).
+\]
+Wtedy $\omega(n)<\infty$, $\omega(n)\to0$ i $G(n+m)\le G(n)+G(m)$ dla każdej pary $n\le m\le2n$ spełniającej \eqref{eq:nearsub}. Ponadto $|(G(n+1)-G(n))-(a(n+1)-a(n))|\le\omega(n+1)+\frac92f(3n)/n\to0$.
+\end{lemma}
+
+\begin{proof}
+Ponieważ $f$ jest niemalejąca, $f(3x)/(3x)^2\le\frac13\sum_{i=3x}^{3x+2}f(i)/i^2\cdot(3x+2)^2/(3x)^2$, więc $\sum_xf(3x)/x^2<\infty$ i $\omega(n)\to0$. Niech $n\le m\le 2n$ spełniają \eqref{eq:nearsub}. Ponieważ $\omega$ jest nierosnąca,
+\[
+G(n+m)-G(n)-G(m)\le f(n+m)-n\bigl[\omega(n)-\omega(n+m)\bigr]-m\bigl[\omega(m)-\omega(n+m)\bigr]\le f(n+m)-n\bigl[\omega(n)-\omega(n+m)\bigr].
+\]
+Teraz $\omega(n)-\omega(n+m)=\frac92\sum_{x=n}^{n+m-1}f(3x)/x^2\ge\frac92f(3n)\,m/(n+m)^2$, a $f(3n)\ge f(n+m)$, bo $3n\ge n+m$. Ponieważ $nm/(n+m)^2\ge\frac29$ dla $n\le m\le2n$, prawa strona jest co najwyżej równa $f(n+m)-f(n+m)=0$. Ostatnia teza to $(n+1)\omega(n+1)-n\omega(n)=\omega(n+1)-\frac92f(3n)/n$ wraz z Lematem~\ref{lem:block}.
+\end{proof}
+
+\begin{remark}
+W \cite[dowód Twierdzenia 5]{FR20} funkcja jest podana jako $a(n)+3n\sum_{x\ge n}f(x)/x^2$, z $f$ obliczanym w $x$. W tej postaci podaddytywność może zawieść, gdy $f$ ma skok dokładnie w $n+m$: dla $f=\mathbf 1_{[X,\infty)}$ i pary z $n+m=X$ oraz równością w \eqref{eq:nearsub} defekt wynosi $1$. Obliczanie $f$ w $3x$, jak wyżej, to naprawia; reszta ich argumentu pozostaje bez zmian.
+\end{remark}
+
+Ponieważ $G(n)/n-a(n)/n=\omega(n)\to0$, w Twierdzeniach~\ref{thm:narrow} i \ref{thm:fixed} możemy założyć $f\equiv0$ dla okien zawartych w $[n,2n]$; dla okien niezawartych w $[n,2n]$ (Twierdzenie~\ref{thm:fixed} z $\theta_2>2$ lub $\theta_1<\frac12$) zachowujemy $f$ i stosujemy bezpośrednio Lemat~\ref{lem:block}.
+
+\section{Wąskie okna: dowody Twierdzeń \ref{thm:narrow} i \ref{thm:sharp}}\label{sec:narrow}
+
+\subsection{Dowód Twierdzenia \ref{thm:narrow}}
+Na mocy Lematu~\ref{lem:remove} możemy założyć $f\equiv0$, kosztem zastąpienia ograniczenia przyrostów przez $|a(n+1)-a(n)|\le K+o(1)$. Połóżmy $\lambda(n)=a(n)/n$; wtedy $|\lambda(n)|\le C_0$ i $|\lambda(n+1)-\lambda(n)|\le C_1/n$.
+
+\emph{Krok 1: profil w skali logarytmicznej.} Niech $u:[x_0,\infty)\to\R$ będzie kawałkami liniową interpolacją, w zmiennej $x=\log_2n$, wartości $\lambda(n)$. Ponieważ kolejne węzły są odległe o $\log_2(1+1/n)\ge 1/(2n)$, a $\lambda$ zmienia się między nimi o $O(1/n)$, funkcja $u$ jest lipschitzowska ze stałą $L_u$. Dla $0\le\eta\le1$ połóżmy
+\[
+w=\frac1{2+\eta},\qquad s_1=\log_2\Bigl(1+\frac\eta2\Bigr),\qquad s_2=\log_2(1+\eta),\qquad (T_\eta v)(x)=w\,v(x-s_1)+(1-w)\,v(x-s_1+s_2).
+\]
+Podział $N=n+m$ z $m=(1+\eta)n$ ma $n=N/(2+\eta)$, więc $\log_2n=\log_2N-1-s_1$ i $\log_2m=\log_2n+s_2$, a podaddytywność przyjmuje postać $\lambda(N)\le w\lambda(n)+(1-w)\lambda(m)$.
+
+\emph{Krok 2: dwie nierówności.} Niech $\eta(x)=\frac12\min(\eps_{2^{x+2}},\eta_*)$, gdzie $\eta_*\in(0,1]$ ustalimy później (będzie zależeć tylko od indeksu Fouriera $k$). Twierdzimy, że istnieje $c>0$ takie, że dla wszystkich $x\ge x_0$
+\begin{align}
+u(x+1)&\le u(x)+c\,2^{-x},\label{eq:B}\\
+u(x+1)&\le (T_\eta u)(x)+c\,2^{-x}\qquad(0\le\eta\le\eta(x)).\label{eq:W}
+\end{align}
+Dla \eqref{eq:B}: niech $N$ będzie liczbą parzystą ze zbioru $\{\lfloor2^{x+1}\rfloor,\lfloor2^{x+1}\rfloor-1\}$ i $N=2n$; wtedy $\lambda(2n)\le\lambda(n)$ z pary $(n,n)$, a $u(x+1)=\lambda(N)+O(2^{-x})$, $u(x)=\lambda(n)+O(2^{-x})$ z ograniczenia Lipschitza. Dla \eqref{eq:W}: niech $N=\lfloor2^{x+1}\rfloor$, niech $n$ będzie liczbą całkowitą z $|n-N/(2+\eta)|\le1$, $m=N-n$ i $\eta'=m/n-1$, tak że $|\eta'-\eta|\le C_2/N$. Jeśli $\eta\ge 2C_2/N$, to $0\le\eta'\le\eta+C_2/N\le\eps_N$ (bo $\eta\le\eps_N/2$), więc para $(n,m)$ jest dopuszczalna, a zastąpienie $\eta'$ przez $\eta$ przesuwa punkty, w których obliczamy $u$, o $O(1/N)$, a wagi o $O(1/N)$; daje to \eqref{eq:W}. Jeśli $\eta<2C_2/N$, to \eqref{eq:W} wynika z \eqref{eq:B}, ponieważ $|(T_\eta u)(x)-u(x)|\le L_u(s_1+s_2)=O(\eta)=O(2^{-x})$.
+
+\emph{Krok 3: usunięcie zaokrągleń.} Połóżmy $\tilde u(x)=u(x)+2c\,2^{-x}$. Bezpośredni rachunek daje $T_\eta(2^{-\cdot})(x)=2^{-x}\,(1+\frac\eta2)\bigl(w+\frac{1-w}{1+\eta}\bigr)=2^{-x}$, więc \eqref{eq:B} i \eqref{eq:W} zachodzą dla $\tilde u$ z $c=0$:
+\begin{equation}\label{eq:BW}
+\tilde u(x+1)\le\tilde u(x),\qquad \tilde u(x+1)\le(T_\eta\tilde u)(x)\quad(0\le\eta\le\eta(x)).
+\end{equation}
+Ponieważ $\tilde u-u\to0$, wystarczy pokazać, że $\tilde u$ jest zbieżna.
+
+\emph{Krok 4: profil graniczny.} Na mocy \eqref{eq:BW} dla każdego $x$ ciąg $j\mapsto\tilde u(x+j)$ jest nierosnący i ograniczony z dołu, więc $\Phi(x):=\lim_j\tilde u(x+j)$ istnieje, a $\Phi$ jest $1$-okresowa i $L_u$-lipschitzowska. Funkcje $y\mapsto\tilde u(y+j)$ na $[x_0,x_0+1]$ są ciągłe i maleją do ciągłej $\Phi$, więc na mocy twierdzenia Diniego zbieżność jest jednostajna. Zatem $D:=\tilde u-\Phi\ge0$ i $\sup_{y\ge x}D(y)\to0$ przy $x\to\infty$.
+
+\emph{Krok 5: dwa fakty o $T_\eta$.} Niech $Z_\eta$ przyjmuje wartość $s_1$ z prawdopodobieństwem $w$ i $s_1-s_2$ z prawdopodobieństwem $1-w$, tak że $(T_\eta v)(x)=\mathbb E\,v(x-Z_\eta)$. Rozwijając, otrzymujemy
+\[
+\mathbb EZ_\eta=s_1-(1-w)s_2=-\frac{\eta^2}{8\ln2}+O(\eta^3),\qquad \mathbb EZ_\eta^2=\frac{\eta^2}{4\ln^22}+O(\eta^3).
+\]
+\emph{Fakt 1.} Dla $e_k(x)=e^{2\pi ikx}$ mamy $T_\eta e_k=\tau_\eta(k)e_k$, gdzie $\tau_\eta(k)=\mathbb Ee^{-2\pi ikZ_\eta}$, oraz
+\[
+1-\tau_\eta(k)=\eta^2\gamma_k+O_k(\eta^3),\qquad \gamma_k=\frac{\pi^2k^2}{2\ln^22}-\frac{i\pi k}{4\ln2}\ne0.
+\]
+\emph{Fakt 2.} Dla $\psi_{k,\vartheta}(y)=1+\cos(2\pi ky+\vartheta)$ i $T^*_\eta v(y):=\mathbb E\,v(y+Z_\eta)$ zachodzi $\sup_y|T^*_\eta\psi_{k,\vartheta}(y)-\psi_{k,\vartheta}(y)|\le C_k\eta^2$, co wynika z rozwinięcia Taylora drugiego rzędu i z dwóch momentów.
+
+\emph{Krok 6: każdy mod Fouriera funkcji $\Phi$ znika.} Przypuśćmy, że $\hat\Phi(k)\ne0$ dla pewnego $k\ge1$. Wybierzmy $\eta_*=\eta_*(k)$ tak małe, by $|1-\tau_\eta(k)|\ge\frac12|\gamma_k|\eta^2$ i $|\arg(1-\tau_\eta(k))-\arg\gamma_k|\le\pi/3$ dla $0<\eta\le\eta_*$. Połóżmy $\vartheta=\arg\gamma_k+\arg\hat\Phi(k)$, $\psi=\psi_{k,\vartheta}$, a dla liczb całkowitych $j$ niech $\eta_j=\eta(j+1)$, co jest $\le\eta(x)$ dla $x\in[j,j+1)$. Wstawiając $\tilde u=\Phi+D$ do \eqref{eq:BW} i korzystając z $\Phi(x+1)=\Phi(x)$, dostajemy
+\begin{equation}\label{eq:pointwise}
+(\Phi-T_{\eta_j}\Phi)(x)\le(T_{\eta_j}D)(x)-D(x+1)\qquad(x\in[j,j+1)).
+\end{equation}
+Pomnóżmy przez $\psi\ge0$ i scałkujmy po $[j,j+1)$. Po lewej stronie $\int_0^1T_\eta\Phi=\int_0^1\Phi$, a $\Phi-T_\eta\Phi$ ma $k$-ty współczynnik Fouriera równy $(1-\tau_\eta(k))\hat\Phi(k)$; z wyboru $\vartheta$
+\[
+\int_j^{j+1}(\Phi-T_{\eta_j}\Phi)\psi=\bigl|1-\tau_{\eta_j}(k)\bigr|\,|\hat\Phi(k)|\cos\bigl(\arg(1-\tau_{\eta_j}(k))-\arg\gamma_k\bigr)\ge\frac{|\gamma_k|}4|\hat\Phi(k)|\,\eta_j^2 .
+\]
+Po prawej stronie połóżmy $Q=D\psi\ge0$ i $s_3=s_1-s_2$. Zamieniając zmienne, mamy
+\[
+\int_j^{j+1}(T_{\eta_j}D)\psi=w_j\!\int_{j-s_1}^{j+1-s_1}\!D(y)\psi(y+s_1)\,dy+(1-w_j)\!\int_{j-s_3}^{j+1-s_3}\!D(y)\psi(y+s_3)\,dy,
+\]
+gdzie $w_j,s_1,s_3$ są obliczone w $\eta_j$. Piszemy $\psi(y+s)=\psi(y)+[\psi(y+s)-\psi(y)]$. Oba przedziały całkowania różnią się o przesunięcie $|s_2|=O(\eta_j)$, a nawiasy są rzędu $O(\eta_j)$, więc człony z nawiasami razem wynoszą $\int_j^{j+1}D\,(T^*_{\eta_j}\psi-\psi)+O(\eta_j^2\sup_{[j-1,j+2]}D)$, co na mocy Faktu 2 jest $O(\eta_j^2\sup_{[j-1,j+2]}D)$. Ponieważ $\int_j^{j+1}D(x+1)\psi(x)\,dx=\int_{j+1}^{j+2}Q$, pozostaje porównać
+\[
+A_j:=w_j\int_{j-s_1}^{j+1-s_1}Q+(1-w_j)\int_{j-s_3}^{j+1-s_3}Q\qquad\text{z}\qquad\int_{j+1}^{j+2}Q .
+\]
+Dla rzeczywistego $s$ niech $\Lambda_j(s)=\int_{j-s}^{j}Q$; wtedy $\int_{j-s}^{j+1-s}Q=\int_j^{j+1}Q+\Lambda_j(s)-\Lambda_{j+1}(s)$, więc $A_j=\int_j^{j+1}Q+\Psi_j(\eta_j)-\Psi_{j+1}(\eta_j)$, gdzie $\Psi_j(\eta)=w(\eta)\Lambda_j(s_1(\eta))+(1-w(\eta))\Lambda_j(s_3(\eta))$. Każda funkcja $\Psi_j$ jest ograniczona przez $O(\sup Q)$ i lipschitzowska względem $\eta$ ze stałą $O(\sup Q)$. Sumowanie przez części daje dla $J\le J'$
+\[
+\sum_{j=J}^{J'}\Bigl(A_j-\int_{j+1}^{j+2}Q\Bigr)=\int_J^{J+1}Q-\int_{J'+1}^{J'+2}Q+\Psi_J(\eta_J)-\Psi_{J'+1}(\eta_{J'})+\sum_{j=J+1}^{J'}\bigl[\Psi_j(\eta_j)-\Psi_j(\eta_{j-1})\bigr]=O(1),
+\]
+ponieważ $\sum_j|\eta_j-\eta_{j-1}|\le\eta_J$ z monotoniczności. Zbierając,
+\[
+\frac{|\gamma_k|}4|\hat\Phi(k)|\sum_{j=J}^{J'}\eta_j^2\ \le\ O(1)+C'_k\sum_{j=J}^{J'}\eta_j^2\sup_{[j-1,j+2]}D .
+\]
+Wybierzmy $J$ tak, by $C'_k\sup_{y\ge J-1}D(y)\le\frac{|\gamma_k|}8|\hat\Phi(k)|$. Wtedy $\sum_{j\ge J}\eta_j^2<\infty$. Ale $\eps$ jest nierosnący, więc na mocy kryterium zagęszczania Cauchy'ego warunek \eqref{eq:diverge} jest równoważny $\sum_j\eps_{2^j}^2=\infty$, a zatem $\sum_j\eta_j^2=\infty$. Ta sprzeczność pokazuje, że $\hat\Phi(k)=0$ dla wszystkich $k\ne0$ (dla $k<0$ przez sprzężenie).
+
+\emph{Krok 7: zakończenie.} Funkcja $\Phi$ jest ciągła i ma zerowe niestałe współczynniki Fouriera, więc $\Phi\equiv c$. Na mocy Kroku 4 $\tilde u\to c$ jednostajnie, zatem $\lambda(n)\to c$ i $a(n)/n\to c$. \qed
+
+\begin{remark}\label{rem:mechanism}
+Dowód ukazuje mechanizm. Same zrównoważone podziały ($\eps=0$) dopuszczają niestały $1$-okresowy profil w $\log_2n$. Podział o względnej nierównowadze $\eta$ działa na ten profil jak jeden krok błądzenia losowego z dryfem $O(\eta^2)$ i wariancją $\eta^2/(4\ln^22)$; to łączna wariancja $\sum_j\eta_j^2$ decyduje, czy profil zostanie wygładzony. Ograniczenie przyrostów służy tylko temu, by profil był ciągły (Kroki 1 i 4). Ilustracja numeryczna: dla maksymalnego dopuszczalnego profilu $u_{j+1}=\min(u_j,T_{\eps_j}u_j)$ pierwszy mod Fouriera wygasa, gdy $\eps_j=j^{-1/2}$, a utrzymuje się, gdy $\eps_j=j^{-3/4}$.
+\end{remark}
+
+\subsection{Dowód Twierdzenia \ref{thm:sharp}}
+Niech $P(x)=2+\delta\sin(2\pi x)$, gdzie $\delta=\frac1{20}$, i $b(n)=nP(\log_2n)$.
+
+\emph{Defekt $b$.} Dla liczb całkowitych $n\le m$ piszemy $m=(1+\eta)n$ i $x=\log_2n$ oraz kładziemy $\varphi(t)=t\,P(x+\log_2t)$. Wtedy $b(n+m)-b(n)-b(m)=n[\varphi(2+\eta)-\varphi(1+\eta)-\varphi(1)]=:nF(\eta)$. Okresowość daje $F(0)=2P(x+1)-2P(x)=0$, a $\varphi'(t)=P+P'/\ln2$ (obliczone w $x+\log_2t$) daje $F'(0)=\varphi'(2)-\varphi'(1)=0$. Ponieważ $\varphi''(t)=(P'+P''/\ln2)/(t\ln2)$, mamy $|F''|\le C_P:=2\sup|P'+P''/\ln2|/\ln2$. Zatem
+\begin{equation}\label{eq:bdefect}
+b(n+m)-b(n)-b(m)\le\tfrac12C_P\,\eta^2n\le\tfrac12C_P\,\eps_{n+m}^2(n+m)\qquad(n\le m\le(1+\eps_{n+m})n).
+\end{equation}
+\emph{Poprawka.} Niech $\kappa=C_P/(2\ln(5/3))$, $\nu(y)=\kappa\sum_{x\ge y}\eps_x^2/x$ (skończone i dążące do $0$ z założenia) oraz $g(n)=n\nu(n)$. Dla $n\le m\le(1+\eps_{n+m})n$, ponieważ $\nu$ i $\eps$ są nierosnące,
+\[
+\nu(n)-\nu(n+m)\ge\kappa\eps_{n+m}^2\ln\frac{n+m}n\ge\kappa\eps_{n+m}^2\ln2,\qquad
+\nu(m)-\nu(n+m)\ge\kappa\eps_{n+m}^2\ln\frac{n+m}m\ge\kappa\eps_{n+m}^2\ln\frac53,
+\]
+gdzie korzystamy z $m\le\frac32n$. Zatem $g(n+m)-g(n)-g(m)=-n[\nu(n)-\nu(n+m)]-m[\nu(m)-\nu(n+m)]\le-\kappa\ln(5/3)\,\eps_{n+m}^2(n+m)$.
+
+\emph{Ciąg.} Połóżmy $a=b+g$ dla $n\ge N_0$. Na mocy \eqref{eq:bdefect} i wyboru $\kappa$ mamy $a(n+m)\le a(n)+a(m)$ na oknie. Dalej, $a(n)/n=P(\log_2n)+\nu(n)$ ma punkty skupienia $2\pm\delta$. Wreszcie $b(n+1)-b(n)=P+P'/\ln2+O(1/n)\in[2-10{,}1\delta,2+10{,}1\delta]+O(1/n)$ oraz $g(n+1)-g(n)=\nu(n+1)-\kappa\eps_n^2\to0$ (bo $\eps_n\to0$), więc $1\le a(n+1)-a(n)\le3$ dla dużych $n$. \qed
+
+\begin{remark}\label{rem:eps3N}
+Wybór $\eps_N=3/N$ w Twierdzeniu~\ref{thm:sharp}, którego okno zawiera wtedy pary $(n,n)$ i $(n,n+1)$, pokazuje, że same zrównoważone podziały nigdy nie wystarczają, nawet dla monotonicznych ciągów o ograniczonych przyrostach i przy dokładnej podaddytywności.
+\end{remark}
+
+\begin{question}\label{q:noLip}
+Czy Twierdzenie~\ref{thm:narrow} zachodzi bez ograniczenia przyrostów, na przykład dla okien $n\le m\le n+n/\log\log n$?
+\end{question}
+
+\section{Stałe okna: dowód Twierdzenia \ref{thm:fixed}}\label{sec:fixed}
+
+Warunek \eqref{eq:nearsub} jest symetryczny względem $n$ i $m$, więc okna $[\theta_1,\theta_2]$ i $[1/\theta_2,1/\theta_1]$ opisują te same pary; możemy założyć $\theta_1\theta_2\ge1$. Połóżmy
+\[
+\rho_j=\frac{\theta_j}{1+\theta_j}\ (j=1,2),\qquad q=\frac1{\rho_2}>1,\qquad\lambda(n)=\frac{a(n)}n .
+\]
+Dla liczby całkowitej $N$ dopuszczalne $n$ (te, dla których $n/(N-n)\in[\theta_1,\theta_2]$) to liczby całkowite z $[\rho_1N,\rho_2N]$, a \eqref{eq:nearsub} przyjmuje postać
+\begin{equation}\label{eq:conv}
+\lambda(N)\le w\lambda(n)+(1-w)\lambda(N-n)+\frac{f(N)}N,\qquad w=\frac nN\in[\rho_1,\rho_2].
+\end{equation}
+Powiększmy $N_0$ tak, by $N_0(\rho_2-\rho_1)\ge1+\rho_1$.
+
+\begin{lemma}\label{lem:parts}
+Niech $X\ge N_0$ będzie liczbą rzeczywistą, a $N\in[X,qX)$ liczbą całkowitą. Obie części każdego dopuszczalnego podziału $N$ leżą w $[X/(1+\theta_2),X)$.
+\end{lemma}
+
+\begin{proof}
+$n\le\rho_2N<\rho_2qX=X$ oraz $n\ge\rho_1N\ge\rho_1X\ge X/(1+\theta_2)$, gdzie ostatni krok to $\theta_1\theta_2\ge1$. Dla $m=N-n$: $m\ge N/(1+\theta_2)\ge X/(1+\theta_2)$ oraz $m\le N/(1+\theta_1)<qX/(1+\theta_1)=X\frac{1+\theta_2}{\theta_2(1+\theta_1)}\le X$, znów z $\theta_1\theta_2\ge1$.
+\end{proof}
+
+\emph{Krok 1: maksimum w oknie.} Dla rzeczywistego $X\ge N_0$ niech $B(X)=\max\{\lambda(j):X/(1+\theta_2)\le j<X\}$ i $g(X)=\max\{f(N)/N:N\in[X,qX)\}$. Na mocy Lematu~\ref{lem:parts} i \eqref{eq:conv} mamy $\lambda(N)\le B(X)+g(X)$ dla $N\in[X,qX)$. Ponieważ $qX/(1+\theta_2)=X/\theta_2\ge X/(1+\theta_2)$, daje to $B(qX)\le B(X)+g(X)$, a przez indukcję
+\begin{equation}\label{eq:Bdrift}
+\lambda(N)\le B(X)+T(X)\quad(N\ge X),\qquad T(X):=\sum_{i\ge0}g(q^iX).
+\end{equation}
+Na mocy Lematu~\ref{lem:block} (z $r=1/q$) zastosowanego blok po bloku $T(X)\le\frac{2q^3}{q-1}\sum_{n>qX}f(n)/n^2\to0$. Niech $M=\limsup\lambda$; na mocy \eqref{eq:Bdrift} $M<\infty$. Jeśli $M=-\infty$, to koniec. W przeciwnym razie
+\begin{equation}\label{eq:window-near-max}
+B(X)\ge M-T(X)\qquad(X\ge N_0):
+\end{equation}
+każde okno $[X/(1+\theta_2),X)$ zawiera punkt, w którym $\lambda$ różni się od $M$ o co najwyżej $T(X)$.
+
+\begin{lemma}[osiągalność]\label{lem:reach}
+Dla $k\ge0$ i liczby całkowitej $N\ge N_0/\rho_1^k$ nazwijmy $N=n_0,n_1,\dots,n_k$ $k$-łańcuchem, jeśli $n_{i+1}\in\Z\cap[\rho_1n_i,\rho_2n_i]$ dla każdego $i$. Każda liczba całkowita z $[\rho_1^kN+2k,\ \rho_2^kN-2k]$ jest końcem pewnego $k$-łańcucha startującego z $N$.
+\end{lemma}
+
+\begin{proof}
+Niech $S(N)=\Z\cap[\rho_1N,\rho_2N]$. Dla $N\ge N_0$ mamy $\lceil\rho_1(N+1)\rceil\le\rho_1N+\rho_1+1\le\rho_2N$, więc $S(N)$ i $S(N+1)$ zachodzą na siebie lub sąsiadują, a $\bigcup_{N\in[A,B]}S(N)\supseteq\Z\cap[\rho_1A+1,\rho_2B-1]$ dla liczb całkowitych $N_0\le A\le B$. Jeśli każda liczba całkowita z $[\rho_1^kN+c,\rho_2^kN-c]$ jest osiągalna w $k$ krokach, to najmniejsza taka liczba jest $\le\rho_1^kN+c+1$, a największa $\ge\rho_2^kN-c-1$, więc w $k+1$ krokach osiągalna jest każda liczba całkowita z $[\rho_1^{k+1}N+\rho_1(c+1)+1,\rho_2^{k+1}N-\rho_2(c+1)-1]$. Zatem zapas $c_k=2k$ wystarcza.
+\end{proof}
+
+\emph{Krok 2: wartości bliskie maksimum się rozprzestrzeniają.} Niech $\eps(j)=\sup_{j'\ge j}(\lambda(j')-M)^+\to0$. Jeśli $n_{i+1}\in[\rho_1n_i,\rho_2n_i]$ i $D_i=M-\lambda(n_i)$, to \eqref{eq:conv} z $\lambda(n_i-n_{i+1})\le M+\eps(n_i/(1+\theta_2))$ i $w\ge\rho_1$ daje
+\begin{equation}\label{eq:prop}
+D_{i+1}\le\rho_1^{-1}\bigl(D_i+\eps(n_i/(1+\theta_2))+f(n_i)/n_i\bigr).
+\end{equation}
+
+\emph{Krok 3: zakończenie.} Ustalmy $k$ z $(\rho_2/\rho_1)^k>1+\theta_2$. Dla dużej liczby całkowitej $Y$ połóżmy $X=(Y-2k)/\rho_1^k$. Dla dużych $Y$ mamy $(Y-2k)(\rho_2/\rho_1)^k\ge(1+\theta_2)(Y+2k)$, więc okno $[X/(1+\theta_2),X)$ leży w $[(Y+2k)/\rho_2^k,(Y-2k)/\rho_1^k]$ i na mocy Lematu~\ref{lem:reach} każda liczba całkowita $N$ z tego okna rozpoczyna $k$-łańcuch kończący się w $Y$. Na mocy \eqref{eq:window-near-max} wybierzmy takie $N$ z $D_0\le T(X)$. Każde $n_i\ge Y$, więc na mocy \eqref{eq:prop}
+\[
+M-\lambda(Y)=D_k\le\rho_1^{-k}\Bigl(T(X)+k\sup_{j\ge Y/(1+\theta_2)}\bigl(\eps(j)+f(j)/j\bigr)\Bigr)\xrightarrow[Y\to\infty]{}0 .
+\]
+Zatem $\liminf\lambda\ge M$ i $\lambda$ jest zbieżna. \qed
+
+\begin{remark}[rozmiary bliskie rekordowym]\label{rem:record}
+Jeśli $a(n)\le Kn$, Twierdzenie~\ref{thm:fixed} zachodzi, gdy \eqref{eq:nearsub} zakłada się tylko dla $n+m$ z $a(n+m)/(n+m)\ge M-\delta$, dla ustalonego $\delta>0$: w Kroku 1 używamy $B'(X)=\max(B(X),M-\delta)$, które nadal spełnia $B'(qX)\le B'(X)+g(X)$; w Kroku 3 każdy rozmiar wzdłuż łańcucha ma $D_i<\delta$ dla dużych $Y$.
+\end{remark}
+
+\begin{remark}[jeden stosunek nie wystarcza]\label{rem:single}
+Jeśli $\theta_1=\theta_2=p/q$, ograniczone są tylko $N$ podzielne przez $p+q$; jeśli $\theta$ jest niewymierne, żadna para liczb całkowitych nie jest ograniczona. Nawet ciągły analog zawodzi dla złotej proporcji $\varphi$: ponieważ $1+\varphi=\varphi^2$, funkcja $a(x)=xP(\log_\varphi x)$ z $1$-okresowym $P$ spełnia $a(y+\varphi y)=a(y)+a(\varphi y)$, a $a(x)/x$ nie ma granicy.
+\end{remark}
+
+\begin{remark}[tempo]
+Jedynym wejściem ilościowym jest $k=\lceil\ln(1+\theta_2)/\ln(\rho_2/\rho_1)\rceil$ i wzmocnienie $\rho_1^{-k}$, które jest nieograniczone, gdy okno się kurczy. Dla okien kurczących się do stosunku $1$ ostrym warunkiem jest \eqref{eq:diverge} (Twierdzenia~\ref{thm:narrow}, \ref{thm:sharp}); dla okien kurczących się do stosunku $\theta_0\ne1$ ostry warunek jest nieznany. Tam człony pierwszego rzędu w Kroku 5 Rozdziału~\ref{sec:narrow} się nie znoszą, więc odpowiedź może być inna.
+\end{remark}
+
+\section{Okna uśrednione: dowód Twierdzenia \ref{thm:avg}}\label{sec:avg}
+
+\subsection{Losowy łańcuch podziałów}
+Niech $0<\beta_1<\beta_2<1$. Dla $n$ z $W_n\ne\emptyset$ i $y<n$ połóżmy
+\[
+K(n,y)=\frac yn\cdot\frac{\mathbf 1[y\in W_n]+\mathbf 1[n-y\in W_n]}{|W_n|}.
+\]
+Jest to rozkład następnego stanu łańcucha \emph{wybierz $a\in W_n$ jednostajnie; przejdź do $a$ z prawdopodobieństwem $a/n$, w przeciwnym razie do $n-a$}. Zatem $K\ge0$, $\sum_yK(n,y)=1$, a przy $u(y)=L(y)/y$
+\begin{equation}\label{eq:Kavg}
+\sum_yK(n,y)u(y)=\frac1{n|W_n|}\sum_{a\in W_n}\bigl[L(a)+L(n-a)\bigr],
+\end{equation}
+więc \eqref{eq:avg} przyjmuje postać $u(n)\le\sum_yK(n,y)u(y)+e(n)/n$. Każdy następny stan leży w $[r_{\rm lo}n,r_{\rm hi}n]$, gdzie $r_{\rm lo}=\min(\beta_1,1-\beta_2)$ i $r_{\rm hi}=\max(\beta_2,1-\beta_1)<1$.
+
+\begin{lemma}[zatrzymanie opcjonalne]\label{lem:stop}
+Niech $S\subseteq\N$, $N\in\N$, i określmy rekurencyjnie (przez indukcję zupełną) $\mathrm{hit}(x)=1$ dla $x\in S$, $\mathrm{hit}(x)=0$ dla $x\notin S$, $x<N$, oraz $\mathrm{hit}(x)=\sum_yK(x,y)\mathrm{hit}(y)$ w pozostałych przypadkach; a także $\mathrm{err}(x)=0$ dla $x\in S$ lub $x<N$ oraz $\mathrm{err}(x)=e(x)/x+\sum_yK(x,y)\mathrm{err}(y)$ w pozostałych przypadkach. Załóżmy, że $d\ge c$ na $S$, $d\ge0$ na $[r_{\rm lo}N,\infty)$ oraz $d(x)\ge\sum_yK(x,y)d(y)-e(x)/x$ dla $x\ge N$, $x\notin S$. Wtedy $d(x)\ge c\,\mathrm{hit}(x)-\mathrm{err}(x)$ dla $x\ge r_{\rm lo}N$.
+\end{lemma}
+
+\begin{proof}
+Indukcja zupełna względem $x$: dla $x\ge N$, $x\notin S$ łączymy nierówność jednokrokową z założeniem indukcyjnym w następnych stanach, które są $<x$ i $\ge r_{\rm lo}N$.
+\end{proof}
+
+\begin{lemma}[budżet błędu]\label{lem:budget}
+Jeśli $N\ge M\ge1$ i $N\ge 2r_{\rm hi}/(1-r_{\rm hi})$, to $\mathrm{err}(x)\le K_0\sum_{i>M}e(i)/i^2$ dla wszystkich $x$, gdzie $K_0=2/(r_{\rm hi}(1-r_{\rm hi}))$.
+\end{lemma}
+
+\begin{proof}
+Niech $\mathcal B(x)=K_0\sum_{M<i\le x/r_{\rm hi}}e(i)/i^2$. Dla $x\ge N$ i $y\le r_{\rm hi}x$ Lemat~\ref{lem:block} daje $e(x)/x+\mathcal B(y)\le\mathcal B(x)$; zatem $\mathrm{err}\le\mathcal B$ przez indukcję zupełną.
+\end{proof}
+
+\subsection{Trafienie w dołek}
+Na gałęzi ,,przejdź do $a$'' krok logarytmiczny to $\log(x/a)\in[\sigma_1,\sigma_2]=[\log(1/\beta_2),\log(1/\beta_1)]$. Połóżmy $\bar\sigma=(\sigma_1+\sigma_2)/2$, $\eta=(\sigma_2-\sigma_1)/4$, $B=\log(1/r_{\rm lo})$, $c_1=\beta_1^2/(2(\beta_2-\beta_1))$ i $x_0=2/(\beta_2-\beta_1)$.
+
+\begin{lemma}[podgęstość]\label{lem:subdens}
+Niech $x\ge x_0$ i $[\alpha',\beta']\subseteq[\sigma_1,\sigma_2]$, przy czym $t:=\beta_1x(\beta'-\alpha')\ge4$. Jeden krok z $x$ prowadzi do punktu $y$ z $\log(x/y)\in[\alpha',\beta']$ z prawdopodobieństwem co najmniej $c_1(\beta'-\alpha')$.
+\end{lemma}
+
+\begin{proof}
+Dopuszczalne $y$ obejmują liczby całkowite z $[xe^{-\beta'},xe^{-\alpha'}]\subseteq W_x$, których jest co najmniej $xe^{-\beta'}(\beta'-\alpha')-1\ge t-1$. Każda jest wybierana z prawdopodobieństwem $1/|W_x|$, a następnie przyjmowana z prawdopodobieństwem $y/x\ge\beta_1$. Przy $D'=(\beta_2-\beta_1)x\ge2$ i $|W_x|\le D'+1$ prawdopodobieństwo wynosi co najmniej $\beta_1(t-1)/(D'+1)\ge\beta_1t/(2D')=c_1(\beta'-\alpha')$, gdzie środkowa nierówność to $D'(t-2)\ge t$.
+\end{proof}
+
+\begin{lemma}[trafienie]\label{lem:hit}
+Niech $0<w<(\sigma_2-\sigma_1)/2$ i $I=[n_1,e^wn_1]$. Połóżmy $D_0=\bar\sigma^2/\eta+w$, $J=\lceil(D_0+B)/\bar\sigma\rceil$, $p=(c_1w/J)^J$ i $n^*=\max(x_0,4J/(\beta_1w))$. Dla każdego $n_1\ge n^*$ i każdego $n\ge n_1e^{D_0+B}$ łańcuch startujący z $n$ odwiedza $I$ z prawdopodobieństwem co najmniej $p$.
+\end{lemma}
+
+\begin{proof}
+\emph{Strefa lądowania.} Łańcuch ściśle maleje, a każdy krok mnoży stan przez co najmniej $e^{-B}$. Wchodzi więc do $Z=[n_1e^{D_0},n_1e^{D_0+B}]$ w pewnym czasie zatrzymania $\tau$.
+
+\emph{Zaplanowane schodzenie.} W $X_\tau=x\in Z$ niech $y=\log x-\log n_1-w/2\in[D_0-w/2,D_0+B]$ i $j=\lceil y/\bar\sigma\rceil\le J$. Wtedy $y/j\le\bar\sigma$ oraz $y/j\ge\bar\sigma y/(y+\bar\sigma)\ge\bar\sigma-\eta$, bo $y\ge\bar\sigma^2/\eta$. Planujemy $j$ kroków na gałęzi ,,przejdź do $a$'', z których $i$-ty ma krok logarytmiczny w $[y/j-w/(2j),y/j+w/(2j)]\subseteq[\sigma_1,\sigma_2]$ (bo $w/(2j)<\eta$). Wzdłuż planu każdy stan jest $\ge n_1\ge n^*$, więc $t=\beta_1X\cdot w/j\ge4$, a Lemat~\ref{lem:subdens} daje prawdopodobieństwo warunkowe $\ge c_1w/j\ge c_1w/J$ dla każdego zaplanowanego kroku. Jeśli wszystkie kroki są zgodne z planem, łączne zejście wynosi $y\pm w/2$, więc łańcuch jest w $I$. Ponieważ $c_1w/J\le c_1(\sigma_2-\sigma_1)/2\le\beta_1/4<1$ (z $\log(\beta_2/\beta_1)\le(\beta_2-\beta_1)/\beta_1$), prawdopodobieństwo wynosi co najmniej $(c_1w/J)^J=p$. Mocna własność Markowa w chwili $\tau$ kończy dowód.
+\end{proof}
+
+\subsection{Dowód Twierdzenia \ref{thm:avg}}
+Najpierw postać odwrócona. Jeśli $L$ jest niemalejąca, $L(n+1)-L(n)\le C$ i $L(n)\le Cn$, to $L'(n)=Cn-L(n)$ jest nieujemna, niemalejąca, ma kroki co najwyżej $C$ i spełnia $L'(n)/n=C-u(n)$, a odwrócona nierówność uśredniona dla $L$ przy rozmiarach bliskich $\liminf$ to \eqref{eq:avg} dla $L'$ przy rozmiarach bliskich $\limsup$. Wystarczy więc udowodnić pierwszą postać.
+
+Niech $\ell=\liminf u<s$; wyprowadzimy sprzeczność. Ustalamy stałe w następującej kolejności:
+\begin{itemize}[leftmargin=2em]
+\item $\lambda=\frac12\min(\delta,s-\ell)$ i $\delta_1=\frac13(s-\lambda-\ell)>0$;
+\item $w=\min\bigl(\delta_1/(C+1),(\sigma_2-\sigma_1)/4\bigr)$ oraz $p,D:=D_0+B,n^*$ z Lematu~\ref{lem:hit};
+\item $\sigma_0=\lambda p/8$ oraz $N$ z $N\ge n_0$, $N\ge2r_{\rm hi}/(1-r_{\rm hi})$, $K_0\sum_{i>N}e(i)/i^2\le\sigma_0$ i $u\le s+\sigma_0$ na $[r_{\rm lo}N,\infty)$.
+\end{itemize}
+\emph{Dołek.} Wybierzmy $n_1\ge\max(N,n^*)$ z $u(n_1)\le\ell+\delta_1$. Dla $x\in I=[n_1,e^wn_1]$ mamy $u(x)\le(L(n_1)+C(x-n_1))/x\le u(n_1)+Cw\le\ell+2\delta_1<s-\lambda$.
+
+\emph{Zbiór zatrzymania.} Niech $S=\{x:u(x)<s-\lambda\}\supseteq I$ i $d=s+\sigma_0-u$. Wtedy $d\ge0$ na $[r_{\rm lo}N,\infty)$ i $d>\lambda$ na $S$. Dla $x\ge N$ z $x\notin S$ mamy $u(x)\ge s-\lambda\ge s-\delta$, więc \eqref{eq:avg} zachodzi w $x$, a na mocy \eqref{eq:Kavg} i $\sum_yK(x,y)=1$ daje to $d(x)\ge\sum_yK(x,y)d(y)-e(x)/x$.
+
+\emph{Start.} Wybierzmy $n\ge n_1e^{D}$ z $u(n)\ge s-\lambda p/4$; wtedy $d(n)\le\sigma_0+\lambda p/4$.
+
+\emph{Sprzeczność.} Na mocy Lematów~\ref{lem:stop}, \ref{lem:budget} i \ref{lem:hit}, oraz ponieważ $I\subseteq S\cap[N,\infty)$, mamy $d(n)\ge\lambda\,\mathrm{hit}(n)-\mathrm{err}(n)\ge\lambda p-\sigma_0$. Zatem $\lambda p-\sigma_0\le\sigma_0+\lambda p/4$, czyli $\frac34\lambda p\le\frac14\lambda p$, co jest fałszem. \qed
+
+\begin{remark}[potrzebna jest dodatnia szerokość]\label{rem:balanced}
+Dla $\beta_1=\beta_2=\frac12$ założenie dotyczy tylko podziału zrównoważonego, a teza nie zachodzi na mocy Uwagi~\ref{rem:eps3N}. W dowodzie dodatnia szerokość wchodzi przez Lemat~\ref{lem:subdens}, który wymaga $\sigma_2>\sigma_1$. Twierdzenie~\ref{thm:avg} zawiera Twierdzenie~\ref{thm:fixed} dla ciągów o ograniczonych krokach (nierówności punktowe pociągają uśrednione), a także Uwagę~\ref{rem:record}.
+\end{remark}
+
+\section{Iloraz kolejnych diagonalnych liczb Ramseya}\label{sec:ramsey}
+
+Wszystkie kolorowania to kolorowania par skończonego zbioru na czerwono i niebiesko. Korzystamy z ograniczenia Erd\H{o}sa--Szekeresa $R(s,t)\le\binom{s+t-2}{s-1}$ \cite{ES35} oraz ograniczenia Erd\H{o}sa $R(k,k)>2^{k/2}$ dla $k\ge3$ \cite{Erd47}.
+
+\begin{lemma}\label{lem:es-maxclique}
+Niech $k\ge2$ i niech kolorowanie zbioru $W$ mocy $n$ nie ma czerwonego $K_k$ ani niebieskiego $K_{k+1}$. Niech $\Delta$ będzie największą liczbą niebieskich sąsiadów, jaką wierzchołek $W$ ma wewnątrz $W$. Wtedy dla każdej liczby całkowitej $j\ge0$
+\[
+n\ \le\ (k-1)+\frac{(k-1)\Delta}{j+1}+T(k,j).
+\]
+\end{lemma}
+
+\begin{proof}
+Niech $A$ będzie czerwoną kliką maksymalnej mocy $a$; wtedy $1\le a\le k-1$. Nazwijmy $v\in W\setminus A$ \emph{złym}, jeśli ma co najmniej $j+1$ niebieskich sąsiadów w $A$. Każdy wierzchołek $A$ ma co najwyżej $\Delta$ niebieskich sąsiadów, więc między $A$ a $W\setminus A$ jest co najwyżej $a\Delta$ niebieskich par i co najwyżej $a\Delta/(j+1)$ złych wierzchołków. Każdy pozostały wierzchołek $v\in W\setminus A$ ma niebieskie sąsiedztwo $S_v\subseteq A$ z $|S_v|\le j$; grupujemy te wierzchołki w klasy $C_S=\{v:S_v=S\}$.
+
+Ustalmy $S$ z $|S|=i\le j$. Każdy wierzchołek $C_S$ jest połączony czerwonymi krawędziami ze wszystkimi wierzchołkami $A\setminus S$. Jeśli $Q\subseteq C_S$ jest czerwoną kliką, to $(A\setminus S)\cup Q$ jest czerwoną kliką mocy $a-i+|Q|$, więc $|Q|\le i$ z maksymalności $A$. Zatem $C_S$ nie ma czerwonego $K_{i+1}$ ani (leżąc w $W$) niebieskiego $K_{k+1}$, więc
+\[
+|C_S|\le R(i+1,k+1)-1\le\binom{i+k}{i}-1 .
+\]
+Zbiorów $S$ mocy $i$ jest $\binom ai\le\binom{k-1}i$. Sumując, dostajemy $n\le a+a\Delta/(j+1)+\sum_{i\le j}\binom{k-1}{i}\bigl[\binom{i+k}i-1\bigr]$, przy czym $a\le k-1$.
+\end{proof}
+
+\begin{proof}[Dowód \eqref{eq:family}]
+Niech $N=R(k+1,k+1)-1$ i ustalmy kolorowanie $K_N$ bez jednokolorowego $K_{k+1}$. Ustalmy wierzchołek $v_0$; jedno z jego dwóch jednokolorowych sąsiedztw, powiedzmy czerwone, $W$, ma $n=|W|\ge(N-1)/2$. Wewnątrz $W$ nie ma czerwonego $K_k$ (rozszerzyłby się o $v_0$) ani niebieskiego $K_{k+1}$. Niech $u\in W$ ma maksymalną liczbę $\Delta$ niebieskich sąsiadów w $W$, a $U$ niech będzie zbiorem tych sąsiadów. Wtedy $U$ nie ma czerwonego $K_k$ (leży w $W$) ani niebieskiego $K_k$ (rozszerzyłby się o $u$), więc $\Delta=|U|\le R(k,k)-1$. Lemat~\ref{lem:es-maxclique} daje
+\[
+\frac{N-1}2\le n\le(k-1)+\frac{(k-1)(R(k,k)-1)}{j+1}+T(k,j),
+\]
+co po przekształceniu daje \eqref{eq:family}.
+\end{proof}
+
+\begin{proof}[Dowód \textup{(i)} i \textup{(ii)}]
+Zapiszmy \eqref{eq:family} jako $R(k+1,k+1)\le\bigl(\frac{2(k-1)}{j+1}+\frac{E(k,j)}{R(k,k)}\bigr)R(k,k)$, gdzie $E(k,j)=2T(k,j)+2(k-1)j/(j+1)+2$, i niech
+\[
+D(k)=\min_{j\ge0}\Bigl(\frac{2(k-1)}{j+1}+\frac{E(k,j)}{R_{\rm low}(k)}\Bigr),\qquad R_{\rm low}(2)=2,\ R_{\rm low}(3)=6,\ R_{\rm low}(k)=\lfloor2^{k/2}\rfloor+1\ (k\ge4).
+\]
+Ponieważ $R(k,k)\ge R_{\rm low}(k)$, mamy $R(k+1,k+1)\le D(k)R(k,k)$.
+
+\emph{Oszacowania entropijne.} Dla $j/(k-1)\le\alpha\le\frac12$ mamy $\sum_{i\le j}\binom{k-1}i\le2^{(k-1)h(\alpha)}$, a ponieważ $y\mapsto(y+k)h(y/(y+k))$ jest rosnąca, $\binom{j+k}j\le2^{k(1+\alpha)h(\alpha/(1+\alpha))}$ dla $j\le\alpha k$. Zatem $T(k,j)\le2^{kF(\alpha)}$, gdzie $F(\alpha)=h(\alpha)+(1+\alpha)h(\alpha/(1+\alpha))$ jest funkcją rosnącą na $(0,\frac12)$ z $F(\alpha^*)=\frac12$.
+
+\emph{Duże $k$.} Weźmy $\alpha=0{,}0405$, dla którego $F(\alpha)<0{,}49153$, oraz $j=\lceil\alpha(k-1)\rceil-1$, tak że $(j+1)\ge\alpha(k-1)$ i $j<\alpha k$. Wtedy dla $k\ge1000$
+\[
+D(k)\le\frac2\alpha+\frac{2\cdot2^{0{,}49153k}+2k}{2^{k/2}}\le49{,}383+2^{-7{,}4}+2^{-489}<50 .
+\]
+\emph{Małe $k$.} Dla $2\le k\le1500$ obliczyliśmy $D(k)$ dokładnie w arytmetyce wymiernej (Rozdział~\ref{sec:checks}); w tym zakresie $D(k)\le47{,}63$, a maksimum przypada na $k=1478$. Dla $k=1$ mamy $R(2,2)=2\le50$. To dowodzi (i).
+
+Dla (ii) niech $\alpha<\alpha^*$ i $j=\lceil\alpha(k-1)\rceil-1$. Wtedy $F(\alpha)<\frac12$ i $D(k)\le 2/\alpha+2^{1+k(F(\alpha)-1/2)}+o(1)\to2/\alpha$. Przejście $\alpha\uparrow\alpha^*$ daje $\limsup D(k)\le2/\alpha^*$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+$k$ & optymalne $j$ & $D(k)\le$ & $k$ & optymalne $j$ & $D(k)\le$\\
+\midrule
+2 & 0 & 3,000 & 100 & 4 & 39,631\\
+5 & 0 & 8,333 & 200 & 9 & 42,925\\
+10 & 1 & 14,788 & 500 & 21 & 45,459\\
+20 & 1 & 19,762 & 1000 & 42 & 46,767\\
+31 & 2 & 29,935 & 1478 & 62 & 47,627\\
+50 & 2 & 32,760 & $\infty$ & $\sim\alpha^*k$ & 48,287\\
+\bottomrule
+\end{tabular}
+\caption{Ograniczenia $R(k+1,k+1)\le D(k)R(k,k)$ z \eqref{eq:family} przy $R(k,k)\ge\lfloor2^{k/2}\rfloor+1$. Dla $k\le8$ optimum to $j=0$, czyli klasyczne ograniczenie.}
+\end{table}
+
+\begin{remark}[porównanie]
+Przez twierdzenie Erd\H{o}sa--Szemer\'ediego ten sam argument stożkowy daje ograniczony iloraz z niejawną stałą; z jawną wersją Liu \cite[Twierdzenie 1]{Liu26} daje $R(k+1,k+1)\le4718\,R(k,k)+4$ dla $k\ge20$. Wcześniejsza, bardziej zgrubna optymalizacja Lematu~\ref{lem:es-maxclique} (próg złych wierzchołków $10\eps t$, $\eps=1/4000$) daje $R(k+1,k+1)\le8000\,R(k,k)+1$ dla $k\ge200$; ta wersja została sprawdzona w Lean~4 z Mathlib (Rozdział~\ref{sec:checks}). Stałą w Twierdzeniu~\ref{thm:ramsey} ograniczają dwie straty: czynnik $2$ z wyboru $W$ wewnątrz jednego sąsiedztwa oraz bilans entropijny $F(\alpha)=\frac12$, który porównuje zliczenie Erd\H{o}sa--Szekeresa z dolnym ograniczeniem Erd\H{o}sa. Poprawienie którejkolwiek z nich obniżyłoby $48{,}29$.
+\end{remark}
+
+\section{Konsekwencje dla problemu Erd\H{o}sa \#77}\label{sec:77}
+
+\begin{proof}[Dowód Wniosku~\ref{cor:77}]
+Niech $L(k)=\log_2R(k,k)$, przy czym $L(0)=0$. Funkcja ta jest niemalejąca, $0\le L(k)\le2k$, a na mocy Twierdzenia~\ref{thm:ramsey}(i) $0\le L(k+1)-L(k)\le\log_250<5{,}65$. Warunek (a) to \eqref{eq:nearsub} dla $L$ z $f=\psi$ na oknie Twierdzenia~\ref{thm:narrow}. Warunek (b) to \eqref{eq:nearsub} na stałym oknie stosunków, dla $L$ (postać górna) albo dla $2k-L(k)$ (postać dolna, z $L(k)\le2k$), więc stosuje się Twierdzenie~\ref{thm:fixed}. Warunek (c) to \eqref{eq:avg} dla $L$ przy rozmiarach bliskich rekordowym, więc stosuje się Twierdzenie~\ref{thm:avg}. W każdym przypadku $L(k)/k$ jest zbieżny, tzn.\ $R(k,k)^{1/k}$ jest zbieżny.
+\end{proof}
+
+Na mocy Uwagi~\ref{rem:record} w (b) postać górna jest potrzebna tylko przy rozmiarach, w których wartość różni się od $\limsup$ o czynnik co najwyżej $2^\delta$, a postać dolna tylko przy rozmiarach bliskich $\liminf$. Okno w (b) można wybrać daleko od zrównoważonego, co ma znaczenie, ponieważ kilka naturalnych strategii dowodzenia nierówności dziedziczenia zawodzi na konkretnych zakresach stosunków podziału.
+
+\section{Sprawdzenia komputerowe i weryfikacja formalna}\label{sec:checks}
+
+\emph{Dokładne obliczenia dla Twierdzenia~\ref{thm:ramsey}(i).} Skrypt \texttt{checks/ratio\_bound.py} oblicza $D(k)$ dla $2\le k\le1500$ w dokładnej arytmetyce wymiernej, przeglądając kolejne $j$, dopóki człon addytywny nie przekroczy $60R_{\rm low}(k)$. Jego wynik \texttt{checks/ratio\_bound\_2\_1500.txt} kończy się wierszem \texttt{all D(k)<=50: True; worst D=47.627269 at k=1478}. Skrypt \texttt{checks/ratio\_asymptotic.py} certyfikuje arytmetyką przedziałową $F(0{,}0405)<0{,}49153$ oraz $\alpha^*\in[0{,}041419,0{,}041420]$.
+
+\emph{Lean 4.} Repozytorium projektu, z którego wyrosła ta praca, zawiera formalizacje w Lean~4/Mathlib: bardziej zgrubnego ograniczenia $R(k+1,k+1)\le8000R(k,k)+1$ ($k\ge200$) wraz z definicjami $R$; lematu o stałym oknie (Twierdzenie~\ref{thm:fixed}) z członem błędu i jego wersji dla rozmiarów bliskich rekordowym; oraz lematu o oknie uśrednionym (Twierdzenie~\ref{thm:avg}) w postaci jądrowej, razem z Wnioskiem~\ref{cor:77}(c) przy założeniu ograniczonego ilorazu. Wszystkie zależą tylko od aksjomatów \texttt{propext}, \texttt{Classical.choice} i \texttt{Quot.sound}. Twierdzenia~\ref{thm:narrow}, \ref{thm:sharp} i stała $50$ nie są sformalizowane.
+
+\section*{Podziękowania i wykorzystanie narzędzi obliczeniowych}
+\emph{Wykorzystanie narzędzi AI.} Autor korzystał z Claude (Anthropic) i DeepSeek jako asystentów: w analizie eksploracyjnej, obliczeniach symbolicznych i numerycznych, przygotowaniu i sprawdzaniu dowodów oraz redakcji manuskryptu. Systemy te nie są autorami. Autor ponosi pełną odpowiedzialność za treść pracy. Przekład polski przygotowano z pomocą Claude (Anthropic) i DeepSeek na podstawie wersji angielskiej.
+
+Formalizacje w Lean~4/Mathlib opisane w Rozdziale~\ref{sec:checks} wykonano w repozytorium projektu; skrypty w dokładnej arytmetyce znajdują się w \texttt{checks/}.
+
+\begin{thebibliography}{99}
+\bibitem{BEFS} S.~A.~Burr, P.~Erd\H{o}s, R.~J.~Faudree i R.~H.~Schelp, On the difference between consecutive Ramsey numbers, \emph{Utilitas Math.} \textbf{35} (1989), 115--118.
+\bibitem{Canli26} A.~Canli, $R(k,k)\le(3.4827+o(1))^k$, unconditionally, and off-diagonal bounds for $R(k,\gamma k)$, repozytorium GitHub (listopad 2026), \url{https://github.com/arhancanli/quantavane-diagonal-ramsey}.
+\bibitem{CGMS} M.~Campos, S.~Griffiths, R.~Morris i J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, \emph{Ann. of Math. (2)} \textbf{203} (2026), nr~3, 869--932; arXiv:2303.09521.
+\bibitem{dBE52} N.~G.~de Bruijn i P.~Erd\H{o}s, Some linear and some quadratic recursion formulas.~II, \emph{Indag. Math.} \textbf{14} (1952), 152--163.
+\bibitem{DS13} M.~Drmota i W.~Szpankowski, A master theorem for discrete divide and conquer recurrences, \emph{J. ACM} \textbf{60} (2013), nr~3, 1--49 (rozszerzone streszczenie w SODA 2011).
+\bibitem{EP77} Erd\H{o}s Problems, Problem \#77, \url{https://www.erdosproblems.com/77}.
+\bibitem{Erd47} P.~Erd\H{o}s, Some remarks on the theory of graphs, \emph{Bull. Amer. Math. Soc.} \textbf{53} (1947), 292--294.
+\bibitem{ES35} P.~Erd\H{o}s i G.~Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\bibitem{ErdSz72} P.~Erd\H{o}s i A.~Szemer\'edi, On a Ramsey type theorem, \emph{Period. Math. Hungar.} \textbf{2} (1972), 295--299.
+\bibitem{FR20} Z.~F\"uredi i I.~Z.~Ruzsa, Nearly subadditive sequences, \emph{Acta Math. Hungar.} \textbf{161} (2020), 401--411; arXiv:1810.11723.
+\bibitem{GNNW} P.~Gupta, N.~Ndiaye, S.~Norin i L.~Wei, Optimizing the CGMS upper bound on Ramsey numbers, arXiv:2407.19026.
+\bibitem{Grinsztajn26} M.~Grinsztajn, Proof note and verifier for a diagonal Ramsey upper bound below 3.792, repozytorium GitHub (2026), \url{https://github.com/maaxgrin/ramsey-3792-bound}.
+\bibitem{GHS} E.~Gwynne, N.~Holden i X.~Sun, A distance exponent for Liouville quantum gravity, \emph{Probab. Theory Related Fields} \textbf{173} (2019), 931--997; arXiv:1606.01214.
+\bibitem{LRX} M.~Liang, S.~Radziszowski i X.~Xu, On a diagonal conjecture for classical Ramsey numbers, \emph{Discrete Appl. Math.} \textbf{267} (2019), 195--200.
+\bibitem{Liu26} D.~Liu, Remarks on a theorem of Erd\H{o}s and Szemer\'edi, arXiv:2602.03865 (2026).
+\bibitem{LuWang26} Z.~Lu i S.~Wang, Retained-set descent for diagonal Ramsey numbers, arXiv:2609.14525 (2026).
+\bibitem{OpenAI1014} On the ratio of $R(k,\ell)$ and $R(k,\ell+1)$, notatka przypisywana wewnętrznemu modelowi OpenAI (2026), \url{https://cdn.openai.com/pdf/6dc7175d-d9e7-4b8d-96b8-48fe5798cd5b/Ramsey.pdf}.
+\bibitem{Roura} S.~Roura, Improved master theorems for divide-and-conquer recurrences, \emph{J. ACM} \textbf{48} (2001), 170--205.
+\bibitem{Walker} K.~Walker, Dichromatic graphs and Ramsey numbers, \emph{J. Combin. Theory} \textbf{5} (1968), 238--243.
+\bibitem{ZBS26} Z.~Zhao, W.~Booth-Clibborn i C.~Schwahn, $R(k,k)\le3.4986238^k$, rozwinięcie w Lean~4 i preprint, repozytorium GitHub (październik 2026), \url{https://github.com/w2ll2am/diagonal-ramsey}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,270 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem{question}{Question}[section]
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+
+\title[Barriers for the diagonal Ramsey limit]{Three barriers for proving that\\ $\lim R(k,k)^{1/k}$ exists}
+\author{Micha\l{} Kardy\'s}
+\date{Draft of 24 October 2026. This version: 26 November 2026.}
+
+\begin{document}
+
+\begin{abstract}
+Whether $\lim_kR(k,k)^{1/k}$ exists is Erd\H{o}s problem \#77. By Fekete-type lemmas it would follow from near-subadditivity or near-superadditivity of $\log_2R(k,k)$ on a window of split ratios. We record three obstacles to proving such inequalities.
+(1) A \emph{relativisation barrier}: an explicit integer-valued function $r(s,t)$ satisfies the Erd\H{o}s--Szekeres recursion with the Greenwood--Gleason parity refinement, Walker's inequality, the best known diagonal and off-diagonal asymptotic bounds, the bounded ratio $r(k+1,k+1)\le50r(k,k)$, and the diagonal conjecture of Liang, Radziszowski and Xu, together with its antidiagonal iterate. Yet $r(k,k)^{1/k}$ oscillates between $2^{1.2}$ and $2^{1.5}$. So no argument that uses only these inequalities proves the existence of the limit.
+(2) \emph{Twisted products} of critical colourings, a natural family of constructions for superadditivity, always contain a monochromatic clique of the forbidden size.
+(3) \emph{Count-based deletion}, which certifies a large clique-free induced subcolouring from the number of monochromatic cliques alone, could prove the needed inheritance inequality only if $\limsup R(k,k)^{1/k}\le2.18\ldots$, Conlon's multiplicity constant. That would be a new upper bound far below the current $3.8$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $R(s,t)$ be the two-colour Ramsey number, $R(k)=R(k,k)$ and $L(k)=\log_2R(k)$. It is known that $\sqrt2\le\liminf R(k)^{1/k}\le\limsup R(k)^{1/k}\le3.8$ \cite{Erd47,CGMS,GNNW}, and whether the limit exists is Erd\H{o}s problem \#77 \cite{EP77}. Fekete-type lemmas reduce existence to a two-term inequality on a window of split ratios. Write $\psi$ for a non-decreasing function with $\sum\psi(n)/n^2<\infty$. Each of the following suffices for some fixed window $0<\theta_1<\theta_2$ \cite{FR20,paperA}:
+\begin{align}
+L(a+b)&\le L(a)+L(b)+\psi(a+b)\qquad(\theta_1\le a/b\le\theta_2),\tag{Sub}\\
+L(a+b)&\ge L(a)+L(b)-\psi(a+b)\qquad(\theta_1\le a/b\le\theta_2).\tag{Sup}
+\end{align}
+(Sub) would follow from an \emph{inheritance} statement: every colouring of $K_{R(a+b)-1}$ without monochromatic $K_{a+b}$ contains an induced subcolouring without monochromatic $K_b$ on at least $R(a+b)/(R(a)2^{\psi})$ vertices. (Sup) would follow from a \emph{construction} that composes critical colourings for $K_a$ and $K_b$ into one for $K_{a+b}$ with a small loss. This note records three barriers, one for each kind of argument:
+\begin{itemize}[leftmargin=2em]
+\item arguments that use only known numerical inequalities between Ramsey numbers (Section~\ref{sec:numerical});
+\item constructions by twisted products (Section~\ref{sec:twisted});
+\item inheritance proofs whose certificate depends only on the number of monochromatic cliques (Section~\ref{sec:count}).
+\end{itemize}
+Section~\ref{sec:remarks} collects smaller remarks.
+
+\section{A relativisation barrier}\label{sec:numerical}
+
+\subsection{The property list}
+Let $r:\mathbb Z_{\ge1}^2\to\mathbb Z_{\ge1}$. Each of the following is a theorem about $R$:
+\begin{enumerate}[label=(A\arabic*),leftmargin=3em]
+\item symmetry $r(s,t)=r(t,s)$;
+\item $r(1,t)=1$ and $r(2,t)=t$;
+\item $r$ is non-decreasing in each argument;
+\item[(A4)] Erd\H{o}s--Szekeres: $r(s,t)\le r(s-1,t)+r(s,t-1)$;
+\item[(A4$'$)] Greenwood--Gleason: the inequality in (A4) is strict when both terms on the right are even;
+\item[(A5)] Walker \cite{Walker}: $r(k,k)\le4r(k,k-2)+2$;
+\item[(A6)] $2^{k/2}<r(k,k)\le3.7992^k$ for large $k$ \cite{Erd47,GNNW};
+\item[(A7)] for fixed $s\ge3$: $c_st^{s-1}/(\log t)^{2s-4}\le r(s,t)\le(1+o(1))\,t^{s-1}/(\log t)^{s-2}$ \cite{Bradac,LRZ}; for fixed $s\ge4$ also $r(s,t)\ge t^{s-1}/(\log t)^{s-2+o(1)}$ \cite{LZ26,OAIr5,OAIsharp}; and $r(3,t)\ge(\frac12-o(1))t^2/\log t$ \cite{HHKP};
+\item[(A8)] $r(s,k)\le e^{-\delta s}\binom{k+s-2}{s-1}$ for $3\le s\le k$, $k$ large, with $\delta<0.27$ (Morris \cite{Morris} proves this for some absolute $\delta>0$);
+\item[(A9)] for every fixed $C\ge1$: $\log_2r(s,Cs)\ge s\,(\Phi_{\rm FM}(C)+0.7)$ for large $s$, where $2^{s\Phi_{\rm FM}(C)}$ is the first-moment lower bound for $r(s,Cs)$. This covers the known exponential improvements at fixed ratio \cite{MSX,HMS,LN,Bradac}.
+\end{enumerate}
+Let $\cA$ denote this list together with all its consequences; it contains every bound obtained by iterating one- and two-vertex neighbourhood splittings (with parity) and combining them with the best known asymptotic bounds. Consider also
+\begin{enumerate}[label=(\Alph*),leftmargin=3em]
+\setcounter{enumi}{20}
+\item $r(u-e,u+e)\le r(u,u)$ for all $0\le e<u$;
+\end{enumerate}
+which contains the diagonal conjecture $R(m+1,m-1)\le R(m,m)$ of Liang, Radziszowski and Xu \cite{LRX}, and
+\begin{enumerate}[label=(X),leftmargin=3em]
+\item $r(k+1,k+1)\le50\,r(k,k)$ for all $k$, which holds for $R$ by \cite{paperA}.
+\end{enumerate}
+
+\subsection{The model}
+Let $d_k=0.9$ if $\lfloor\log_4k\rfloor$ is even and $d_k=0.4$ otherwise. Let $\bar h:[0,\infty)\to[0,\infty)$ be the piecewise linear function with $\bar h=0$ on $[0,3]$ and slope $d_k$ on $[k-1,k]$ for $k\ge4$. Put $g(x)=\log_2(1+\ln^+x)$, $w_3=3$ and $w_j=j^2$ for $j\ge4$, and define, with $m=\min(s,t)$ and $M=\max(s,t)$,
+\[
+G(s,t)=\sum_{j=3}^{m}g(M/w_j),\qquad a(s,t)=\min\Bigl(\frac{2st}{s+t},\ 2m-3\Bigr),\qquad H(s,t)=\bar h\bigl(a(s,t)\bigr)+G(s,t),
+\]
+\[
+r(s,t)=\Bigl\lceil\binom{s+t-2}{s-1}\,2^{-H(s,t)}\Bigr\rceil .
+\]
+On the diagonal $a(k,k)=k$, so $H(k,k)=\bar h(k)+G(k,k)$.
+
+\begin{theorem}\label{thm:model}
+The function $r$ satisfies \textup{(A1)--(A9)}, \textup{(U)} and \textup{(X)}, and $\lambda(k)=\log_2r(k,k)/k$ has the two limit points $1.2$ and $1.5$. Along $K=4^{2i+1}$, $L_r(2K)-2L_r(K)\ge(0.4-o(1))K$ where $L_r=\log_2r(\cdot,\cdot)$ on the diagonal. Hence no argument whose only information about $R$ is $\cA\cup\{(\mathrm U),(\mathrm X)\}$ proves (Sub), (Sup) or the existence of $\lim R(k,k)^{1/k}$.
+\end{theorem}
+
+The logic is that of relativisation: a derivation from the listed properties would apply verbatim to $r$, for which the conclusion is false. The model is from the project in which this note originated; Theorem~\ref{thm:model} combines its two versions \cite[Theorems 156 and 163]{log}.
+
+\begin{proof}[Proof of the main properties]
+Write $B(s,t)=\binom{s+t-2}{s-1}$ and $\rho=B\,2^{-H}$, so $r=\lceil\rho\rceil$.
+
+\emph{$H$ is non-decreasing in each coordinate.} $\partial_s\frac{2st}{s+t}=\frac{2t^2}{(s+t)^2}>0$; $2m-3$, $\bar h$ and $G$ are non-decreasing (raising $M$ raises every $g$-term; raising $m$ adds a term).
+
+\emph{(A1), (A2), (A4).} $H$ is symmetric; if $m\le2$ then $a\le1$ and $H=0$, so $r(1,t)=1$, $r(2,t)=t$. By Pascal and monotonicity of $H$, $\rho(s,t)=[B(s-1,t)+B(s,t-1)]2^{-H(s,t)}\le\rho(s-1,t)+\rho(s,t-1)$, and $\lceil x\rceil\le\lceil y\rceil+\lceil z\rceil$ when $x\le y+z$.
+
+\emph{Oscillation.} $\bar h(4^i)/4^i\to3\sum_{m\ge1}4^{-m}v_{i-m}$ where $v$ alternates $0.4,0.9$; the limit is $0.5$ for even $i$ and $0.8$ for odd $i$. Since $\log_2B(k,k)=2k-O(\log k)$ and $G(k,k)\le(\sqrt k+1)\log_2(1+\ln k)=o(k)$, $\lambda(4^i)\to1.5$ or $1.2$. For $K=4^{2i+1}$ the slope on $[K,2K]$ is $0.4$, so $\bar h(2K)=\bar h(K)+0.4K$ and $L_r(2K)-2L_r(K)\ge\bar h(K)-0.4K-O(\sqrt K\log\log K)$, with $\bar h(K)=(0.8+o(1))K$. A non-decreasing $\psi$ with $\psi(n)\ge\eps n$ infinitely often has $\sum\psi(n)/n^2=\infty$, so (Sub) fails for every admissible $\psi$; and (Sup) fails because $\lambda$ has no limit (or directly at $K=4^{2i}$).
+
+\emph{(U).} Let $s=u-e$, $t=u+e$. Then $\log_2\frac{B(u,u)}{B(s,t)}=\sum_{i\le e}\log_2\frac{u+i-1}{u-i}\ge\frac{2e^2}{(2u-1)\ln2}$. When the cap $2m-3$ is inactive, $a(s,t)=u-e^2/u$, so $\bar h(u)-\bar h(a)\le0.9e^2/u\le\frac{2e^2}{(2u-1)\ln2}$, and $G(s,t)\ge G(u,u)$ because the $g$-terms with $j>s$ vanish when $w_j\ge u$. When the cap is active, the deficit is linear in $e$ while the binomial gain is convex with slope above $1.8$ on the range, which gives every $u\ge63$; $u\le62$ is checked exactly.
+
+\emph{(X).} $\log_2\frac{r(k+1,k+1)}{r(k,k)}\le\log_2\frac{B(k+1,k+1)}{B(k,k)}+1\le3$, since $H$ is non-decreasing and the ceiling adds at most a factor $2$; so the ratio is at most $8<50$.
+
+The remaining properties (A3), (A4$'$), (A5)--(A9) are verified in Appendix~\ref{app:verify}.
+\end{proof}
+
+\begin{remark}[cross-scale inequalities]\label{rem:cross}
+The list $\cA$ compares Ramsey numbers essentially at one scale, and (U) and DC compare values along a single antidiagonal. Existence needs comparisons across scales, and the model exploits exactly this: its penalty $\bar h$ depends on the scale only through a symmetric mean that is flat to second order along antidiagonals, and it oscillates on geometric blocks. Several known lower bounds do relate different scales. We checked them on the model in exact arithmetic for all parameters up to $80$ (\texttt{checks/cross\_scale\_check.py}):
+\begin{itemize}[leftmargin=2em]
+\item Abbott's product bound $r(s_1s_2+1,t_1t_2+1)-1\ge(r(s_1+1,t_1+1)-1)(r(s_2+1,t_2+1)-1)$: violated only when one of $s_1,s_2,t_1,t_2$ equals $1$ and the other three equal $2$ ($4$ of $128{,}164$ instances);
+\item $r(k,p+q-1)\ge r(k,p)+r(k,q)-1$: violated once, at $(3,3,3)$; the Xu--Xie refinement $\ge r(k,p)+r(k,q)+k-3$ \cite{DS1}: violated $17$ times, all with $p\le4$ and $k\le11$;
+\item Burr--Erd\H{o}s--Faudree--Schelp, $r(k,l)\ge r(k,l-1)+2k-3$ \cite{BEFS}: violated $14$ times, all with $\min(k,l)\le5$;
+\item $r(2k-1,l)\ge4r(k,l-1)-3$ \cite{DS1}: violated $16$ times, at $k=2$ ($l\le19$) and once at $(3,5)$;
+\item $r(3,3k+1)\ge4r(3,k+1)-3$, $r(3,4k+1)\ge6r(3,k+1)-5$: violated $5$ times, at small $k$.
+\end{itemize}
+The counts are the same at $40$ and at $80$. All violations involve small parameters, where the model is far below the true values: $r(4,4)=12$ against $R(4,4)=18$. The barrier therefore covers arguments that use these cross-scale inequalities only beyond such small parameters, and it does not cover the exact small values of Ramsey numbers. One more bound is not covered by (A9): Brada\v{c}'s $r(s,k)\ge(k/s)^{(1-\delta)s}$ for $s\ge L(\delta)$ and $k\ge L(\delta)s$ \cite[Theorem 1.3]{Bradac}. For $k/s=C\to\infty$ the model has $\frac1s\log_2r(s,Cs)\ge\log_2C+\log_2e-1.6-o(1)=\log_2C-0.157-o(1)$, so it satisfies that bound exactly when $\delta\log_2(k/s)\ge0.157+o(1)$, i.e.\ provided $L(\delta)\ge2^{0.16/\delta}$. Since $L(\delta)$ is not explicit, we cannot decide this. A variant with smaller penalty increments (maximal block average below $\frac12\log_2e$) would satisfy the bound for every $\delta$, but its other properties, notably (A5) at small $k$ and (A8), would have to be re-checked; we have not done so.
+Whether a model exists that satisfies all known inequalities for all parameters is open.
+\end{remark}
+
+\begin{question}
+Is there a function satisfying $\cA$, (U), (X) and all the cross-scale lower bounds of Remark~\ref{rem:cross} at every parameter, with no diagonal limit?
+\end{question}
+
+\section{Twisted products always fail}\label{sec:twisted}
+
+Constructions for (Sup) start from critical colourings $\chi_n$ on a set $A$ ($|A|=R(n)-1$, no monochromatic $K_n$) and $\chi_m$ on $B$, and colour the pairs of $A\times B$. Abbott's product colours $\{(u,x),(v,y)\}$ by $\chi_n(u,v)$ if $u\ne v$ and by $\chi_m(x,y)$ otherwise; its monochromatic cliques have size up to $(n-1)(m-1)$, so it gives (Sup) only for the product of the indices. The natural fix is to \emph{twist} the cross pairs.
+
+\begin{definition}
+Let $\sigma$ be an arbitrary colouring of the pairs of $A$ (the twist), and $d\in\{0,1\}$. Identify colours with $\{0,1\}$ and write $\oplus$ for addition mod $2$. The \emph{twisted product} colours a pair of $A\times B$ as follows:
+\begin{itemize}[leftmargin=2em]
+\item fibre pairs $(u,x),(v,x)$ with $u\ne v$: colour $\chi_n(u,v)$;
+\item line pairs $(u,x),(u,y)$ with $x\ne y$: colour $\chi_m(x,y)\oplus d$;
+\item cross pairs $(u,x),(v,y)$ with $u\ne v$, $x\ne y$: colour $\chi_m(x,y)\oplus\sigma(u,v)$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:clone}
+A critical colouring for $K_m$ ($m\ge3$) contains monochromatic $K_{m-1}$ in both colours.
+\end{lemma}
+
+\begin{proof}
+It has $R(m,m)-1\ge R(m-1,m)$ vertices (as $R(m,m)\ge R(m-1,m)+2m-3$ \cite{BEFS}) and no blue $K_m$, so it has a red $K_{m-1}$; symmetrically a blue one.
+\end{proof}
+
+\begin{theorem}\label{thm:twisted}
+Let $m\ge3$, $n\ge1$, $p=\lceil(n+m)/(m-1)\rceil$, and suppose $|A|\ge R\bigl(R(p,p),\,2(m-1)p+R(p,p)\bigr)$. Then for every twist $\sigma$ and every $d$, the twisted product contains a monochromatic clique on $p(m-1)\ge n+m$ vertices.
+\end{theorem}
+
+\begin{proof}
+Apply Ramsey's theorem to $\sigma$ on $A$, with $R(p,p)$ for colour $d$ and $2(m-1)p+R(p,p)$ for colour $\bar d=1-d$.
+
+\emph{Case 1: $\sigma$ has a $d$-clique $S$ of size $R(p,p)$.} Then $S$ contains a $p$-set $Q$ that is $\chi_n$-homogeneous, of some colour $c$. By Lemma~\ref{lem:clone}, $\chi_m$ has a clique $X$ of colour $c\oplus d$ on $m-1$ vertices. On $Q\times X$, fibre pairs have colour $c$, line pairs $(c\oplus d)\oplus d=c$, and cross pairs $(c\oplus d)\oplus\sigma=(c\oplus d)\oplus d=c$.
+
+\emph{Case 2: $\sigma$ has a $\bar d$-clique $S$ of size $2(m-1)p+R(p,p)$.} Greedily extract from $S$ disjoint $\chi_n$-homogeneous $p$-sets, each found among any $R(p,p)$ remaining vertices; this yields at least $2(m-1)+1$ of them, so $m-1$ have the same colour $c$, say $Q_1,\dots,Q_{m-1}$. Let $X=\{x_1,\dots,x_{m-1}\}$ be a $\chi_m$-clique of colour $c\oplus\bar d$ (Lemma~\ref{lem:clone}). On $\bigcup_iQ_i\times\{x_i\}$, pairs inside one $Q_i\times\{x_i\}$ are fibre pairs of colour $c$, and pairs between $Q_i\times\{x_i\}$ and $Q_j\times\{x_j\}$ are cross pairs of colour $\chi_m(x_i,x_j)\oplus\sigma=(c\oplus\bar d)\oplus\bar d=c$.
+
+In both cases the clique has $p(m-1)\ge n+m$ vertices.
+\end{proof}
+
+\begin{corollary}
+For every fixed ratio $\theta=n/m$, twisted products of critical colourings for $K_n$ and $K_m$ contain a monochromatic $K_{n+m}$ once $m$ is large. Hence they never witness (Sup).
+\end{corollary}
+
+\begin{proof}
+For fixed $\theta$ and large $m$, $p\le\theta+3$ is bounded, so $R(R(p,p),2(m-1)p+R(p,p))=m^{O_\theta(1)}$, while $|A|=R(n)-1\ge2^{n/2}$.
+\end{proof}
+
+\begin{remark}
+The same dichotomy extends, with a case analysis decided in the Lean proof assistant, to all $2^8\times2^2$ \emph{local rules} that colour cross pairs by a Boolean function of $(\chi_m(x,y),\sigma(u,v),\chi_n(u,v))$ and line pairs by a function of $\chi_m(x,y)$ \cite[Theorem 342A]{log}. It does not cover \emph{doubly twisted} products, whose cross pairs use a second base colouring $\chi'_m\ne\chi_m$. There the rectangle of Case~1 needs a set homogeneous for $\chi_m$ and $\chi'_m$ in prescribed colours, and the question becomes whether two Ramsey colourings can share few induced patterns. That question is open.
+\end{remark}
+
+\section{Count-based deletion is priced at Conlon's constant}\label{sec:count}
+
+For a colouring $\chi$ write $M_b(\chi)$ for the number of monochromatic $K_b$. The simplest way to find a large induced subcolouring without monochromatic $K_b$ is alteration or a hypergraph independence bound, which certifies an independent set of the monochromatic-$K_b$ hypergraph of size depending only on $N$ and $M_b$.
+
+\begin{definition}
+A \emph{count-based certificate} is a bound $\mathrm{cert}(b,N,M)$ with $\mathrm{cert}(b,N,M)\le2^{\eta(b)}N(N/M)^{1/(b-1)}$ for all $M\ge1$, where $\eta(b)=o(b)$. (Alteration gives $\max_{q\le1}(qN-q^bM)\le N(N/M)^{1/(b-1)}$; Spencer-type and polylogarithmic improvements change only $\eta$.) \emph{Count-based deletion achieves sharp inheritance at $(b,b)$} if for all large $b$ every colouring $\chi$ of $K_N$, $N=R(2b)-1$, without monochromatic $K_{2b}$ satisfies $\mathrm{cert}(b,N,M_b(\chi))\ge N/(R(b)2^{\psi(2b)})$.
+\end{definition}
+
+Sharp inheritance gives $R(b)-1\ge R(2b)/(R(b)2^{\psi})$, i.e.\ (Sub) for balanced splits. The point of the next theorem is that a count-only certificate cannot see $N$ at exponential scale.
+
+\begin{theorem}\label{thm:count}
+If count-based deletion achieves sharp inheritance at $(b,b)$ for all large $b$, then
+\[
+\limsup_{k\to\infty}R(k,k)^{1/k}\ \le\ C=2.18058\ldots,
+\]
+Conlon's multiplicity constant. Using only the elementary threshold $\tau\equiv\frac12$, the conclusion is $\limsup\le2\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+We use the multiplicity bound at exponential scale \cite[Proposition 2.2]{paperC}: for every $\eta'>0$ there are $\sigma_b\le(\mu+\eta')b^2+O(b)$ and $c_b$ with $\log_2c_b\le(\gamma+\eta')b+O(\log b)$, such that every colouring of $K_N$ has $M_b\ge2^{-\sigma_b}(N-c_b)_+^b/b!$, where $(\mu,\gamma)=(\log_2C,2\log_2C)$ (Conlon's thresholds) or $(\frac32,2)$ ($\tau\equiv\frac12$). Let $\chi$ be critical for $K_{2b}$, $N=R(2b)-1$.
+
+\emph{Case 1: $N\ge2b\,c_b$.} Then $(N-c_b)^b\ge N^b/2$, so $M_b\ge2^{-\sigma_b}N^b/(2\,b!)$. Sharp inheritance and the certificate bound give $M_b\le N\bigl(R(b)2^{\psi(2b)+\eta(b)}\bigr)^{b-1}$. Comparing, $(b-1)\log_2N\le\sigma_b+\log_2(2\,b!)+(b-1)(L(b)+\psi(2b)+\eta(b))$, hence
+\[
+L(2b)\le L(b)+(\mu+\eta')b+\psi(2b)+o(b).
+\]
+\emph{Case 2: $N<2b\,c_b$.} Then $L(2b)\le(\gamma+\eta')b+O(\log b)$.
+
+Let $\Lambda=\limsup L(k)/k$ and $\eps>0$. The set $\{n:\psi(n)>\eps n\}$ has $\sum1/n<\infty$, so for every large $k$ some even $2b\in[k,(1+\eps)k]$ avoids it. By monotonicity $L(k)\le L(2b)$, and the two cases give $\Lambda\le(1+\eps)\max\bigl(\frac\gamma2,\frac{\Lambda+\mu}2+\eps\bigr)+O(\eta')$, so $\Lambda\le\max(\gamma/2,\mu)+O(\eps+\eta')$. With Conlon's thresholds $\max(\gamma/2,\mu)=\log_2C$; with $\tau\equiv\frac12$ it is $\frac32$.
+\end{proof}
+
+\begin{remark}
+The theorem says that count-based deletion can prove sharp inheritance at $(b,b)$ only in a world with $\limsup R(k,k)^{1/k}\le2.18$. Such a proof would therefore also give an upper bound far beyond the current $3.8$ \cite{GNNW}. The argument does not use the shape of $\psi$. Its mechanism: once $N\ge C^{(2+o(1))b}$, Ramsey multiplicity forces $M_b\ge N^bC^{-(1+o(1))b^2}$, so a count-based certificate keeps at most $C^{(1+o(1))b}$ vertices whatever $N$ is, while sharp inheritance asks for $R(2b)/R(b)=2^{(\Lambda+o(1))b}$. By \cite[Corollary 4.2]{paperC} the constant $C$ cannot be improved within the threshold method, so lowering this price needs a different multiplicity argument at the scale $N\approx C^{2b}$.
+\end{remark}
+
+\section{Further remarks}\label{sec:remarks}
+
+\begin{remark}[a halving gap is a lower bound]\label{rem:halving}
+Suppose $\log_2R(k,k+1)-\log_2R(\lceil k/2\rceil,k+1)\ge\gamma k$ for all large $k$. Then, writing $a_k=\log_2R(k,k+1)$ and using $R(\lceil k/2\rceil,k+1)\ge R(\lceil k/2\rceil,\lceil k/2\rceil+1)$, we get $a_k\ge a_{\lceil k/2\rceil}+\gamma k$, so $a_k\ge2\gamma k-O(1)$ and $\liminf R(k,k)^{1/k}\ge4^\gamma$. Hence any $\gamma>\frac14$ would beat Erd\H{o}s's lower bound. Such a gap (at $\ell=k-1$ and $\ell=k$, and with $\lfloor k/2\rfloor$ as well as $\lceil k/2\rceil$) is what a dependent-random-choice argument on the degree floor of critical graphs, the mechanism of the solution of Erd\H{o}s problem \#1014 \cite{OpenAI1014}, needs in order to bound $R(k+1,k+1)/R(k,k)$. The minimum degree of a critical graph for $R(k,\ell+1)$ is at least $N(1-1/D)$ when $R(k,\ell)\le N/D$, so the expected common neighbourhood of $q$ random vertices has size at least $N(1-1/D)^q$; with $q=(1+o(1))k/\gamma$ this gives $R(k+1,k+1)\le D_0^2R(k,k)$ for large $k$, where $D_0=(1+o(1))/(1-2^{-\gamma^2})$. Since $\gamma\le\log_43.8<0.964$ by the first part of this remark, the constant obtained this way is at least $D_0(0.964)^2>4.4$: the route cannot beat the constant $4$ that the diagonal conjecture would give via Walker's inequality.
+\end{remark}
+
+\begin{remark}[per-vertex deletion]
+Caro--Tuza-type bounds certify independent sets from the per-vertex clique counts $d_v$, as $\sum_v\min(1,d_v^{-1/(b-1)})$. A natural strengthening of Theorem~\ref{thm:count} would say: if such a bound proved sharp inheritance for \emph{every} colouring without monochromatic $K_{n+m}$ (rather than only for critical ones), then applying it to a subcolouring of large minimum clique-degree, obtained by peeling, would give $L(n+m)\le L(n)+(\log_2C+o(1))m$. The project log sketches this \cite[Prop.\ 286B]{log}; we have not verified the cancellation step independently and do not claim it here. If true, it would mean that a proof of inheritance by per-vertex deletion must use the maximality of critical colourings.
+\end{remark}
+
+\appendix
+\section{Verification of the remaining properties}\label{app:verify}
+
+All statements below are for the model of Theorem~\ref{thm:model}; $m=\min(s,t)$. The exact integer checks for $s,t\le124$ are in \texttt{checks/model163.py} (output \texttt{checks/model163\_124.txt}): (A2)--(A6), (U) and DC hold for all $s,t\le124$, and the diagonal coincides with the simpler model $H=h(m)+G$.
+
+\emph{(A3).} We need $\Delta H\le\log_2\frac{s+t-1}t$ when $t\mapsto t+1$. If the cap is active, $\Delta\bar h=0$ and the $G$ part is handled as for the simpler model: $\Delta G\le c/(t\ln2)$ with $c\le\max(1,\sqrt t-2)$ terms changing, against $\log_2(1+\frac{s-1}t)\ge\frac{s-1}{(t+s-1)\ln2}$. Otherwise $\Delta\bar h\le0.9\,\Delta\frac{2st}{s+t}=\frac{1.8s^2}{(s+t)(s+t+1)}$; with $x=t/s$ it suffices that $f(x)=\frac{1.8}{1+x}+\frac{(1+x)\log_2e}{\sqrt{xs}}\le\log_2e(1-\frac1s)$ on $1\le x\le\frac{2s-3}3$, which by convexity of $f$ holds at both ends for $s\ge36$; for $4\le s\le35$ the inequality was checked on all $8668$ cells (mpmath, minimum margin $0.0108$). When the smaller coordinate grows ($t<s$), $\Delta\bar h\le0.9\min(\Delta\frac{2st}{s+t},2)$ and $\Delta G=g(s/(t+1)^2)$, and $\log_2\frac{s+t-1}t\ge1.8+g$ for $t\ge5$ (using $g(x)\le\log_2x$); for $t=3,4$ the $\bar h$ increment is at most $0.8$.
+
+\emph{(A4$'$).} Put $\sigma=\rho(s-1,t)+\rho(s,t-1)-\rho(s,t)$; if $\sigma\ge1$ then $r(s,t)\le r(s-1,t)+r(s,t-1)-1$. For $m\ge4$, lowering the smaller coordinate lowers $a$ by at least $\frac12$ within $[3,\infty)$, so $H$ drops by at least $0.2$ and $\sigma\ge(1-2^{-0.2})\rho(4,5)>1$. For $m=3$ the model coincides with $H(3,t)=G(3,t)$, and $\sigma\ge t\frac{\ln(t/3)}{1+\ln(t/3)}>1$ for $t\ge5$, $\sigma\ge2.2$ at $t=4$; at $(3,3)$ and for $m\le2$ one neighbour value is odd.
+
+\emph{(A5).} $B(k,k)/B(k,k-2)=4+\frac2{k-2}$ and $a(k-2,k)=\min(k-1-\frac1{k-1},2k-7)$, so $\bar h(k)-\bar h(a(k-2,k))\ge0.4$ for $k\ge4$, and $2^{-0.4}(1+\frac1{2k-4})\le1$. At $k=3$, $r(3,3)=6=4r(3,1)+2$.
+
+\emph{(A6).} $\bar h(k)\in[0.4(k-3),0.9k]$ and $G(k,k)\le(\sqrt k+1)\log_2(1+\ln k)$, so $\log_2r(k,k)\in[1.1k-O(\sqrt k\log\log k),1.6k+1]$. Unrefereed refinements of the upper bound to $3.79199$ \cite{Grinsztajn26} and $3.69507$ \cite{LuWang26} are also satisfied: the model's diagonal is at most $2^{1.6k+1}$, which is below $3.69507^k$ for $k\ge6$, and its values at $k=1,\dots,5$ are $1,2,6,12,27$. The same holds for the claims below $3.5$ released since October 2026 as code repositories, the smallest being $3.4827$ \cite{Canli26}: $2^{1.6k+1}\le3.4827^k$ for $k\ge5$.
+
+\emph{(A7).} For fixed $s$ and $t$ large the cap is active, $H=\bar h(2s-3)+G(s,t)$, and $2^{-G}=\prod_{j=3}^s(1+\ln\frac t{w_j})^{-1}$; so $\rho=\frac{2^{-\bar h(2s-3)}}{(s-1)!}\frac{t^{s-1}}{(\ln t)^{s-2}}(1+o(1))$ with constant at most $\frac12$, between the two bounds. Since $\rho=\Theta_s\bigl(t^{s-1}/(\ln t)^{s-2}\bigr)$, the model also satisfies the sharp logarithmic exponent of \cite{LZ26,OAIr5,OAIsharp}. For $s=3$, $\rho=\binom{t+1}2/(1+\ln\frac t3)\ge t^2/(2\ln t)$.
+
+\emph{(A8).} $a(s,k)\ge s$, so $H\ge\bar h(s)\ge0.4(s-3)$, which beats $e^{-\delta s}$ for $\delta<0.4\ln2=0.277$ and $s\ge s_0(\delta)$; for $s<s_0$ the $g$-terms give the factor $(\ln k)^{-(s-2)}\to0$.
+
+\emph{(A9).} $H(s,Cs)\le\bar h(\frac{2C}{1+C}s)+o(s)$ and $\sup\bar h(x)/x\to0.8$, so $\frac1s\log_2r(s,Cs)\ge(1+C)h_2(\frac1{1+C})-\frac{1.6C}{1+C}-o(1)$, where $h_2$ is the binary entropy. The margin over the first-moment exponent is at least $0.7$ for every $C\ge1$, with the minimum at $C=1$ (numerically: $0.977$ at $C=1$, $1.24$ at $C=2$, $3.11$ at $C=30$, $s=4000$).
+
+\section*{Acknowledgements and use of computational tools}
+\emph{Use of AI tools.} The author used Claude (Anthropic) and DeepSeek as assistants in this work: for exploratory analysis, symbolic and numerical computation, the drafting and checking of proofs, and the preparation of the manuscript. These systems are not authors. The author takes full responsibility for the content of this paper.
+
+The model checks are \texttt{checks/model163.py} and \texttt{checks/cross\_scale\_check.py}.
+
+\begin{thebibliography}{99}
+\bibitem{BEFS} S.~A.~Burr, P.~Erd\H{o}s, R.~J.~Faudree and R.~H.~Schelp, On the difference between consecutive Ramsey numbers, \emph{Utilitas Math.} \textbf{35} (1989), 115--118.
+\bibitem{Bradac} D.~Brada\v{c}, Off-diagonal Ramsey numbers, arXiv:2605.28793v3 (2026).
+\bibitem{Canli26} A.~Canli, $R(k,k)\le(3.4827+o(1))^k$, unconditionally, and off-diagonal bounds for $R(k,\gamma k)$, GitHub repository (November 2026), \url{https://github.com/arhancanli/quantavane-diagonal-ramsey}.
+\bibitem{CGMS} M.~Campos, S.~Griffiths, R.~Morris and J.~Sahasrabudhe, An exponential improvement for diagonal Ramsey, \emph{Ann. of Math. (2)} \textbf{203} (2026), 869--932.
+\bibitem{EP77} Erd\H{o}s Problems, Problem \#77, \url{https://www.erdosproblems.com/77}.
+\bibitem{Erd47} P.~Erd\H{o}s, Some remarks on the theory of graphs, \emph{Bull. Amer. Math. Soc.} \textbf{53} (1947), 292--294.
+\bibitem{FR20} Z.~F\"uredi and I.~Z.~Ruzsa, Nearly subadditive sequences, \emph{Acta Math. Hungar.} \textbf{161} (2020), 401--411.
+\bibitem{GNNW} P.~Gupta, N.~Ndiaye, S.~Norin and L.~Wei, Optimizing the CGMS upper bound on Ramsey numbers, arXiv:2407.19026.
+\bibitem{Grinsztajn26} M.~Grinsztajn, Proof note and verifier for a diagonal Ramsey upper bound below 3.792, GitHub repository (2026), \url{https://github.com/maaxgrin/ramsey-3792-bound}.
+\bibitem{HHKP} Z.~Hefty, P.~Horn, D.~King and F.~Pfender, Improving $R(3,k)$ in just two bites, arXiv:2510.19718 (2025).
+\bibitem{LN} Q.~Lin and L.~Niu, Sharper Ramsey lower bounds from refined Gaussian estimates, arXiv:2605.25843 (2026).
+\bibitem{HMS} Z.~Hunter, A.~Milojevi\'c and B.~Sudakov, Gaussian random graphs and Ramsey numbers, arXiv:2512.17718 (2025).
+\bibitem{LRZ} Y.~Li, C.~C.~Rousseau and W.~Zang, Asymptotic upper bounds for Ramsey functions, \emph{Graphs Combin.} \textbf{17} (2001), 123--128.
+\bibitem{LRX} M.~Liang, S.~Radziszowski and X.~Xu, On a diagonal conjecture for classical Ramsey numbers, \emph{Discrete Appl. Math.} \textbf{267} (2019), 195--200.
+\bibitem{LZ26} Q.~Lin and Q.~Zhang, The logarithmic exponent of the Ramsey number $r(4,t)$, arXiv:2610.17891 (2026).
+\bibitem{LuWang26} Z.~Lu and S.~Wang, Retained-set descent for diagonal Ramsey numbers, arXiv:2609.14525 (2026).
+\bibitem{log} The Erd\H{o}s \#77 research log (project repository), Rounds 156, 163, 338--342; available from the authors.
+\bibitem{MSX} J.~Ma, W.~Shen and S.~Xie, An exponential improvement for Ramsey lower bounds, arXiv:2507.12926 (2025).
+\bibitem{Morris} R.~Morris, Some recent results in Ramsey theory, arXiv:2601.05221 (2026).
+\bibitem{OAIr5} OpenAI, The sharp logarithmic exponent of $r(5,t)$, OpenAI Math Release preprint (24 September 2026), \url{https://github.com/openai/math/blob/main/preprints/The-Sharp-Logarithmic-Exponent-of-r-5-t-September-24-2026/paper.pdf}.
+\bibitem{OAIsharp} OpenAI, Sharp logarithmic exponents for fixed off-diagonal Ramsey numbers, OpenAI Math Release preprint (24 September 2026), \url{https://github.com/openai/math/blob/main/preprints/Sharp-Logarithmic-Exponents-for-Fixed-Off-Diagonal-Ramsey-Numbers-September-24-2026/paper.pdf}.
+\bibitem{OpenAI1014} On the ratio of $R(k,\ell)$ and $R(k,\ell+1)$, note attributed to an internal model at OpenAI (2026).
+\bibitem{paperA} [Companion paper] Fekete's lemma on narrow, off-centre and averaged windows, and the ratio of consecutive diagonal Ramsey numbers.
+\bibitem{paperC} [Companion paper] Conlon's threshold recursion for Ramsey multiplicity: explicit scale, the exact one-sided exponent, and a closed form for Conlon's constant.
+\bibitem{DS1} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.} Dynamic Survey DS1, revision \#18 (2026).
+\bibitem{Walker} K.~Walker, Dichromatic graphs and Ramsey numbers, \emph{J. Combin. Theory} \textbf{5} (1968), 238--243.
+\end{thebibliography}
+
+\end{document}
